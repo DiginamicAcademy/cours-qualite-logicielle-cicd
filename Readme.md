@@ -31,5 +31,5 @@ livraison :
 
 ## État du support
 
-Le séquençage pédagogique du module est en cours d'analyse. Le sommaire
-détaillé et les chapitres seront publiés ici une fois le plan validé.
+Le programme détaillé et les chapitres seront publiés sur cette page avant le
+début du parcours, le 6 janvier 2027.
