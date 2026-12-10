@@ -1,4 +1,4 @@
-[← Chapitre précédent](10-metriques-alerting.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](10-metriques-alerting.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
 
 # 11 - TP-03, industrialiser et préparer l'exploitation d'une API
 
@@ -394,4 +394,4 @@ Une ligne par pièce du livrable, et la preuve attendue pour chacune. Une case c
 
 ---
 
-[← Chapitre précédent](10-metriques-alerting.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](10-metriques-alerting.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
