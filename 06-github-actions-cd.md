@@ -259,7 +259,8 @@ jobs:
             ${{ env.IMAGE }}:latest
 
       - name: Publier l'empreinte
-        run: echo "image publiée : ${{ steps.publication.outputs.digest }}"
+        run: |
+          echo "image publiée : ${{ steps.publication.outputs.digest }}"
 ```
 
 <a id="06-iii-livrer-sur-un-tag"></a>
@@ -454,7 +455,8 @@ jobs:
             ${{ env.IMAGE }}:latest
 
       - name: Publier l'empreinte
-        run: echo "image publiée : ${{ steps.publication.outputs.digest }}"
+        run: |
+          echo "image publiée : ${{ steps.publication.outputs.digest }}"
 ```
 
 **2. Les permissions.** `contents: read` donne au job le droit de lire le dépôt, ce dont
