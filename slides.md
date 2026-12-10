@@ -51,7 +51,6 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 <!-- _header: "" -->
 <!-- _paginate: false -->
 
-<!-- _footer: "**CI** : integration continue : les controles s'executent automatiquement a chaque poussee." -->
 # Qualité logicielle, CI/CD et monitoring
 
 ## Du contrôle au service observé
@@ -76,7 +75,6 @@ Un linter qu'on lance à la main, une sonde que personne n'interroge, un seuil q
 
 ---
 
-<!-- _footer: "**API** : interface de programmation : ce qu'un programme expose a un autre, sous contrat." -->
 ## Le programme du module
 
 | # | Chapitre | Ce qu'il traite |
@@ -97,7 +95,6 @@ Un linter qu'on lance à la main, une sonde que personne n'interroge, un seuil q
 
 ---
 
-<!-- _footer: "**SQLite** : moteur SQL sans serveur : la base est un fichier." -->
 ## Un dépôt, un fil conducteur
 
 Le module travaille sur un seul dépôt, celui de l'API de réservation, et ne le remplace jamais.
@@ -207,7 +204,7 @@ Le calcul est juste dans les quatre cas : c'est la conclusion qu'on en tire qui 
 
 ---
 
-<!-- _footer: "**Ruff** : linter et formateur Python, qui remplace Flake8 et Black reunis." -->
+<!-- _footer: "**Ruff** : linter et formateur Python, qui remplace Flake8 et Black réunis." -->
 ## IX. La complexité se compte, elle ne se juge pas
 
 ```python
@@ -258,7 +255,7 @@ def test_chevauchement_verifie_par_lui_meme():
 
 ---
 
-<!-- _footer: "**HTTP** : protocole requete et reponse sans etat, ou une methode dit l'intention." -->
+<!-- _footer: "**HTTP** : protocole requête et réponse sans état, où une méthode dit l'intention." -->
 ## XIII. Chaque dossier, une responsabilité
 
 | Dossier | Responsabilité | Ce qu'il ne fait pas |
@@ -519,7 +516,7 @@ nom_affiche(None)           # rend None, sans lever quoi que ce soit
 
 ---
 
-<!-- _footer: "**Pydantic** : bibliotheque qui valide et serialise a partir des annotations de type." -->
+<!-- _footer: "**Pydantic** : bibliothèque qui valide et sérialise à partir des annotations de type." -->
 ## III. Deux programmes lisent la même annotation
 
 ![Le vérificateur compare le code à ses annotations avant l'exécution, l'interpréteur range l'annotation et n'en fait rien](assets/deck/m5c02-deux-lecteurs.svg)
@@ -634,7 +631,7 @@ app/services/reservations.py:74: error: Need type annotation for "conflits"  [va
 
 ---
 
-<!-- _footer: "**mypy** : verificateur de types statiques : il lit les annotations et refuse ce qui ne tient pas." -->
+<!-- _footer: "**mypy** : vérificateur de types statiques : il lit les annotations et refuse ce qui ne tient pas." -->
 ## XII. Le lancer, et ce qu'il laisse dehors
 
 ```bash
@@ -765,7 +762,6 @@ disallow_untyped_defs = false
 
 ---
 
-<!-- _footer: "**Pydantic** : bibliotheque qui valide et serialise a partir des annotations de type." -->
 ## XXI. Chaque ligne porte une décision
 
 | Clé | Ce qu'elle décide |
@@ -836,7 +832,7 @@ def relire(cle: str) -> ReservationCreate:
 
 ---
 
-<!-- _footer: "**FastAPI** : cadre d'API web pour Python, bati sur Starlette et Pydantic." -->
+<!-- _footer: "**FastAPI** : cadre d'API web pour Python, bâti sur Starlette et Pydantic." -->
 ## XXVII. La frontière du cadre
 
 | On n'annote pas | On annote |
@@ -911,7 +907,6 @@ Exercices 6 à 8.
 
 ---
 
-<!-- _footer: "**FastAPI** : cadre d'API web pour Python, bati sur Starlette et Pydantic." -->
 ## V. Une exception se justifie, ou se retire
 
 ```toml
@@ -1134,6 +1129,7 @@ known-first-party = ["app"]
 
 ---
 
+<!-- _footer: "**CI** : intégration continue : les contrôles s'exécutent automatiquement à chaque poussée." -->
 ## II. Le commit est le dernier point de contrôle
 
 ![La chaîne d'une modification, du poste au déploiement, et la frontière où la garantie change de camp](assets/deck/m5c04-frontiere.svg)
@@ -1301,7 +1297,7 @@ L'ordre n'est pas décoratif : les correcteurs instantanés, puis le lint, puis 
 
 ---
 
-<!-- _footer: "**pytest** : outil de test Python : il decouvre les fichiers test_*.py et execute leurs fonctions." -->
+<!-- _footer: "**pytest** : outil de test Python : il découvre les fichiers test_*.py et exécute leurs fonctions." -->
 ## XVI. Trois hooks voisins
 
 | Hook | Ce qu'il attrape |
@@ -2068,7 +2064,7 @@ git push origin v1.4.0
 
 ---
 
-<!-- _footer: "**API** : interface de programmation : ce qu'un programme expose a un autre, sous contrat." -->
+<!-- _footer: "**API** : interface de programmation : ce qu'un programme expose à un autre, sous contrat." -->
 ## XVII. Choisir le numéro de version
 
 - Correctif pour une réparation, mineure pour un ajout compatible.
@@ -2468,7 +2464,7 @@ volumes:
 
 ---
 
-<!-- _footer: "**PRAGMA** : instruction SQLite qui regle un comportement du moteur pour la connexion." -->
+<!-- _footer: "**PRAGMA** : instruction SQLite qui règle un comportement du moteur pour la connexion." -->
 ## XX. Le numéro de schéma est déjà là
 
 - SQLite inscrit un entier dans l'en-tête de son fichier, lisible par `PRAGMA user_version`.
@@ -2487,7 +2483,7 @@ def version_en_base() -> int:
 
 ---
 
-<!-- _footer: "**SQLModel** : bibliotheque qui reunit modele Pydantic et table SQLAlchemy." -->
+<!-- _footer: "**SQLModel** : bibliothèque qui réunit modèle Pydantic et table SQLAlchemy." -->
 ## XXI. Appliquer ce qui manque
 
 ```python
@@ -2522,7 +2518,6 @@ def migre() -> None:
 
 ---
 
-<!-- _footer: "**PRAGMA** : instruction SQLite qui regle un comportement du moteur pour la connexion." -->
 ## XXIII. Une sauvegarde se vérifie
 
 - Une sauvegarde dont personne n'a vérifié la lecture n'est pas une sauvegarde.
@@ -2768,7 +2763,7 @@ async def journaliser(request: Request, call_next) -> Response:
 
 ---
 
-<!-- _footer: "**URL** : adresse d'une ressource : schema, hote, chemin, parametres." -->
+<!-- _footer: "**URL** : adresse d'une ressource : schéma, hôte, chemin, paramètres." -->
 ## XIV. Une ligne, un événement
 
 - Un collecteur lit ligne par ligne : une entrée de dix lignes compte pour dix.
@@ -2860,7 +2855,7 @@ journal.info("essai", extra={"message": "valeur"})
 
 ---
 
-<!-- _footer: "**JSON** : format texte a six types de valeur, celui que l'API echange." -->
+<!-- _footer: "**JSON** : format texte à six types de valeur, celui que l'API échange." -->
 ## XX. Reprendre à un prix : la valeur vient du client
 
 - Écrite telle quelle, quatre mille caractères possibles.
@@ -2978,7 +2973,6 @@ def anonymise_ip(ip: str | None) -> str:
 
 <!-- _class: exercise -->
 
-<!-- _footer: "**JSON** : format texte a six types de valeur, celui que l'API echange." -->
 ## XXVIII. Exercices du chapitre 08
 
 Énoncés et corrigés : [exercices 19 à 21](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/08-journalisation-middleware.md#08-exercices).
@@ -3064,7 +3058,6 @@ def anonymise_ip(ip: str | None) -> str:
 
 ---
 
-<!-- _footer: "**SQLModel** : bibliotheque qui reunit modele Pydantic et table SQLAlchemy." -->
 ## IX. Le contrat minimal et la route de vivacité
 
 ```python
@@ -3163,7 +3156,6 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ---
 
-<!-- _footer: "**HTTP** : protocole requete et reponse sans etat, ou une methode dit l'intention." -->
 ## XVI. Pas de client HTTP dans une image `slim`
 
 - `python:3.12-slim` n'a ni `curl` ni `wget` : d'où la forme `python -c`.
@@ -3958,7 +3950,6 @@ python -m pytest
 <!-- _class: lead -->
 <!-- _header: "" -->
 
-<!-- _footer: "**OWASP** : organisation qui publie le classement des risques applicatifs les plus courants." -->
 # Ce qu'on emporte
 
 - Un défaut se reproduit, une préférence se tranche, une convention se cite.
