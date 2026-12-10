@@ -112,16 +112,11 @@ Le module travaille sur un seul dépôt, celui de l'API de réservation, et ne l
 
 # 01 - Qualité de code, dette et revue
 
-## I. Ce qui distingue un défaut d'une préférence
 
-- Ce qu'on appelle la qualité d'un code
-- Mesurer sans se mentir
-- Une revue de code qui vérifie quelque chose
-- Des commits qu'on peut relire
 
 ---
 
-## II. Trois jugements qu'on confond
+## I. Trois jugements qu'on confond
 
 | Famille | Ce qui la tranche | Ce qui la clôt |
 | --- | --- | --- |
@@ -134,7 +129,7 @@ Le module travaille sur un seul dépôt, celui de l'API de réservation, et ne l
 
 ---
 
-## III. La dette ne se voit pas dans le diff
+## II. La dette ne se voit pas dans le diff
 
 Deux questions la caractérisent : le raccourci était-il délibéré, et était-il prudent.
 
@@ -147,7 +142,7 @@ Le raccourci de janvier et sa correction de juin font des diffs de même taille 
 
 ---
 
-## IV. Ce que la dette prélève
+## III. Ce que la dette prélève
 
 | Poste | Ce qui le fait grandir |
 | --- | --- |
@@ -159,7 +154,7 @@ Une dette qui ne dit ni son taux ni son échéance n'est pas une dette : c'est u
 
 ---
 
-## V. Ce que la machine constate, ce qui reste à l'humain
+## IV. Ce que la machine constate, ce qui reste à l'humain
 
 ![Un changement part à l'outil quand une règle écrite peut le trancher, et revient à la revue sinon](assets/deck/m5c01-frontiere.svg)
 
@@ -168,7 +163,7 @@ Une dette qui ne dit ni son taux ni son échéance n'est pas une dette : c'est u
 
 ---
 
-## VI. Trois conditions pour mécaniser une règle
+## V. Trois conditions pour mécaniser une règle
 
 - La règle est décidable, sans interprétation.
 - Son verdict ne dépend pas de l'intention de l'auteur.
@@ -178,7 +173,7 @@ Une règle qui échoue à la troisième condition finit désactivée, et ne prot
 
 ---
 
-## VII. Ce qui reste humain
+## VI. Ce qui reste humain
 
 | Ce qui reste | Pourquoi aucun outil ne le tranche |
 | --- | --- |
@@ -191,7 +186,7 @@ Une règle qui échoue à la troisième condition finit désactivée, et ne prot
 
 ---
 
-## VIII. Quatre indicateurs, et la conclusion qu'on en tire
+## VII. Quatre indicateurs, et la conclusion qu'on en tire
 
 | Indicateur | Ce qu'il compte | Ce qu'il laisse passer |
 | --- | --- | --- |
@@ -204,7 +199,7 @@ Le calcul est juste dans les quatre cas : c'est la conclusion qu'on en tire qui 
 
 ---
 
-## IX. La complexité se compte, elle ne se juge pas
+## VIII. La complexité se compte, elle ne se juge pas
 
 ```python
 from datetime import datetime
@@ -224,7 +219,7 @@ Aucune des quatre mesures n'a de seuil universel : un seuil posé sans avoir mes
 
 ---
 
-## X. Ce qu'aucun indicateur ne lit
+## IX. Ce qu'aucun indicateur ne lit
 
 - Le nom : des fonctions `traiter`, `gerer`, `donnees` passent tous les seuils.
 - L'intention : deux fonctions opposées, de même taille, sont notées pareil.
@@ -232,7 +227,7 @@ Aucune des quatre mesures n'a de seuil universel : un seuil posé sans avoir mes
 
 ---
 
-## XI. Le test qui ne vérifie rien
+## X. Le test qui ne vérifie rien
 
 ```python
 def test_chevauchement_verifie_par_lui_meme():
@@ -245,7 +240,7 @@ def test_chevauchement_verifie_par_lui_meme():
 
 ---
 
-## XII. Le dépôt de réservation de salles
+## XI. Le dépôt de réservation de salles
 
 ![Les routeurs passent par la session de app/db, les modèles décrivent ce que l'un et l'autre manipulent](assets/deck/m5c01-couches.svg)
 
@@ -255,7 +250,7 @@ def test_chevauchement_verifie_par_lui_meme():
 
 ---
 
-## XIII. Chaque dossier, une responsabilité
+## XII. Chaque dossier, une responsabilité
 
 | Dossier | Responsabilité | Ce qu'il ne fait pas |
 | --- | --- | --- |
@@ -269,7 +264,7 @@ Un routeur expose, un modèle décrit, une session fournit, une configuration li
 
 ---
 
-## XIV. Deux tests de fumée
+## XIII. Deux tests de fumée
 
 ```python
 def test_liste_des_reservations():
@@ -291,7 +286,7 @@ def test_creation_reservation_reussie():
 
 ---
 
-## XV. Ce qu'aucun des deux ne prouve
+## XIV. Ce qu'aucun des deux ne prouve
 
 ![Les deux tests couvrent le chemin nominal, aucun des refus métier n'est exercé](assets/deck/m5c01-tests-fumee.svg)
 
@@ -301,7 +296,7 @@ def test_creation_reservation_reussie():
 
 ---
 
-## XVI. Une route qui attrape tout
+## XV. Une route qui attrape tout
 
 ```python
 @router.post("/", response_model=ClientPublic, status_code=status.HTTP_201_CREATED)
@@ -324,7 +319,7 @@ def create_client(data: ClientPost, session: Session = Depends(get_session)):
 
 ---
 
-## XVII. Une couche qui recopie la suivante
+## XVI. Une couche qui recopie la suivante
 
 ```python
 @staticmethod
@@ -342,7 +337,7 @@ def get_by_id(id: int, session: Session):
 
 ---
 
-## XVIII. Un nom qui masque
+## XVII. Un nom qui masque
 
 ```python
 from ..services import ClientService as service
@@ -361,7 +356,7 @@ def get_client_by_id(client_id: int, session: Session = Depends(get_session)):
 
 ---
 
-## XIX. La longueur ne tranche rien
+## XVIII. La longueur ne tranche rien
 
 ```python
 @staticmethod
@@ -387,7 +382,7 @@ def patch(id: int, data: dict, session: Session):
 
 ---
 
-## XX. La revue qui rate l'essentiel
+## XIX. La revue qui rate l'essentiel
 
 > Le style n'est pas un défaut. Une revue qui ne rend que des remarques de forme n'a pas trouvé de défaut : elle n'en a pas cherché.
 
@@ -396,7 +391,7 @@ def patch(id: int, data: dict, session: Session):
 
 ---
 
-## XXI. Cinq questions, dans cet ordre
+## XX. Cinq questions, dans cet ordre
 
 ![Les cinq questions s'enchaînent, du message au hors-fichier, la forme venant en dernier](assets/deck/m5c01-cinq-questions.svg)
 
@@ -405,7 +400,7 @@ def patch(id: int, data: dict, session: Session):
 
 ---
 
-## XXII. Une remarque exploitable
+## XXI. Une remarque exploitable
 
 - Ce que je vois, et où : sans lui, c'est une opinion.
 - Ce que cela produit : sans lui, la remarque paraît gratuite.
@@ -415,7 +410,7 @@ On commente le code, jamais la personne, et on pose une question quand on n'est 
 
 ---
 
-## XXIII. Trois issues, pas quatre
+## XXII. Trois issues, pas quatre
 
 - On approuve.
 - On approuve sous réserve d'un point nommé.
@@ -425,7 +420,7 @@ Un "à discuter" sans destinataire est une revue qui n'a pas eu lieu.
 
 ---
 
-## XXIV. Une convention de commit, pas une police
+## XXIII. Une convention de commit, pas une police
 
 ```text
 <type>[portée]: <description>
@@ -441,7 +436,7 @@ Un "à discuter" sans destinataire est une revue qui n'a pas eu lieu.
 
 ---
 
-## XXV. Le type relie le message au numéro de version
+## XXIV. Le type relie le message au numéro de version
 
 | Type | Usage | Effet sur la version |
 | --- | --- | --- |
@@ -453,7 +448,7 @@ Un `fix` qui ajoute une fonctionnalité décale le numéro et trompe le lecteur 
 
 ---
 
-## XXVI. Un message qui dit pourquoi
+## XXV. Un message qui dit pourquoi
 
 - Le sujet dit ce qui change, le corps dit pourquoi : c'est lui qui manque partout.
 - Trois lignes suffisent : la situation d'avant, la décision, ce qui a été écarté.
@@ -462,7 +457,7 @@ Un commit lisible se relit seul, se comprend sans ouvrir le diff, et reste vrai 
 
 ---
 
-## XXVII. Un commit, un sujet
+## XXVI. Un commit, un sujet
 
 - Un commit qui traite deux sujets oblige à choisir un type faux pour l'un des deux.
 - La spécification le dit elle-même : deux types, deux commits.
@@ -471,7 +466,7 @@ Un commit lisible se relit seul, se comprend sans ouvrir le diff, et reste vrai 
 
 <!-- _class: exercise -->
 
-## XXVIII. Exercices du chapitre 01
+## XXVII. Exercices du chapitre 01
 
 Énoncés et corrigés : [exercices 1 et 2](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/01-qualite-code.md#01-exercices).
 
@@ -486,18 +481,12 @@ Un commit lisible se relit seul, se comprend sans ouvrir le diff, et reste vrai 
 
 # 02 - Typage statique avec Python
 
-## I. Une annotation ne protège pas, un vérificateur si
 
-- Une annotation n'est pas un contrôle
-- Annoter ce qui compte
-- Lire un message de vérificateur
-- Ce que le typage ne prouve pas
 
-Exercices 3 à 5.
 
 ---
 
-## II. L'interpréteur range l'annotation, il ne la vérifie pas
+## I. L'interpréteur range l'annotation, il ne la vérifie pas
 
 ```python
 salle_id: str = 12          # aucune erreur : 12 reste un entier
@@ -516,7 +505,7 @@ nom_affiche(None)           # rend None, sans lever quoi que ce soit
 
 ---
 
-## III. Deux programmes lisent la même annotation
+## II. Deux programmes lisent la même annotation
 
 ![Le vérificateur compare le code à ses annotations avant l'exécution, l'interpréteur range l'annotation et n'en fait rien](assets/deck/m5c02-deux-lecteurs.svg)
 
@@ -527,7 +516,7 @@ nom_affiche(None)           # rend None, sans lever quoi que ce soit
 
 ---
 
-## IV. Ce qu'il compare, et ce qu'il ne compare pas
+## III. Ce qu'il compare, et ce qu'il ne compare pas
 
 | Question posée au code | Le vérificateur | À l'exécution |
 | --- | --- | --- |
@@ -539,7 +528,7 @@ Aucune annotation ne dit qu'une capacité est positive, qu'une fin suit un débu
 
 ---
 
-## V. Où une annotation rapporte
+## IV. Où une annotation rapporte
 
 - Typer un dépôt entier d'un coup n'est ni utile ni tenable.
 - Une valeur entre dans une fonction, en sort : c'est là qu'un désaccord coûte.
@@ -548,7 +537,7 @@ Aucune annotation ne dit qu'une capacité est positive, qu'une fin suit un débu
 
 ---
 
-## VI. Une signature complète dit ce qu'elle rend
+## V. Une signature complète dit ce qu'elle rend
 
 ```python
 # app/services/reservations.py
@@ -573,7 +562,7 @@ def trouver(reservation_id: int, session: Session) -> Reservation | None:
 
 ---
 
-## VII. `-> None` ne s'oublie pas
+## VI. `-> None` ne s'oublie pas
 
 ```python
 # app/services/reservations.py
@@ -588,7 +577,7 @@ def annuler(reservation: Reservation, session: Session) -> None:
 
 ---
 
-## VIII. `Sequence` en paramètre, un type concret en retour
+## VII. `Sequence` en paramètre, un type concret en retour
 
 | Endroit | Écriture | Ce que ça change |
 | --- | --- | --- |
@@ -600,7 +589,7 @@ def annuler(reservation: Reservation, session: Session) -> None:
 
 ---
 
-## IX. Un message, une forme qui ne change pas
+## VIII. Un message, une forme qui ne change pas
 
 ```text
 app/services/reservations.py:57: error: Item "None" of "Reservation | None" has no attribute "demandeur"  [union-attr]
@@ -613,7 +602,7 @@ app/services/reservations.py:74: error: Need type annotation for "conflits"  [va
 
 ---
 
-## X. Le lire du code d'erreur vers le code source
+## IX. Le lire du code d'erreur vers le code source
 
 ![Un message de vérificateur se lit en quatre parties, du chemin au code entre crochets qui nomme la famille et donc la cause](assets/deck/m5c02-anatomie-message.svg)
 
@@ -622,7 +611,7 @@ app/services/reservations.py:74: error: Need type annotation for "conflits"  [va
 
 ---
 
-## XI. Le code entre crochets sert trois fois
+## X. Le code entre crochets sert trois fois
 
 - Chercher la documentation de la famille, pas du message.
 - Taire un message précis : `# type: ignore[union-attr]`.
@@ -631,7 +620,7 @@ app/services/reservations.py:74: error: Need type annotation for "conflits"  [va
 
 ---
 
-## XII. Le lancer, et ce qu'il laisse dehors
+## XI. Le lancer, et ce qu'il laisse dehors
 
 ```bash
 python -m mypy app
@@ -644,7 +633,7 @@ python -m mypy app
 
 ---
 
-## XIII. Une collection se type par son contenu
+## XII. Une collection se type par son contenu
 
 | Écriture | Ce qu'elle dit | Ce qu'on oublie |
 | --- | --- | --- |
@@ -659,7 +648,7 @@ python -m mypy app
 
 ---
 
-## XIV. L'absence se déclare, `assert` la cache
+## XIII. L'absence se déclare, `assert` la cache
 
 ```python
 # app/services/reservations.py
@@ -676,7 +665,7 @@ def demandeur_de(reservation_id: int, session: Session) -> str:
 
 ---
 
-## XV. Quand `str` accepte tout, même une faute de frappe
+## XIV. Quand `str` accepte tout, même une faute de frappe
 
 ```python
 from typing import Literal, TypedDict
@@ -697,7 +686,7 @@ def enveloppe(code: CodeErreur, message: str) -> CorpsErreur:
 
 ---
 
-## XVI. Ce qu'ils ferment, ce qu'ils ne ferment pas
+## XV. Ce qu'ils ferment, ce qu'ils ne ferment pas
 
 | Type | Il refuse | Sa limite |
 | --- | --- | --- |
@@ -709,7 +698,7 @@ def enveloppe(code: CodeErreur, message: str) -> CorpsErreur:
 
 ---
 
-## XVII. Trois causes, trois correctifs
+## XVI. Trois causes, trois correctifs
 
 | Message | La cause | Le correctif utile |
 | --- | --- | --- |
@@ -722,7 +711,7 @@ def enveloppe(code: CodeErreur, message: str) -> CorpsErreur:
 
 ---
 
-## XVIII. Un périmètre qui progresse
+## XVII. Un périmètre qui progresse
 
 ![L'ordre de conversion va des services aux tests, et chaque paquet converti retire une exception jusqu'au défaut strict](assets/deck/m5c02-perimetre.svg)
 
@@ -732,7 +721,7 @@ def enveloppe(code: CodeErreur, message: str) -> CorpsErreur:
 
 ---
 
-## XIX. Le progrès se mesure, il ne se raconte pas
+## XVIII. Le progrès se mesure, il ne se raconte pas
 
 - Deux nombres : le compte d'erreurs, le compte de fonctions non annotées.
 - Un module converti ne revient pas en arrière : il entre dans la configuration.
@@ -740,7 +729,7 @@ def enveloppe(code: CodeErreur, message: str) -> CorpsErreur:
 
 ---
 
-## XX. Une configuration qui échoue au bon endroit
+## XIX. Une configuration qui échoue au bon endroit
 
 ```toml
 [tool.mypy]
@@ -762,7 +751,7 @@ disallow_untyped_defs = false
 
 ---
 
-## XXI. Chaque ligne porte une décision
+## XX. Chaque ligne porte une décision
 
 | Clé | Ce qu'elle décide |
 | --- | --- |
@@ -776,7 +765,7 @@ disallow_untyped_defs = false
 
 ---
 
-## XXII. Une exception porte sa sortie
+## XXI. Une exception porte sa sortie
 
 - Un `overrides` nomme un paquet précis, jamais une expression large.
 - Il dit pourquoi il existe et ce qui le fera disparaître.
@@ -786,7 +775,7 @@ disallow_untyped_defs = false
 
 ---
 
-## XXIII. Ce qui entre dans le programme n'a pas de type
+## XXII. Ce qui entre dans le programme n'a pas de type
 
 ![Des octets au modèle Pydantic puis au service : le vérificateur ne voit rien avant le modèle, c'est Pydantic qui refuse](assets/deck/m5c02-frontiere-reseau.svg)
 
@@ -795,7 +784,7 @@ disallow_untyped_defs = false
 
 ---
 
-## XXIV. Le seul `cast` défendable
+## XXIII. Le seul `cast` défendable
 
 ```python
 from typing import cast
@@ -816,7 +805,7 @@ def relire(cle: str) -> ReservationCreate:
 
 ---
 
-## XXV. Le type juste, la valeur fausse
+## XXIV. Le type juste, la valeur fausse
 
 - Un effectif entier peut dépasser la capacité de la salle : le type est bon.
 - Une salle déjà prise sur la même plage a de bons types et viole la règle.
@@ -824,7 +813,7 @@ def relire(cle: str) -> ReservationCreate:
 
 ---
 
-## XXVI. Trois pannes qui passent un contrôle vert
+## XXV. Trois pannes qui passent un contrôle vert
 
 - Une règle de valeur que le type ne sait pas exprimer : une capacité positive.
 - Un état partagé qui change entre la lecture et l'écriture.
@@ -832,7 +821,7 @@ def relire(cle: str) -> ReservationCreate:
 
 ---
 
-## XXVII. La frontière du cadre
+## XXVI. La frontière du cadre
 
 | On n'annote pas | On annote |
 | --- | --- |
@@ -847,7 +836,7 @@ def relire(cle: str) -> ReservationCreate:
 
 <!-- _class: exercise -->
 
-## XXVIII. Exercices du chapitre 02
+## XXVII. Exercices du chapitre 02
 
 Énoncés et corrigés : [exercices 3 à 5](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/02-typage.md#02-exercices).
 
@@ -863,19 +852,12 @@ def relire(cle: str) -> ReservationCreate:
 
 # 03 - Lint et formatage avec Ruff
 
-## I. Sortir le style du débat
 
-- Deux gestes différents sous un même outil
-- Choisir les règles qu'on active
-- Formater sans débat
-- Une configuration réelle et ce qu'elle dit
-- Traiter une alerte sans la taire
 
-Exercices 6 à 8.
 
 ---
 
-## II. Deux gestes, deux effets
+## I. Deux gestes, deux effets
 
 ![Le lint lit le fichier et rend des reproches ; le formateur réécrit le fichier et ne dit rien quand tout va bien](assets/deck/m5c03-deux-gestes.svg)
 
@@ -885,7 +867,7 @@ Exercices 6 à 8.
 
 ---
 
-## III. Le code de sortie, seule chose qu'un pipeline regarde
+## II. Le code de sortie, seule chose qu'un pipeline regarde
 
 | Code | Signification |
 | --- | --- |
@@ -898,7 +880,7 @@ Exercices 6 à 8.
 
 ---
 
-## IV. Formater d'abord, discuter ensuite
+## III. Formater d'abord, discuter ensuite
 
 ![Sur le fichier de l'exercice 7, le formateur seul fait tomber les alertes de trente à vingt-sept](assets/deck/m5c03-ordre-des-gestes.svg)
 
@@ -907,7 +889,7 @@ Exercices 6 à 8.
 
 ---
 
-## V. Une exception se justifie, ou se retire
+## IV. Une exception se justifie, ou se retire
 
 ```toml
 [tool.ruff.lint]
@@ -927,7 +909,7 @@ ignore = [
 
 ---
 
-## VI. Un outil qui en remplace plusieurs
+## V. Un outil qui en remplace plusieurs
 
 Ruff réimplémente en Rust plus de neuf cents règles, reprises de Flake8, d'isort, de pydocstyle et de pyupgrade.
 
@@ -945,7 +927,7 @@ Ruff réimplémente en Rust plus de neuf cents règles, reprises de Flake8, d'is
 
 ---
 
-## VII. Ce que Ruff ne fait pas
+## VI. Ce que Ruff ne fait pas
 
 - Il ne vérifie pas les types : une annotation fausse le laisse muet.
 - Il ne lit pas les versions installées.
@@ -954,7 +936,7 @@ Ruff réimplémente en Rust plus de neuf cents règles, reprises de Flake8, d'is
 
 ---
 
-## VIII. Le jeu par défaut n'est pas vide
+## VII. Le jeu par défaut n'est pas vide
 
 - `F`, `E`, `B`, `UP` et `RUF` sont actifs sans un mot de configuration.
 - La composition grandit au fil des versions : la règle ajoutée demain arrive sans préavis.
@@ -962,7 +944,7 @@ Ruff réimplémente en Rust plus de neuf cents règles, reprises de Flake8, d'is
 
 ---
 
-## IX. Un ensemble tenable, sauf les docstrings
+## VIII. Un ensemble tenable, sauf les docstrings
 
 - Les huit familles du socle forment un ensemble tenable pour ce code.
 - `D`, reprise de pydocstyle, vérifie la présence et la forme, pas la véracité.
@@ -970,14 +952,14 @@ Ruff réimplémente en Rust plus de neuf cents règles, reprises de Flake8, d'is
 
 ---
 
-## X. select = ["ALL"] n'est pas une réponse
+## IX. select = ["ALL"] n'est pas une réponse
 
 - Il active les règles instables et celles qui se contredisent.
 - Chaque mise à jour en ajoute : le dépôt échoue un matin pour une règle que personne n'a lue.
 
 ---
 
-## XI. Le bruit est la monnaie de l'attention
+## X. Le bruit est la monnaie de l'attention
 
 - Une règle qu'on ne peut satisfaire finit en `noqa` ; un fichier semé de `noqa` ne se relit plus.
 - `S` penche vers le faux positif : `S101` signale tout `assert`, absurde dans un test.
@@ -985,7 +967,7 @@ Ruff réimplémente en Rust plus de neuf cents règles, reprises de Flake8, d'is
 
 ---
 
-## XII. Un remplacement de Black, une surface minuscule
+## XI. Un remplacement de Black, une surface minuscule
 
 - Sur un dépôt déjà formaté par Black, plus de 99,9 pour cent des lignes sortent identiques.
 - Quatre réglages seulement, dont la largeur, écrite une fois pour le linter et le formateur.
@@ -993,7 +975,7 @@ Ruff réimplémente en Rust plus de neuf cents règles, reprises de Flake8, d'is
 
 ---
 
-## XIII. Formater supprime une discussion, pas un défaut
+## XII. Formater supprime une discussion, pas un défaut
 
 - Il ne rend pas le code juste : il rend les différences lisibles.
 - La moitié des remarques de revue portent sur des espaces.
@@ -1001,7 +983,7 @@ Ruff réimplémente en Rust plus de neuf cents règles, reprises de Flake8, d'is
 
 ---
 
-## XIV. Deux commits, pas un
+## XIII. Deux commits, pas un
 
 - Une première passe touche presque tous les fichiers : mêlée à une correction, le diff ne se relit plus.
 - Un commit de mise en forme, puis un commit de correction : `git blame` reste utilisable.
@@ -1009,7 +991,7 @@ Ruff réimplémente en Rust plus de neuf cents règles, reprises de Flake8, d'is
 
 ---
 
-## XV. Lire un pyproject.toml de référence
+## XIV. Lire un pyproject.toml de référence
 
 La configuration que porte le socle, écrite pour Python 3.12 et un code rangé sous `app/`.
 
@@ -1033,7 +1015,7 @@ ignore = [
 
 ---
 
-## XVI. select puis ignore
+## XV. select puis ignore
 
 - `select` puis `ignore` se lisent dans cet ordre : huit familles actives, quatre codes retirés.
 - Un `ignore` qui porte sur une famille absente de `select` ne fait rien.
@@ -1041,14 +1023,14 @@ ignore = [
 
 ---
 
-## XVII. Deux pièges de la configuration recopiée
+## XVI. Deux pièges de la configuration recopiée
 
 - `per-file-ignores` cite `S101` : sans la famille `S`, il ne protège rien.
 - `target-version` décide des modernisations : sur `py312`, `UP046` réclame la syntaxe de 3.12.
 
 ---
 
-## XVIII. Un seul fichier, à la racine
+## XVII. Un seul fichier, à la racine
 
 ![La configuration de la racine couvre le dépôt ; un second pyproject.toml dans un sous-dossier l'emporte pour ses fichiers et rien ne le signale](assets/deck/m5c03-config-racine.svg)
 
@@ -1058,7 +1040,7 @@ ignore = [
 
 ---
 
-## XIX. Dire à l'outil ce qui appartient au projet
+## XVIII. Dire à l'outil ce qui appartient au projet
 
 ```toml
 [tool.ruff.lint.isort]
@@ -1071,7 +1053,7 @@ known-first-party = ["app"]
 
 ---
 
-## XX. Quatre formes de silence, et leur portée
+## XIX. Quatre formes de silence, et leur portée
 
 | Forme | Portée | Quand elle se défend |
 | --- | --- | --- |
@@ -1086,7 +1068,7 @@ known-first-party = ["app"]
 
 ---
 
-## XXI. Le `noqa` oublié ment deux fois
+## XX. Le `noqa` oublié ment deux fois
 
 - Il ne protège plus rien, et il cache la prochaine alerte du même code.
 - `RUF100` le signale, `--fix` le retire, `--extend-select RUF100` l'ajoute à une campagne.
@@ -1094,7 +1076,7 @@ known-first-party = ["app"]
 
 ---
 
-## XXII. Le `noqa` qui ne dit rien
+## XXI. Le `noqa` qui ne dit rien
 
 - Sans code, il couvre toutes les règles de sa ligne, même celles qui n'existaient pas encore.
 - Trois questions le précèdent : quelle règle, pourquoi ce code est correct, qu'est-ce qui supprimerait le besoin.
@@ -1104,7 +1086,7 @@ known-first-party = ["app"]
 
 <!-- _class: exercise -->
 
-## XXIII. Exercices du chapitre 03
+## XXII. Exercices du chapitre 03
 
 Énoncés et corrigés : [exercices 6 à 8](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/03-lint-format.md#03-exercices).
 
@@ -1120,16 +1102,11 @@ known-first-party = ["app"]
 
 # 04 - pre-commit et contrôles avant commit
 
-## I. Le contrôle le plus proche du code
 
-- Le commit comme dernier point de contrôle
-- Le fichier de configuration
-- Choisir ce qui va dans un hook
-- Installer, réparer, contourner
 
 ---
 
-## II. Le commit est le dernier point de contrôle
+## I. Le commit est le dernier point de contrôle
 
 ![La chaîne d'une modification, du poste au déploiement, et la frontière où la garantie change de camp](assets/deck/m5c04-frontiere.svg)
 
@@ -1140,7 +1117,7 @@ known-first-party = ["app"]
 
 ---
 
-## III. Ce que le hook regarde : l'index
+## II. Ce que le hook regarde : l'index
 
 - Git lance `.git/hooks/pre-commit` juste avant de créer le commit.
 - Un code de sortie non nul, et le commit n'a pas lieu.
@@ -1149,7 +1126,7 @@ known-first-party = ["app"]
 
 ---
 
-## IV. Quatre limites, et la plus importante
+## III. Quatre limites, et la plus importante
 
 | Limite | Ce qu'il faut en conclure |
 | --- | --- |
@@ -1162,7 +1139,7 @@ Un contrôle qui n'existe que sur votre machine est une habitude, pas un contrô
 
 ---
 
-## V. Ce que la revue y gagne
+## IV. Ce que la revue y gagne
 
 - Ce que le hook attrape ne se discute plus en revue.
 - Une espace en fin de ligne n'est pas un sujet de relecture.
@@ -1170,7 +1147,7 @@ Un contrôle qui n'existe que sur votre machine est une habitude, pas un contrô
 
 ---
 
-## VI. Un fichier, à la racine du dépôt
+## V. Un fichier, à la racine du dépôt
 
 ![Trois niveaux : le fichier, une entrée par dépôt de hooks, puis la liste des identifiants retenus](assets/deck/m5c04-anatomie.svg)
 
@@ -1180,7 +1157,7 @@ Un contrôle qui n'existe que sur votre machine est une habitude, pas un contrô
 
 ---
 
-## VII. La configuration du socle
+## VI. La configuration du socle
 
 ```yaml
 repos:
@@ -1205,7 +1182,7 @@ repos:
 
 ---
 
-## VIII. Les clés d'un hook
+## VII. Les clés d'un hook
 
 | Clé | Ce qu'elle change |
 | --- | --- |
@@ -1219,7 +1196,7 @@ Les mêmes clés existent au-dessus de `repos`, avec une portée qui vaut pour t
 
 ---
 
-## IX. Un vérificateur qui voit le projet
+## VIII. Un vérificateur qui voit le projet
 
 ```yaml
   - repo: https://github.com/pre-commit/mirrors-mypy
@@ -1239,7 +1216,7 @@ Les mêmes clés existent au-dessus de `repos`, avec une portée qui vaut pour t
 
 ---
 
-## X. `files` et `exclude`
+## IX. `files` et `exclude`
 
 - Des expressions régulières cherchées dans le chemin relatif, pas des motifs glob.
 - Un point y vaut n'importe quel caractère ; `^` ancre le début du chemin.
@@ -1247,7 +1224,7 @@ Les mêmes clés existent au-dessus de `repos`, avec une portée qui vaut pour t
 
 ---
 
-## XI. Épingler, jamais suivre
+## X. Épingler, jamais suivre
 
 - `rev` désigne la révision à laquelle le dépôt de hooks est cloné.
 - `v6.0.0` fige un contenu ; un nom de branche ne fige rien.
@@ -1256,7 +1233,7 @@ Les mêmes clés existent au-dessus de `repos`, avec une portée qui vaut pour t
 
 ---
 
-## XII. Le coût d'une rev figée
+## XI. Le coût d'une rev figée
 
 - Une rev figée n'attrape pas les règles publiées après elle.
 - Elle se paie d'une commande et d'un commit : `pre-commit autoupdate`.
@@ -1265,7 +1242,7 @@ Les mêmes clés existent au-dessus de `repos`, avec une portée qui vaut pour t
 
 ---
 
-## XIII. La contrainte de vitesse
+## XII. La contrainte de vitesse
 
 - Un hook s'exécute pendant qu'on attend.
 - Quelques secondes agacent ; au-delà d'une dizaine, on cherche à passer à côté.
@@ -1274,7 +1251,7 @@ Les mêmes clés existent au-dessus de `repos`, avec une portée qui vaut pour t
 
 ---
 
-## XIV. Sur un dépôt qui a déjà vécu
+## XIII. Sur un dépôt qui a déjà vécu
 
 - Une chaîne installée telle quelle produit des centaines d'échecs le premier jour.
 - Un échec qu'on n'a pas causé est un échec qu'on n'a pas envie de corriger.
@@ -1282,7 +1259,7 @@ Les mêmes clés existent au-dessus de `repos`, avec une portée qui vaut pour t
 
 ---
 
-## XV. Les six hooks du socle
+## XIV. Les six hooks du socle
 
 | Hook | Ce qu'il fait | Effet |
 | --- | --- | --- |
@@ -1297,7 +1274,7 @@ L'ordre n'est pas décoratif : les correcteurs instantanés, puis le lint, puis 
 
 ---
 
-## XVI. Trois hooks voisins
+## XV. Trois hooks voisins
 
 | Hook | Ce qu'il attrape |
 | --- | --- |
@@ -1310,7 +1287,7 @@ Ces contrôles arrêtent des oublis, jamais une erreur de logique.
 
 ---
 
-## XVII. Le leurre du secret
+## XVI. Le leurre du secret
 
 - `detect-private-key` reconnaît un bloc de clé privée par son en-tête.
 - Il ne voit pas un jeton collé dans un fichier de configuration.
@@ -1319,7 +1296,7 @@ Ces contrôles arrêtent des oublis, jamais une erreur de logique.
 
 ---
 
-## XVIII. Ce qui reste, ce qui part en CI
+## XVII. Ce qui reste, ce qui part en CI
 
 | Contrôle | Où | Pourquoi |
 | --- | --- | --- |
@@ -1332,7 +1309,7 @@ Ce qui doit être garanti va en CI : un job ne se saute pas tout seul. Ce qui do
 
 ---
 
-## XIX. La même chaîne des deux côtés
+## XVIII. La même chaîne des deux côtés
 
 ```bash
 pre-commit run --all-files
@@ -1346,7 +1323,7 @@ pre-commit run --from-ref origin/HEAD --to-ref HEAD
 
 ---
 
-## XX. Installer, puis passer une première fois
+## XIX. Installer, puis passer une première fois
 
 ```bash
 pre-commit install
@@ -1364,7 +1341,7 @@ pre-commit installed at .git/hooks/pre-commit
 
 ---
 
-## XXI. Quatre gestes autour de l'installation
+## XX. Quatre gestes autour de l'installation
 
 | Commande | Ce qu'elle fait |
 | --- | --- |
@@ -1377,7 +1354,7 @@ Les environnements vivent dans `~/.cache/pre-commit`, déplaçables par `PRE_COM
 
 ---
 
-## XXII. Le premier passage révèle la dette
+## XXI. Le premier passage révèle la dette
 
 - Le premier passage sur tout le dépôt est le plus lent : il installe les environnements.
 - Il révèle d'un coup la dette de forme accumulée avant la chaîne.
@@ -1395,7 +1372,7 @@ ruff format..............................................................Passed
 
 ---
 
-## XXIII. Un hook qui réécrit échoue exprès
+## XXII. Un hook qui réécrit échoue exprès
 
 ```bash
 git add notes.md
@@ -1416,7 +1393,7 @@ Fixing notes.md
 
 ---
 
-## XXIV. Le tour complet d'un hook qui corrige
+## XXIII. Le tour complet d'un hook qui corrige
 
 ![Le commit refusé, la correction lue, indexée, puis rejouée : le même commit aboutit au second passage](assets/deck/m5c04-cycle-blocage.svg)
 
@@ -1427,7 +1404,7 @@ Fixing notes.md
 
 ---
 
-## XXV. Un hook qui bloque à tort
+## XXIV. Un hook qui bloque à tort
 
 | Situation | La réponse |
 | --- | --- |
@@ -1439,7 +1416,7 @@ Réparer ne veut jamais dire désactiver : retirer un hook du fichier commun le 
 
 ---
 
-## XXVI. L'exception et le déplacement
+## XXV. L'exception et le déplacement
 
 - La sortie se lit dans l'ordre : hook, fichier, `files were modified`.
 - Une exception se commente avec la raison, pas avec la constatation.
@@ -1447,7 +1424,7 @@ Réparer ne veut jamais dire désactiver : retirer un hook du fichier commun le 
 
 ---
 
-## XXVII. Contourner un hook
+## XXVI. Contourner un hook
 
 ```bash
 SKIP=trailing-whitespace,end-of-file-fixer git commit -m "docs: ajouter une note de passage"
@@ -1467,7 +1444,7 @@ ruff format..............................................................Passed
 
 ---
 
-## XXVIII. La trace dans le message
+## XXVII. La trace dans le message
 
 ```text
 interruption: livrer le correctif de capacite avant la revue
@@ -1482,7 +1459,7 @@ le push, et le point est note dans la proposition de modification.
 
 ---
 
-## XXIX. Ce qui rend le contournement acceptable
+## XXVIII. Ce qui rend le contournement acceptable
 
 ![Deux leviers de contournement, deux portées, et la trace qui rend le geste relisible](assets/deck/m5c04-contournement.svg)
 
@@ -1494,7 +1471,7 @@ le push, et le point est note dans la proposition de modification.
 
 <!-- _class: exercise -->
 
-## XXX. Exercices du chapitre 04
+## XXIX. Exercices du chapitre 04
 
 Énoncés et corrigés : [exercices 9 et 10](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/04-pre-commit.md#04-exercices).
 
@@ -1509,16 +1486,11 @@ le push, et le point est note dans la proposition de modification.
 
 # 05 - Premier pipeline GitHub Actions : intégration continue
 
-## I. Ce que la machine refait sans nous
 
-- Anatomie d'un workflow
-- Les déclencheurs qu'on utilise vraiment
-- Secrets, variables et contexte
-- Lire un échec
 
 ---
 
-## II. Ce que le hook local ne couvre pas
+## I. Ce que le hook local ne couvre pas
 
 ![Du commit au verdict : le hook juge un poste, le workflow juge la fusion](assets/deck/m5c05-chaine-controle.svg)
 
@@ -1528,7 +1500,7 @@ le push, et le point est note dans la proposition de modification.
 
 ---
 
-## III. Le seul emplacement que GitHub lit
+## II. Le seul emplacement que GitHub lit
 
 - GitHub ne lit que `.github/workflows/`, à la racine du dépôt.
 - Seuls les fichiers `.yml` et `.yaml` qu'il contient sont exécutés.
@@ -1536,7 +1508,7 @@ le push, et le point est note dans la proposition de modification.
 
 ---
 
-## IV. Trois clés, et le fichier tourne
+## III. Trois clés, et le fichier tourne
 
 ```yaml
 # .github/workflows/tests.yml
@@ -1563,7 +1535,7 @@ jobs:
 
 ---
 
-## V. Quatre mots, quatre portées
+## IV. Quatre mots, quatre portées
 
 | Mot | Ce qu'il délimite | Ce qui est partagé |
 | --- | --- | --- |
@@ -1576,7 +1548,7 @@ jobs:
 
 ---
 
-## VI. Une machine par job, un disque par job
+## V. Une machine par job, un disque par job
 
 ![Un workflow contient des jobs, un job contient des étapes, chaque job tourne sur un runner neuf](assets/deck/m5c05-anatomie.svg)
 
@@ -1586,7 +1558,7 @@ jobs:
 
 ---
 
-## VII. Une étiquette majeure n'est pas une version figée
+## VI. Une étiquette majeure n'est pas une version figée
 
 | Action | Version relevée le 10 décembre 2026 | Écrite dans le fichier |
 | --- | --- | --- |
@@ -1599,7 +1571,7 @@ jobs:
 
 ---
 
-## VIII. Deux déclencheurs, deux mesures
+## VII. Deux déclencheurs, deux mesures
 
 ![Le push mesure une branche, le pull_request mesure le résultat de la fusion](assets/deck/m5c05-deux-declencheurs.svg)
 
@@ -1609,7 +1581,7 @@ jobs:
 
 ---
 
-## IX. Le bouton, et le commit qu'on écarte
+## VIII. Le bouton, et le commit qu'on écarte
 
 - `workflow_dispatch` ajoute un bouton, à condition de le déclarer dans `on`.
 - Le bouton n'existe que depuis la version du fichier présente sur la branche principale.
@@ -1617,7 +1589,7 @@ jobs:
 
 ---
 
-## X. Ce qui ne doit pas déclencher le pipeline
+## IX. Ce qui ne doit pas déclencher le pipeline
 
 - Un dépôt mêle code et documentation : `paths` et `paths-ignore` trient ce qui déclenche.
 - Filtré, un contrôle obligatoire ne rend aucun statut, et la fusion attend indéfiniment.
@@ -1625,7 +1597,7 @@ jobs:
 
 ---
 
-## XI. Trois blocs, quatre étapes
+## X. Trois blocs, quatre étapes
 
 - Le fichier tient en un nom, un déclencheur et un job `tests` de quatre étapes.
 - `actions/checkout@v7` copie le dépôt dans le répertoire de travail du runner.
@@ -1634,7 +1606,7 @@ jobs:
 
 ---
 
-## XII. Deux détails qu'on lit plutôt que survoler
+## XI. Deux détails qu'on lit plutôt que survoler
 
 - `python -m pip` désigne le pip de l'interpréteur installé, `pip` seul dépend du `PATH`.
 - `python -m pytest` ajoute la racine du dépôt au chemin d'import.
@@ -1642,7 +1614,7 @@ jobs:
 
 ---
 
-## XIII. Ajouter le typage et le lint
+## XII. Ajouter le typage et le lint
 
 ```yaml
       - name: Vérifier le style
@@ -1658,7 +1630,7 @@ jobs:
 
 ---
 
-## XIV. L'ordre des étapes décide de ce qu'on voit d'abord
+## XIII. L'ordre des étapes décide de ce qu'on voit d'abord
 
 - Une étape qui échoue arrête le job : l'ordre choisit ce qui tombe en premier.
 - `ruff check` répond en moins d'une seconde, la suite en dizaines de secondes.
@@ -1666,7 +1638,7 @@ jobs:
 
 ---
 
-## XV. Le hook local ne remplit pas l'environnement du job
+## XIV. Le hook local ne remplit pas l'environnement du job
 
 - pre-commit installe chaque outil dans un environnement isolé, propre au hook.
 - Le job ne connaît que `requirements-dev.txt` : `ruff` et `mypy` doivent y figurer.
@@ -1674,7 +1646,7 @@ jobs:
 
 ---
 
-## XVI. Publier un rapport, et le relire
+## XV. Publier un rapport, et le relire
 
 ```yaml
       - name: Lancer la suite
@@ -1694,7 +1666,7 @@ jobs:
 
 ---
 
-## XVII. Le rapport n'est pas un verdict
+## XVI. Le rapport n'est pas un verdict
 
 - `if-no-files-found: error` transforme l'oubli en échec, `warn` le laisse passer.
 - Aucun `--cov-fail-under` : réglé sur un dépôt qui s'écrit, il échoue sur du code absent.
@@ -1702,7 +1674,7 @@ jobs:
 
 ---
 
-## XVIII. Secret, variable, variable d'environnement
+## XVII. Secret, variable, variable d'environnement
 
 | Ce que c'est | Où on l'écrit | Comment on la lit | Masquée dans les journaux |
 | --- | --- | --- | --- |
@@ -1715,7 +1687,7 @@ jobs:
 
 ---
 
-## XIX. GITHUB_TOKEN, et ce qu'on lui accorde
+## XVIII. GITHUB_TOKEN, et ce qu'on lui accorde
 
 ```yaml
 permissions:
@@ -1728,7 +1700,7 @@ permissions:
 
 ---
 
-## XX. Un secret transformé n'est plus masqué
+## XIX. Un secret transformé n'est plus masqué
 
 ![Le masquage cherche la chaîne exacte ; une valeur transformée ou un artefact y échappe](assets/deck/m5c05-masquage.svg)
 
@@ -1738,7 +1710,7 @@ permissions:
 
 ---
 
-## XXI. Mettre les dépendances en cache
+## XX. Mettre les dépendances en cache
 
 ```yaml
       - uses: actions/setup-python@v7
@@ -1755,7 +1727,7 @@ permissions:
 
 ---
 
-## XXII. Le cycle du cache
+## XXI. Le cycle du cache
 
 ![La clé se dérive du contenu des fichiers nommés ; sans correspondance, l'installation repart à froid](assets/deck/m5c05-cache.svg)
 
@@ -1765,7 +1737,7 @@ permissions:
 
 ---
 
-## XXIII. Ce qui rallonge un run sans qu'on le voie
+## XXII. Ce qui rallonge un run sans qu'on le voie
 
 - L'installation à froid, tant que le cache est vide.
 - La suite, surtout ses tests qui ouvrent une base ou appellent une route.
@@ -1774,7 +1746,7 @@ permissions:
 
 ---
 
-## XXIV. Matrice et nombre de jobs
+## XXIII. Matrice et nombre de jobs
 
 - Une matrice de versions multiplie tout par son nombre de lignes.
 - Sur un socle à une seule version de Python, elle double la durée pour un gain nul.
@@ -1783,7 +1755,7 @@ permissions:
 
 ---
 
-## XXV. La famille d'échec, avant le message
+## XXIV. La famille d'échec, avant le message
 
 | Famille | Ce qu'on voit | Premier réflexe |
 | --- | --- | --- |
@@ -1795,7 +1767,7 @@ permissions:
 
 ---
 
-## XXVI. Deux familles qu'on lit sans journal
+## XXV. Deux familles qu'on lit sans journal
 
 - Syntaxe : aucune étape rouge, parce qu'aucune n'a commencé.
 - Permission : le job tourne, tout passe, puis un appel est refusé.
@@ -1803,14 +1775,14 @@ permissions:
 
 ---
 
-## XXVII. Le nom de l'étape est ce qu'on lit en premier
+## XXVI. Le nom de l'étape est ce qu'on lit en premier
 
 - Une étape sans `name` s'affiche sous sa commande tronquée.
 - Une étape nommée s'affiche sous une phrase, et c'est cette phrase qu'on lit d'abord.
 
 ---
 
-## XXVIII. Ce qui rend un rouge muet
+## XXVII. Ce qui rend un rouge muet
 
 - Une commande qui finit par un tube rend le code de la dernière.
 - Un `tee` vers un fichier rend zéro quand les tests échouent.
@@ -1819,7 +1791,7 @@ permissions:
 
 ---
 
-## XXIX. Avertir n'est pas échouer
+## XXVIII. Avertir n'est pas échouer
 
 ```yaml
   audit:
@@ -1840,7 +1812,7 @@ permissions:
 
 ---
 
-## XXX. Deux contrôles ne se tolèrent jamais
+## XXIX. Deux contrôles ne se tolèrent jamais
 
 - La suite de tests et la vérification des types sur le code neuf.
 - Le seuil de couverture s'affiche et ne décide pas.
@@ -1851,7 +1823,7 @@ permissions:
 
 <!-- _class: exercise -->
 
-## XXXI. Exercices du chapitre 05
+## XXX. Exercices du chapitre 05
 
 Énoncés et corrigés : [exercices 11 à 13](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/05-github-actions-ci.md#05-exercices).
 
@@ -1867,16 +1839,11 @@ permissions:
 
 # 06 - Second pipeline GitHub Actions : build et préparation du déploiement
 
-## I. Livrer n'est pas intégrer
 
-- Deux pipelines, et non un pipeline à conditions
-- Construire et publier une image
-- Livrer sur un tag
-- Ce qui garde un build reproductible
 
 ---
 
-## II. Deux pipelines, deux moments
+## I. Deux pipelines, deux moments
 
 ![Un changement proposé rend un verdict ; un tag déclenche une construction publiée au registre, la flèche vers une machine restant en pointillé](assets/deck/m5c06-deux-pipelines.svg)
 
@@ -1887,7 +1854,7 @@ permissions:
 
 ---
 
-## III. Le second fichier, et son déclencheur
+## II. Le second fichier, et son déclencheur
 
 ```yaml
 # .github/workflows/cd.yml
@@ -1904,7 +1871,7 @@ on:
 
 ---
 
-## IV. Le coût d'un pipeline unique
+## III. Le coût d'un pipeline unique
 
 ```yaml
 jobs:
@@ -1924,7 +1891,7 @@ jobs:
 
 ---
 
-## V. Trois coûts, tous lisibles dans le fichier
+## IV. Trois coûts, tous lisibles dans le fichier
 
 - Les permissions se déclarent par job, jamais par étape.
 - Une permission inutilisée reste ouverte à tout ce que le job exécute.
@@ -1933,7 +1900,7 @@ jobs:
 
 ---
 
-## VI. Un droit d'écrire, pas un secret à créer
+## V. Un droit d'écrire, pas un secret à créer
 
 ![Deux permissions et ce que chacune ouvre ; sans packages: write la connexion réussit et la publication est refusée](assets/deck/m5c06-droits.svg)
 
@@ -1943,7 +1910,7 @@ jobs:
 
 ---
 
-## VII. Se connecter depuis le runner
+## VI. Se connecter depuis le runner
 
 ```yaml
 permissions:
@@ -1965,7 +1932,7 @@ permissions:
 
 ---
 
-## VIII. Le paquet qui refuse le push
+## VII. Le paquet qui refuse le push
 
 - Un paquet du même nom, publié ailleurs et non relié, refuse `GITHUB_TOKEN`.
 - L'étiquette `org.opencontainers.image.source` du Dockerfile le relie au dépôt.
@@ -1973,7 +1940,7 @@ permissions:
 
 ---
 
-## IX. Trois étiquettes, trois promesses
+## VIII. Trois étiquettes, trois promesses
 
 | Étiquette | Ce qu'elle dit | Ce qu'elle trompe |
 | --- | --- | --- |
@@ -1985,7 +1952,7 @@ permissions:
 
 ---
 
-## X. `build-push-action` porte les trois
+## IX. `build-push-action` porte les trois
 
 ```yaml
 - name: Construire et publier
@@ -2006,7 +1973,7 @@ permissions:
 
 ---
 
-## XI. Le nom du paquet ne se déduit pas du dépôt
+## X. Le nom du paquet ne se déduit pas du dépôt
 
 - Le nom se choisit une fois, s'écrit en minuscules, se réutilise partout.
 - Une majuscule fait échouer la publication : le registre veut un nom en minuscules.
@@ -2014,7 +1981,7 @@ permissions:
 
 ---
 
-## XII. Un run vert ne prouve pas qu'une image existe
+## XI. Un run vert ne prouve pas qu'une image existe
 
 - Une étape écartée par une condition : le run est vert, rien n'est publié.
 - Un `push` resté à `false` construit l'image sans la pousser.
@@ -2022,7 +1989,7 @@ permissions:
 
 ---
 
-## XIII. Le digest, seule preuve du contenu
+## XII. Le digest, seule preuve du contenu
 
 - La publication rend une empreinte de contenu dans `steps.publication.outputs.digest`.
 - Cette empreinte commence par `sha256:` et désigne les octets, pas une intention.
@@ -2030,7 +1997,7 @@ permissions:
 
 ---
 
-## XIV. Prouver depuis un poste
+## XIII. Prouver depuis un poste
 
 ```bash
 docker login ghcr.io
@@ -2043,7 +2010,7 @@ docker pull ghcr.io/diginamic/reservation@sha256:0f1c2e9a5b7d4c3e8a6f0b2d1c9e7a5
 
 ---
 
-## XV. Le tag est un nom posé sur un commit
+## XIV. Le tag est un nom posé sur un commit
 
 ![Un commit est une étape de l'histoire, une branche avance, un tag nomme un commit sans le déplacer](assets/deck/m5c06-trois-noms.svg)
 
@@ -2052,7 +2019,7 @@ docker pull ghcr.io/diginamic/reservation@sha256:0f1c2e9a5b7d4c3e8a6f0b2d1c9e7a5
 
 ---
 
-## XVI. Poser le tag, puis le pousser
+## XV. Poser le tag, puis le pousser
 
 ```bash
 git tag -a v1.4.0 -m "réservation : annulation tardive et capacité"
@@ -2064,7 +2031,7 @@ git push origin v1.4.0
 
 ---
 
-## XVII. Choisir le numéro de version
+## XVI. Choisir le numéro de version
 
 - Correctif pour une réparation, mineure pour un ajout compatible.
 - Majeure pour une rupture du contrat de l'API.
@@ -2073,7 +2040,7 @@ git push origin v1.4.0
 
 ---
 
-## XVIII. Ce qu'un tag ne garantit pas
+## XVII. Ce qu'un tag ne garantit pas
 
 | Ce qu'il ne dit pas | Pourquoi, et ce qui reste vrai |
 | --- | --- |
@@ -2086,7 +2053,7 @@ Seul le digest est immuable.
 
 ---
 
-## XIX. Un environnement retient un job
+## XVIII. Un environnement retient un job
 
 ![Le job se rattache à un environnement ; ses règles passent avant le démarrage et avant les secrets](assets/deck/m5c06-environnement.svg)
 
@@ -2095,7 +2062,7 @@ Seul le digest est immuable.
 
 ---
 
-## XX. Trois règles, choisies hors du YAML
+## XIX. Trois règles, choisies hors du YAML
 
 - Une liste de relecteurs obligatoires, dont un seul approbateur suffit.
 - Un délai d'attente avant exécution.
@@ -2104,7 +2071,7 @@ Seul le digest est immuable.
 
 ---
 
-## XXI. Ce que l'environnement ne protège pas
+## XX. Ce que l'environnement ne protège pas
 
 > Un compte qui peut écrire dans le dépôt peut retirer la ligne `environment:` et publier sans approbation.
 
@@ -2113,7 +2080,7 @@ Seul le digest est immuable.
 
 ---
 
-## XXII. Ce qui reste hors périmètre
+## XXI. Ce qui reste hors périmètre
 
 Le pipeline s'arrête au registre : aucune machine n'est jointe, rien ne déploie pour de vrai.
 
@@ -2129,7 +2096,7 @@ S'y ajoutent le chiffrement des échanges et la journalisation du déploiement.
 
 ---
 
-## XXIII. Ce qui garde un build reproductible
+## XXII. Ce qui garde un build reproductible
 
 ![Une image de base qui change et des dépendances ouvertes produisent deux images du même commit ; le digest et les versions exactes les figent](assets/deck/m5c06-reproductible.svg)
 
@@ -2138,7 +2105,7 @@ S'y ajoutent le chiffrement des échanges et la journalisation du déploiement.
 
 ---
 
-## XXIV. Épingler l'image de base
+## XXIII. Épingler l'image de base
 
 - `FROM python:3.12-slim` fixe la version mineure, pas le correctif ni les paquets.
 - `docker buildx imagetools inspect python:3.12-slim` rend la ligne `Digest: sha256:...`.
@@ -2146,7 +2113,7 @@ S'y ajoutent le chiffrement des échanges et la journalisation du déploiement.
 
 ---
 
-## XXV. Épingler les dépendances
+## XXIV. Épingler les dépendances
 
 - `fastapi>=0.115` laisse pip choisir à chaque build : un mois plus tard, autre chose.
 - Les versions se fixent avec `==`, et `pip freeze` donne la liste qui fonctionne.
@@ -2154,7 +2121,7 @@ S'y ajoutent le chiffrement des échanges et la journalisation du déploiement.
 
 ---
 
-## XXVI. Ce que le runner n'a pas
+## XXV. Ce que le runner n'a pas
 
 Un runner hébergé est une machine neuve à chaque exécution.
 
@@ -2168,7 +2135,7 @@ Un runner hébergé est une machine neuve à chaque exécution.
 
 ---
 
-## XXVII. Un environnement différent du vôtre
+## XXVI. Un environnement différent du vôtre
 
 | Ce qui diffère | Ce que cela provoque |
 | --- | --- |
@@ -2179,7 +2146,7 @@ Un runner hébergé est une machine neuve à chaque exécution.
 
 ---
 
-## XXVIII. La casse, la panne la plus fréquente
+## XXVII. La casse, la panne la plus fréquente
 
 - `from app.Models import Salle` passe sous Windows, qui ne distingue pas la casse.
 - Le runner distingue `Models` de `models`, et l'import échoue.
@@ -2189,7 +2156,7 @@ Un runner hébergé est une machine neuve à chaque exécution.
 
 <!-- _class: exercise -->
 
-## XXIX. Exercices du chapitre 06
+## XXVIII. Exercices du chapitre 06
 
 Énoncés et corrigés : [exercices 14 et 15](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/06-github-actions-cd.md#06-exercices).
 
@@ -2204,16 +2171,11 @@ Un runner hébergé est une machine neuve à chaque exécution.
 
 # 07 - Construire, versionner, préparer le déploiement et revenir arrière
 
-## I. Ce qu'on livre vraiment
 
-- Une image de production n'est pas celle du poste
-- Versionner ce qu'on livre
-- Migration et données
-- Revenir arrière
 
 ---
 
-## II. Ce qu'une image porte
+## I. Ce qu'une image porte
 
 ```dockerfile
 FROM python:3.12-slim
@@ -2230,7 +2192,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ---
 
-## III. Deux étages, un seul livré
+## II. Deux étages, un seul livré
 
 ![Le builder installe les dépendances dans un virtualenv, l'étage runtime reprend ce virtualenv, et seul lui devient l'image](assets/deck/m5c07-deux-etages.svg)
 
@@ -2239,7 +2201,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ---
 
-## IV. Le fichier à deux étages
+## III. Le fichier à deux étages
 
 ```dockerfile
 FROM python:3.12-slim AS builder
@@ -2266,7 +2228,7 @@ ENTRYPOINT ["sh", "./entrypoint.sh"]
 
 ---
 
-## V. Un utilisateur qui n'est pas root
+## IV. Un utilisateur qui n'est pas root
 
 - Par défaut, le conteneur lance son processus sous l'identifiant 0, qui écrit partout.
 - Quatre lignes créent le compte, lui donnent `/app` et `/data`, puis basculent dessus.
@@ -2280,7 +2242,7 @@ docker run --rm --entrypoint id ghcr.io/diginamicacademy/cours-qualite-logiciell
 
 ---
 
-## VI. Le volume appartient à qui le crée
+## V. Le volume appartient à qui le crée
 
 - Un volume nommé naît en `root` si `/data` n'existe pas avant `USER app`.
 - L'API échoue à ouvrir sa base, sur un message d'autorisation qui ne parle pas de Docker.
@@ -2292,7 +2254,7 @@ RUN mkdir -p /data /data/sauvegardes && chown -R app:app /data
 
 ---
 
-## VII. Une image a une adresse, pas un nom
+## VI. Une image a une adresse, pas un nom
 
 ```text
 ghcr.io/diginamicacademy/cours-qualite-logicielle-cicd-api:1.4.0
@@ -2305,7 +2267,7 @@ ghcr.io/diginamicacademy/cours-qualite-logicielle-cicd-api:1.4.0
 
 ---
 
-## VIII. Trois étiquettes suffisent
+## VII. Trois étiquettes suffisent
 
 | Étiquette | D'où elle vient | Ce qu'elle rend possible | Ce qu'elle risque |
 | --- | --- | --- | --- |
@@ -2318,7 +2280,7 @@ ghcr.io/diginamicacademy/cours-qualite-logicielle-cicd-api:1.4.0
 
 ---
 
-## IX. Une version ne se réécrit pas
+## VIII. Une version ne se réécrit pas
 
 - Deux images sous `1.4.0` rendent la question définitivement sans réponse.
 - L'image et l'API portent le même numéro, sinon un tableau doit rapprocher les deux.
@@ -2331,7 +2293,7 @@ LABEL org.opencontainers.image.version="${VERSION}"
 
 ---
 
-## X. Une API se numérote sur son contrat
+## IX. Une API se numérote sur son contrat
 
 Le contrat, c'est ce que l'appelant a le droit d'attendre : les six routes, les champs des corps, les codes de statut, l'enveloppe d'erreur `{code, message}` avec ses quatre codes métier.
 
@@ -2343,7 +2305,7 @@ Le contrat, c'est ce que l'appelant a le droit d'attendre : les six routes, les 
 
 ---
 
-## XI. Un fichier qui remplace un `docker run`
+## X. Un fichier qui remplace un `docker run`
 
 ```yaml
 name: reservations
@@ -2368,7 +2330,7 @@ volumes:
 
 ---
 
-## XII. Ce que le volume garde
+## XI. Ce que le volume garde
 
 ![Le volume nommé survit à un down, disparaît avec down -v, et une liaison de répertoire déplace le fichier sur l'hôte](assets/deck/m5c07-volume.svg)
 
@@ -2378,7 +2340,7 @@ volumes:
 
 ---
 
-## XIII. La configuration n'appartient pas au code
+## XII. La configuration n'appartient pas au code
 
 | | `env_file: .env` | `environment:` |
 | --- | --- | --- |
@@ -2390,7 +2352,7 @@ volumes:
 
 ---
 
-## XIV. Trois réglages qui décident à l'exécution
+## XIII. Trois réglages qui décident à l'exécution
 
 | Réglage | Ce qu'il décide |
 | --- | --- |
@@ -2400,7 +2362,7 @@ volumes:
 
 ---
 
-## XV. Attendre que ce soit prêt
+## XIV. Attendre que ce soit prêt
 
 ![Pendant la sauvegarde et la migration, rien n'écoute sur le port : la sonde reste rouge jusqu'à ce qu'uvicorn écoute](assets/deck/m5c07-sonde.svg)
 
@@ -2411,7 +2373,7 @@ volumes:
 
 ---
 
-## XVI. Une sonde ne prouve pas que l'application marche
+## XV. Une sonde ne prouve pas que l'application marche
 
 ```yaml
     healthcheck:
@@ -2428,7 +2390,7 @@ volumes:
 
 ---
 
-## XVII. Ce qui casse entre deux versions
+## XVI. Ce qui casse entre deux versions
 
 - `create_all` crée les tables absentes, et ne touche jamais une table existante.
 - Le décalage n'apparaît pas au démarrage, il apparaît au premier `INSERT`.
@@ -2441,7 +2403,7 @@ volumes:
 
 ---
 
-## XVIII. Ce que SQLite répond
+## XVII. Ce que SQLite répond
 
 | Ce qu'on observe | Cause |
 | --- | --- |
@@ -2454,7 +2416,7 @@ volumes:
 
 ---
 
-## XIX. Élargir, puis resserrer
+## XVIII. Élargir, puis resserrer
 
 ![La colonne s'ajoute avec une valeur par défaut, les deux versions coexistent, le resserrement vient plus tard](assets/deck/m5c07-elargir-resserrer.svg)
 
@@ -2464,7 +2426,7 @@ volumes:
 
 ---
 
-## XX. Le numéro de schéma est déjà là
+## XIX. Le numéro de schéma est déjà là
 
 - SQLite inscrit un entier dans l'en-tête de son fichier, lisible par `PRAGMA user_version`.
 - Rien ne l'utilise par défaut : il suffit de s'en servir comme numéro de schéma.
@@ -2483,7 +2445,7 @@ def version_en_base() -> int:
 
 ---
 
-## XXI. Appliquer ce qui manque
+## XX. Appliquer ce qui manque
 
 ```python
 from sqlalchemy import text
@@ -2510,7 +2472,7 @@ def migre() -> None:
 
 ---
 
-## XXII. La copie de fichier n'est pas un instantané
+## XXI. La copie de fichier n'est pas un instantané
 
 - Une copie `cp` pendant une écriture peut saisir un état intermédiaire.
 - Le fichier saisi ainsi peut ne plus s'ouvrir.
@@ -2518,7 +2480,7 @@ def migre() -> None:
 
 ---
 
-## XXIII. Une sauvegarde se vérifie
+## XXII. Une sauvegarde se vérifie
 
 - Une sauvegarde dont personne n'a vérifié la lecture n'est pas une sauvegarde.
 - `PRAGMA integrity_check` rend `ok` quand le fichier est sain.
@@ -2526,7 +2488,7 @@ def migre() -> None:
 
 ---
 
-## XXIV. L'entrée du conteneur
+## XXIII. L'entrée du conteneur
 
 ```sh
 #!/bin/sh
@@ -2547,7 +2509,7 @@ exec uvicorn app.main:app --host 0.0.0.0 --port 8000
 
 ---
 
-## XXV. Le retour arrière est une image, pas un commit
+## XXIV. Le retour arrière est une image, pas un commit
 
 ![git revert impose de reconstruire, tester et republier ; l'image précédente n'attend qu'un pull](assets/deck/m5c07-retour-arriere.svg)
 
@@ -2557,7 +2519,7 @@ exec uvicorn app.main:app --host 0.0.0.0 --port 8000
 
 ---
 
-## XXVI. Ce que le retour ne répare pas
+## XXV. Ce que le retour ne répare pas
 
 - Les données écrites sous la version fautive : une ligne supprimée ne revient pas.
 - L'incompatibilité de schéma : le repli échoue, la restauration prend le relais.
@@ -2565,7 +2527,7 @@ exec uvicorn app.main:app --host 0.0.0.0 --port 8000
 
 ---
 
-## XXVII. Une procédure écrite et essayée
+## XXVI. Une procédure écrite et essayée
 
 ```bash
 # 1. nommer ce qui tourne
@@ -2587,7 +2549,7 @@ docker compose up -d --wait --wait-timeout 60
 
 ---
 
-## XXVIII. Rien ne quitte le poste
+## XXVII. Rien ne quitte le poste
 
 - Aucune étape du chapitre ne parle à une autre machine.
 - Le registre reçoit une image, et rien ne la tire ailleurs que d'ici.
@@ -2596,7 +2558,7 @@ docker compose up -d --wait --wait-timeout 60
 
 ---
 
-## XXIX. Ce qu'il faudrait en plus
+## XXVIII. Ce qu'il faudrait en plus
 
 | Ce qui manque | Ce que ça change |
 | --- | --- |
@@ -2609,7 +2571,7 @@ docker compose up -d --wait --wait-timeout 60
 
 <!-- _class: exercise -->
 
-## XXX. Exercices du chapitre 07
+## XXIX. Exercices du chapitre 07
 
 Énoncés et corrigés : [exercices 16 à 18](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/07-build-deploiement.md#07-exercices).
 
@@ -2625,16 +2587,11 @@ docker compose up -d --wait --wait-timeout 60
 
 # 08 - Journalisation par middleware
 
-## I. Ce qu'un journal doit permettre de répondre
 
-- Ce qu'un journal doit permettre de répondre
-- Un middleware dans FastAPI
-- Corréler les événements
-- Ce qui ne doit jamais apparaître
 
 ---
 
-## II. Un journal répond à une question posée plus tard
+## I. Un journal répond à une question posée plus tard
 
 - Il ne raconte pas le présent : il sert à répondre, des mois après.
 - La question vient de quelqu'un qui n'était pas là pour la poser.
@@ -2644,7 +2601,7 @@ docker compose up -d --wait --wait-timeout 60
 
 ---
 
-## III. Trois questions, et rien d'autre
+## II. Trois questions, et rien d'autre
 
 - Que s'est-il passé, sur quelle route, et avec quel résultat ?
 - Pour qui, et depuis où ?
@@ -2652,7 +2609,7 @@ docker compose up -d --wait --wait-timeout 60
 
 ---
 
-## IV. Trois natures de lignes, un seul format
+## III. Trois natures de lignes, un seul format
 
 | Ligne | Écrite par | Ce qu'elle permet de répondre |
 | --- | --- | --- |
@@ -2662,7 +2619,7 @@ docker compose up -d --wait --wait-timeout 60
 
 ---
 
-## V. Un nom de champ est un contrat
+## IV. Un nom de champ est un contrat
 
 - Renommer `statut` en `status` casse les recherches écrites avant.
 - Aucun test ne tombe : la panne est dans l'exploitation, pas dans le code.
@@ -2670,7 +2627,7 @@ docker compose up -d --wait --wait-timeout 60
 
 ---
 
-## VI. Ce qu'un `print` ne permet pas
+## V. Ce qu'un `print` ne permet pas
 
 - Ni niveau, ni horodatage, ni nom d'émetteur : il ne s'éteint pas.
 - Il ne se filtre pas : taire une ligne demande de toucher au code.
@@ -2679,7 +2636,7 @@ docker compose up -d --wait --wait-timeout 60
 
 ---
 
-## VII. Une ligne libre ne se compte pas
+## VI. Une ligne libre ne se compte pas
 
 ```text
 2027-01-19 10:12:04 POST /reservations 201 (7ms)
@@ -2691,7 +2648,7 @@ docker compose up -d --wait --wait-timeout 60
 
 ---
 
-## VIII. Un middleware, une ligne pour toutes les routes
+## VII. Un middleware, une ligne pour toutes les routes
 
 - Il reçoit la requête avant le routage et la réponse avant le départ.
 - Il s'enregistre sur l'application, pas sur une route : six routes, une ligne.
@@ -2699,13 +2656,13 @@ docker compose up -d --wait --wait-timeout 60
 
 ---
 
-## IX. Le cycle, et l'endroit où la durée se mesure
+## VIII. Le cycle, et l'endroit où la durée se mesure
 
 ![Le client entre dans le middleware, la durée démarre, le service traite, la ligne s'écrit au retour](assets/deck/m5c08-cycle-requete.svg)
 
 ---
 
-## X. L'ordre d'ajout décide de ce qu'on voit
+## IX. L'ordre d'ajout décide de ce qu'on voit
 
 ![Le journal enveloppe le contrôle d'accès, qui ne peut donc pas refuser sans laisser de ligne](assets/deck/m5c08-ordre-middlewares.svg)
 
@@ -2714,7 +2671,7 @@ docker compose up -d --wait --wait-timeout 60
 
 ---
 
-## XI. Une exception ne passe pas par la ligne qui suit
+## X. Une exception ne passe pas par la ligne qui suit
 
 ![Sur une exception, la fonction sort avant l'écriture : la requête en échec ne laisse aucune ligne](assets/deck/m5c08-echec-muet.svg)
 
@@ -2724,7 +2681,7 @@ docker compose up -d --wait --wait-timeout 60
 
 ---
 
-## XII. Trois décisions de mesure, aucune neutre
+## XI. Trois décisions de mesure, aucune neutre
 
 | Décision | Ce que l'autre choix produit |
 | --- | --- |
@@ -2734,7 +2691,7 @@ docker compose up -d --wait --wait-timeout 60
 
 ---
 
-## XIII. Le middleware, et sa ligne d'accès
+## XII. Le middleware, et sa ligne d'accès
 
 ```python
 import logging
@@ -2763,7 +2720,7 @@ async def journaliser(request: Request, call_next) -> Response:
 
 ---
 
-## XIV. Une ligne, un événement
+## XIII. Une ligne, un événement
 
 - Un collecteur lit ligne par ligne : une entrée de dix lignes compte pour dix.
 - L'URL complète, les en-têtes en bloc et le corps n'ont rien à y faire.
@@ -2772,7 +2729,7 @@ async def journaliser(request: Request, call_next) -> Response:
 
 ---
 
-## XV. Le niveau décide de ce qui existe
+## XIV. Le niveau décide de ce qui existe
 
 - `INFO` pour les accès, `WARNING` pour l'anormal, `ERROR` pour l'interruption.
 - Une route en `DEBUG` en production remplit le journal sans l'enrichir.
@@ -2781,7 +2738,7 @@ async def journaliser(request: Request, call_next) -> Response:
 
 ---
 
-## XVI. La forme se décide dans le formateur
+## XV. La forme se décide dans le formateur
 
 ```python
 import json
@@ -2810,7 +2767,7 @@ class FormateurJSON(logging.Formatter):
 
 ---
 
-## XVII. La ligne obtenue, sur une création acceptée
+## XVI. La ligne obtenue, sur une création acceptée
 
 ```json
 {
@@ -2832,7 +2789,7 @@ class FormateurJSON(logging.Formatter):
 
 ---
 
-## XVIII. Un nom réservé se paie à la première requête
+## XVII. Un nom réservé se paie à la première requête
 
 ```python
 journal.info("essai", extra={"message": "valeur"})
@@ -2845,7 +2802,7 @@ journal.info("essai", extra={"message": "valeur"})
 
 ---
 
-## XIX. Un identifiant généré ne relie rien hors du service
+## XVIII. Un identifiant généré ne relie rien hors du service
 
 | Généré | Repris de l'appelant |
 | --- | --- |
@@ -2855,7 +2812,7 @@ journal.info("essai", extra={"message": "valeur"})
 
 ---
 
-## XX. Reprendre à un prix : la valeur vient du client
+## XIX. Reprendre à un prix : la valeur vient du client
 
 - Écrite telle quelle, quatre mille caractères possibles.
 - Un retour à la ligne dans la valeur fabrique une fausse entrée.
@@ -2865,7 +2822,7 @@ journal.info("essai", extra={"message": "valeur"})
 
 ---
 
-## XXI. L'identifiant accepté, sinon généré
+## XX. L'identifiant accepté, sinon généré
 
 ```python
 import re
@@ -2888,7 +2845,7 @@ def identifiant_de(request: Request) -> str:
 
 ---
 
-## XXII. Faire circuler sans changer les signatures
+## XXI. Faire circuler sans changer les signatures
 
 ![L'en-tête reçu est contrôlé, posé dans la ContextVar, ajouté à chaque ligne, puis remis à zéro](assets/deck/m5c08-identifiant-circulation.svg)
 
@@ -2896,7 +2853,7 @@ def identifiant_de(request: Request) -> str:
 
 ---
 
-## XXIII. Une `ContextVar`, et un filtre sur le gestionnaire
+## XXII. Une `ContextVar`, et un filtre sur le gestionnaire
 
 ```python
 import contextvars
@@ -2919,7 +2876,7 @@ class InjecteIdentifiant(logging.Filter):
 
 ---
 
-## XXIV. Le cas de la fuite, et sa correction
+## XXIII. Le cas de la fuite, et sa correction
 
 ```text
 INFO validation echouee POST /auth/login corps={"email": "camille.martin@example.org", "password": <saisi>}
@@ -2932,7 +2889,7 @@ WARNING validation echouee route=/auth/login champs=en_email,en_password
 
 ---
 
-## XXV. Le journal manipule des données personnelles
+## XXIV. Le journal manipule des données personnelles
 
 - Une adresse IP est une donnée personnelle au sens du RGPD.
 - Chaque réservation porte un `demandeur`, qui est un nom de personne.
@@ -2941,7 +2898,7 @@ WARNING validation echouee route=/auth/login champs=en_email,en_password
 
 ---
 
-## XXVI. Anonymiser plutôt que supprimer
+## XXV. Anonymiser plutôt que supprimer
 
 - Supprimer l'adresse empêche de distinguer un client qui martèle.
 - Masquer la fin garde le réseau et perd ce qui désigne la machine.
@@ -2950,7 +2907,7 @@ WARNING validation echouee route=/auth/login champs=en_email,en_password
 
 ---
 
-## XXVII. La fonction, et ses sorties
+## XXVI. La fonction, et ses sorties
 
 ```python
 def anonymise_ip(ip: str | None) -> str:
@@ -2973,7 +2930,7 @@ def anonymise_ip(ip: str | None) -> str:
 
 <!-- _class: exercise -->
 
-## XXVIII. Exercices du chapitre 08
+## XXVII. Exercices du chapitre 08
 
 Énoncés et corrigés : [exercices 19 à 21](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/08-journalisation-middleware.md#08-exercices).
 
@@ -2989,16 +2946,11 @@ def anonymise_ip(ip: str | None) -> str:
 
 # 09 - Healthchecks et disponibilité
 
-## I. Vivant n'est pas prêt
 
-- Vivant n'est pas prêt
-- Deux routes, deux contrats
-- Brancher la sonde sur Docker
-- Ce qu'une sonde ne remplace pas
 
 ---
 
-## II. Un processus démarré n'est pas un service disponible
+## I. Un processus démarré n'est pas un service disponible
 
 ![La vivacité ne touche rien et fait remplacer le conteneur ; la disponibilité lit la base et retire l'instance du trafic](assets/deck/m5c09-deux-sondes.svg)
 
@@ -3007,7 +2959,7 @@ def anonymise_ip(ip: str | None) -> str:
 
 ---
 
-## III. Vivant, pas prêt
+## II. Vivant, pas prêt
 
 ![Trois états : le serveur écoute avant que la base ne soit prête, puis la disponibilité passe au vert et peut revenir à 503](assets/deck/m5c09-etats.svg)
 
@@ -3016,7 +2968,7 @@ def anonymise_ip(ip: str | None) -> str:
 
 ---
 
-## IV. La sonde qui tue le service
+## III. La sonde qui tue le service
 
 ![Le cycle : une sonde unique interroge la base, l'hébergeur tue, le redémarrage rejoue la migration et reverrouille la base](assets/deck/m5c09-boucle-redemarrage.svg)
 
@@ -3025,7 +2977,7 @@ def anonymise_ip(ip: str | None) -> str:
 
 ---
 
-## V. Le piège de temps
+## IV. Le piège de temps
 
 - Par défaut : démarrage sans fenêtre, contrôle toutes les 30 s, trois échecs.
 - Un service qui met une minute à créer ses tables est déclaré mort avant de naître.
@@ -3033,7 +2985,7 @@ def anonymise_ip(ip: str | None) -> str:
 
 ---
 
-## VI. Qui agit sur le verdict
+## V. Qui agit sur le verdict
 
 ![Trois lecteurs du verdict : Docker marque, l'orchestrateur remplace, le compose évalue une fois au démarrage](assets/deck/m5c09-qui-agit.svg)
 
@@ -3041,7 +2993,7 @@ def anonymise_ip(ip: str | None) -> str:
 
 ---
 
-## VII. Deux routes, deux contrats
+## VI. Deux routes, deux contrats
 
 | Route | Question | Code quand tout va bien | Code sinon | Ce qu'elle touche |
 | --- | --- | --- | --- | --- |
@@ -3050,7 +3002,7 @@ def anonymise_ip(ip: str | None) -> str:
 
 ---
 
-## VIII. Pourquoi la vivacité n'a aucun code d'échec
+## VII. Pourquoi la vivacité n'a aucun code d'échec
 
 - Si le processus ne répond plus, la connexion échoue ou expire : c'est déjà un verdict.
 - Lui faire rendre un code supposerait qu'il est encore capable de l'écrire.
@@ -3058,7 +3010,7 @@ def anonymise_ip(ip: str | None) -> str:
 
 ---
 
-## IX. Le contrat minimal et la route de vivacité
+## VIII. Le contrat minimal et la route de vivacité
 
 ```python
 # app/routers/sante.py
@@ -3083,7 +3035,7 @@ def vivant() -> EtatSante:
 
 ---
 
-## X. La route de disponibilité, et son 503
+## IX. La route de disponibilité, et son 503
 
 ```python
 @router.get("/health/ready", response_model=EtatSante)
@@ -3102,7 +3054,7 @@ def pret(session: SessionDep, reponse: Response) -> EtatSante:
 
 ---
 
-## XI. Pas l'enveloppe d'erreur du métier
+## X. Pas l'enveloppe d'erreur du métier
 
 - Une sonde est lue par une machine, jamais affichée à un usager.
 - Son échec n'est pas un refus métier : personne n'a demandé une réservation.
@@ -3111,7 +3063,7 @@ def pret(session: SessionDep, reponse: Response) -> EtatSante:
 
 ---
 
-## XII. Trois choses qu'une sonde n'a pas le droit de faire
+## XI. Trois choses qu'une sonde n'a pas le droit de faire
 
 - Aucune écriture : elle transformerait la surveillance en générateur de charge.
 - Aucun calcul lourd : elle échouerait à cause de sa propre lenteur.
@@ -3119,7 +3071,7 @@ def pret(session: SessionDep, reponse: Response) -> EtatSante:
 
 ---
 
-## XIII. Une sonde tourne en boucle, même service chargé
+## XII. Une sonde tourne en boucle, même service chargé
 
 - Ce régime est ce qui interdit les trois gestes précédents.
 - Sur SQLite, l'attente par défaut sur un fichier verrouillé est de cinq secondes.
@@ -3128,7 +3080,7 @@ def pret(session: SessionDep, reponse: Response) -> EtatSante:
 
 ---
 
-## XIV. La sonde dans l'image, et qui la lance
+## XIII. La sonde dans l'image, et qui la lance
 
 ```dockerfile
 # image python:3.12-slim, application servie sur le port 8000
@@ -3144,7 +3096,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ---
 
-## XV. Cinq options, un verdict
+## XIV. Cinq options, un verdict
 
 | Option | Valeur par défaut | Ce qu'elle règle |
 | --- | --- | --- |
@@ -3156,7 +3108,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ---
 
-## XVI. Pas de client HTTP dans une image `slim`
+## XV. Pas de client HTTP dans une image `slim`
 
 - `python:3.12-slim` n'a ni `curl` ni `wget` : d'où la forme `python -c`.
 - Installer un client HTTP pour la sonde ajoute une dépendance et une surface d'attaque.
@@ -3164,14 +3116,14 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ---
 
-## XVII. Une sonde héritée est une sonde qu'on n'a pas relue
+## XVI. Une sonde héritée est une sonde qu'on n'a pas relue
 
 - Seule la dernière instruction `HEALTHCHECK` prend effet.
 - `HEALTHCHECK NONE` désactive celle qu'une image de base aurait laissée.
 
 ---
 
-## XVIII. Le compose reprend les mêmes réglages
+## XVII. Le compose reprend les mêmes réglages
 
 | `Dockerfile` | `compose.yaml` |
 | --- | --- |
@@ -3186,7 +3138,7 @@ La déclaration du compose remplace celle de l'image.
 
 ---
 
-## XIX. `depends_on` en forme longue : trois conditions
+## XVIII. `depends_on` en forme longue : trois conditions
 
 | Condition | Ce qu'elle attend |
 | --- | --- |
@@ -3196,7 +3148,7 @@ La déclaration du compose remplace celle de l'image.
 
 ---
 
-## XX. `depends_on` n'est pas une surveillance
+## XIX. `depends_on` n'est pas une surveillance
 
 - Compose évalue la condition une fois, puis ne retire rien si la dépendance tombe malade.
 - Ici, aucune cible : la base est un fichier SQLite, pas un service.
@@ -3204,7 +3156,7 @@ La déclaration du compose remplace celle de l'image.
 
 ---
 
-## XXI. Un 200 ne dit rien de la justesse
+## XX. Un 200 ne dit rien de la justesse
 
 - Une route peut rendre une liste vide parce que la requête a porté sur la mauvaise table.
 - La sonde verte ne verra rien : elle n'appelle pas cette route.
@@ -3212,20 +3164,20 @@ La déclaration du compose remplace celle de l'image.
 
 ---
 
-## XXII. La latence se mesure, elle ne se sonde pas
+## XXI. La latence se mesure, elle ne se sonde pas
 
 - Une sonde qui tolère trois secondes déclare sain un service qui met deux secondes.
 - La latence est une série de valeurs, pas un verdict binaire.
 
 ---
 
-## XXIII. Trois instruments, trois lecteurs
+## XXII. Trois instruments, trois lecteurs
 
 ![La sonde est lue par la plateforme, le journal par une personne, la métrique par un seuil](assets/deck/m5c09-trois-lecteurs.svg)
 
 ---
 
-## XXIV. Le chemin de santé quitte le journal d'accès
+## XXIII. Le chemin de santé quitte le journal d'accès
 
 - Une sonde toutes les dix secondes par instance remplit le journal d'accès.
 - Le chemin de santé s'en filtre, et n'y revient que sur un 503 : un fait.
@@ -3234,7 +3186,7 @@ La déclaration du compose remplace celle de l'image.
 
 <!-- _class: exercise -->
 
-## XXV. Exercices du chapitre 09
+## XXIV. Exercices du chapitre 09
 
 Énoncés et corrigés : [exercices 22 et 23](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/09-healthchecks.md#09-exercices).
 
@@ -3249,16 +3201,11 @@ La déclaration du compose remplace celle de l'image.
 
 # 10 - Métriques et alerting : perspectives
 
-## I. Ce qu'on saurait faire ensuite
 
-- Logs, métriques et traces : rôles différents
-- Méthode RED : taux, erreurs, durée
-- Compteur, jauge et histogramme
-- Règle d'alerte : symptôme, seuil, durée, destinataire
 
 ---
 
-## II. Le modèle RED, en trois axes
+## I. Le modèle RED, en trois axes
 
 ![Les quatre angles du modèle RED, dont la saturation h:200](assets/modele-red.svg)
 
@@ -3272,7 +3219,7 @@ Les trois se lisent ensemble : un débit stable peut recouvrir 30 % d'erreurs.
 
 ---
 
-## III. Quand une seule mesure est posée, c'est la durée
+## II. Quand une seule mesure est posée, c'est la durée
 
 - Une réponse à 200 en trois secondes reste une réponse à 200.
 - Pour l'usager qui clique deux fois, c'est une panne.
@@ -3281,7 +3228,7 @@ Les trois se lisent ensemble : un débit stable peut recouvrir 30 % d'erreurs.
 
 ---
 
-## IV. Les refus métier ne sont pas des erreurs
+## III. Les refus métier ne sont pas des erreurs
 
 | Réponse du service | Code | Est-ce une panne |
 | --- | --- | --- |
@@ -3294,7 +3241,7 @@ Le taux d'erreur compte ce que le service n'a pas su produire.
 
 ---
 
-## V. La saturation, l'angle mort de RED
+## IV. La saturation, l'angle mort de RED
 
 - RED garde trois des quatre signaux dorés de Google.
 - La saturation se mesure sur la ressource, pas sur le service.
@@ -3303,7 +3250,7 @@ Le taux d'erreur compte ce que le service n'a pas su produire.
 
 ---
 
-## VI. Un seuil rond ne veut rien dire
+## V. Un seuil rond ne veut rien dire
 
 - 80 % ne se déclenche jamais, ou tous les jours jusqu'à l'indifférence.
 - Un seuil se choisit pour la décision qu'il provoque, pas pour sa valeur.
@@ -3312,7 +3259,7 @@ Le taux d'erreur compte ce que le service n'a pas su produire.
 
 ---
 
-## VII. Trois questions avant de poser un seuil
+## VI. Trois questions avant de poser un seuil
 
 | Question | Ce qu'elle fixe | Réponse courante |
 | --- | --- | --- |
@@ -3324,7 +3271,7 @@ Une minute bondit au premier refus, une heure absorbe un incident entier.
 
 ---
 
-## VIII. Alerter sur le symptôme, pas sur la cause
+## VII. Alerter sur le symptôme, pas sur la cause
 
 | Sur quoi on alerte | Ce qui se passe | Ce que fait la personne |
 | --- | --- | --- |
@@ -3336,7 +3283,7 @@ Une alerte de cause consomme la même attention et apprend à ignorer les autres
 
 ---
 
-## IX. Une règle sans destinataire n'existe pas
+## VIII. Une règle sans destinataire n'existe pas
 
 - Prometheus évalue les règles et laisse les alertes en attente.
 - Alertmanager les groupe, les atténue et les envoie à un canal.
@@ -3345,7 +3292,7 @@ Une alerte de cause consomme la même attention et apprend à ignorer les autres
 
 ---
 
-## X. Trois signaux, trois questions
+## IX. Trois signaux, trois questions
 
 | Signal | Question | Forme | Coût |
 | --- | --- | --- | --- |
@@ -3357,7 +3304,7 @@ La question décide du signal, et aucun des trois ne remplace les autres.
 
 ---
 
-## XI. L'identifiant de corrélation est le fil
+## X. L'identifiant de corrélation est le fil
 
 ![Le journal et la trace portent le même identifiant ; la métrique ne peut pas le porter](assets/deck/m5c10-trois-signaux.svg)
 
@@ -3367,7 +3314,7 @@ La question décide du signal, et aucun des trois ne remplace les autres.
 
 ---
 
-## XII. Ce qu'une trace coûte
+## XI. Ce qu'une trace coûte
 
 - La trace se paie au volume et se règle par échantillonnage.
 - Une requête sur cent, ou seulement celles qui dépassent un seuil.
@@ -3376,7 +3323,7 @@ La question décide du signal, et aucun des trois ne remplace les autres.
 
 ---
 
-## XIII. Un journal ne compte pas
+## XII. Un journal ne compte pas
 
 - Le middleware du chapitre précédent écrit déjà statut et durée en JSON.
 - Ces lignes disent ce qui s'est passé, jamais combien de fois.
@@ -3385,7 +3332,7 @@ La question décide du signal, et aucun des trois ne remplace les autres.
 
 ---
 
-## XIV. La même question, posée à un histogramme
+## XIII. La même question, posée à un histogramme
 
 - Les durées sont rangées en seaux au moment de l'écriture.
 - Le nombre au-dessus d'une seconde est déjà compté.
@@ -3394,7 +3341,7 @@ La question décide du signal, et aucun des trois ne remplace les autres.
 
 ---
 
-## XV. Ce qu'un journal coûte quand on le garde
+## XIV. Ce qu'un journal coûte quand on le garde
 
 | Échelle | Calcul | Résultat |
 | --- | --- | --- |
@@ -3407,7 +3354,7 @@ Il se garde, à condition de le vouloir : disque, sauvegarde, moteur de recherch
 
 ---
 
-## XVI. Écrire autre chose, pas écrire moins
+## XV. Écrire autre chose, pas écrire moins
 
 - Le journal garde le rare et l'explicatif : erreurs, refus, parcours.
 - La métrique garde ce qui est fréquent : un statut, une durée, un comptage.
@@ -3416,7 +3363,7 @@ Il se garde, à condition de le vouloir : disque, sauvegarde, moteur de recherch
 
 ---
 
-## XVII. Quatre types, quatre façons de lire
+## XVI. Quatre types, quatre façons de lire
 
 | Type | Sens de variation | Comment on le lit |
 | --- | --- | --- |
@@ -3429,7 +3376,7 @@ Un mauvais type ne casse rien : il donne des chiffres faux.
 
 ---
 
-## XVIII. Lire un compteur : une vitesse, pas un total
+## XVII. Lire un compteur : une vitesse, pas un total
 
 ```text
 increase(http_requests_total[5m])   # les evenements de cinq minutes
@@ -3442,7 +3389,7 @@ rate(http_requests_total[5m])       # le meme nombre, divise par la duree
 
 ---
 
-## XIX. Une jauge dit l'instant, et rien entre deux relevés
+## XVIII. Une jauge dit l'instant, et rien entre deux relevés
 
 - Requêtes en cours, taille du fichier SQLite, nombre de salles.
 - Elle se lit directement, sans transformation.
@@ -3451,7 +3398,7 @@ rate(http_requests_total[5m])       # le meme nombre, divise par la duree
 
 ---
 
-## XX. Un résumé ne s'additionne pas
+## XIX. Un résumé ne s'additionne pas
 
 - Ses quantiles sont calculés dans le processus, donc figés.
 - La moyenne de deux 95e centiles n'est pas le 95e centile de l'ensemble.
@@ -3460,7 +3407,7 @@ rate(http_requests_total[5m])       # le meme nombre, divise par la duree
 
 ---
 
-## XXI. Ce qu'un histogramme écrit
+## XX. Ce qu'un histogramme écrit
 
 ```text
 # HELP http_request_duration_seconds Duree des requetes HTTP servies.
@@ -3477,7 +3424,7 @@ Trois séries pour une même mesure : les comptes par borne, la somme, le nombre
 
 ---
 
-## XXII. Les seaux sont cumulatifs
+## XXI. Les seaux sont cumulatifs
 
 ![Chaque seau contient les précédents, et le seau plus l'infini vaut exactement le nombre total d'observations](assets/deck/m5c10-seaux-cumulatifs.svg)
 
@@ -3486,7 +3433,7 @@ Trois séries pour une même mesure : les comptes par borne, la somme, le nombre
 
 ---
 
-## XXIII. Choisir les bornes
+## XXII. Choisir les bornes
 
 - Elles se fixent à l'instrumentation, pas au moment de la requête.
 - Sur l'API : 0,05, 0,1, 0,25, 0,5, 1, 2,5 et 5 secondes, plus `+Inf`.
@@ -3495,7 +3442,7 @@ Trois séries pour une même mesure : les comptes par borne, la somme, le nombre
 
 ---
 
-## XXIV. Ce qu'un 95e centile ne dit pas
+## XXIII. Ce qu'un 95e centile ne dit pas
 
 - Cinq pour cent des requêtes ont attendu plus, sans dire combien.
 - Les pires cas peuvent être à quatre secondes comme à quarante.
@@ -3504,7 +3451,7 @@ Trois séries pour une même mesure : les comptes par borne, la somme, le nombre
 
 ---
 
-## XXV. Une moyenne cache exactement ce qu'on cherche
+## XXIV. Une moyenne cache exactement ce qu'on cherche
 
 ![Mille requêtes dont dix très lentes : la moyenne reste basse, les centiles gardent la queue](assets/deck/m5c10-moyenne-quantile.svg)
 
@@ -3513,7 +3460,7 @@ Trois séries pour une même mesure : les comptes par borne, la somme, le nombre
 
 ---
 
-## XXVI. Un quantile sur trop peu de requêtes est du bruit
+## XXV. Un quantile sur trop peu de requêtes est du bruit
 
 - Sur une route appelée trois fois en cinq minutes, le 99e est la plus lente.
 - Une alerte posée dessus se déclenche au hasard.
@@ -3522,7 +3469,7 @@ Trois séries pour une même mesure : les comptes par borne, la somme, le nombre
 
 ---
 
-## XXVII. Prometheus vient chercher, l'application n'envoie rien
+## XXVI. Prometheus vient chercher, l'application n'envoie rien
 
 ![L'application expose, Prometheus tire et évalue, Alertmanager relaie vers un canal](assets/deck/m5c10-collecte-tirage.svg)
 
@@ -3531,7 +3478,7 @@ Trois séries pour une même mesure : les comptes par borne, la somme, le nombre
 
 ---
 
-## XXVIII. Une ligne par échantillon, en texte
+## XXVII. Une ligne par échantillon, en texte
 
 ```text
 # HELP http_requests_total Nombre de requetes HTTP servies.
@@ -3545,7 +3492,7 @@ http_requests_total{route="/reservations/{id}",methode="DELETE",statut="200"} 34
 
 ---
 
-## XXIX. Trois règles qui rendent le format lisible
+## XXVIII. Trois règles qui rendent le format lisible
 
 - Une combinaison de nom et d'étiquettes ne s'écrit qu'une fois par réponse.
 - Deux lignes identiques rendent la collecte indéfinie.
@@ -3554,7 +3501,7 @@ http_requests_total{route="/reservations/{id}",methode="DELETE",statut="200"} 34
 
 ---
 
-## XXX. Compter, sans dépendance externe
+## XXIX. Compter, sans dépendance externe
 
 ```python
 # app/metrics.py : le compteur, sans bibliotheque.
@@ -3575,7 +3522,7 @@ def incrementer(nom: str, etiquettes: dict[str, str]) -> None:
 
 ---
 
-## XXXI. Rendre, à la suite du compteur
+## XXX. Rendre, à la suite du compteur
 
 ```python
 # app/metrics.py : rendre le corps attendu par une collecte.
@@ -3592,7 +3539,7 @@ def rendre() -> str:
 
 ---
 
-## XXXII. La route qui sert les mesures
+## XXXI. La route qui sert les mesures
 
 ```python
 # app/routes/metrics.py
@@ -3615,7 +3562,7 @@ def metriques() -> Response:
 
 ---
 
-## XXXIII. Une étiquette ne décore pas, elle multiplie
+## XXXII. Une étiquette ne décore pas, elle multiplie
 
 - Chaque valeur distincte crée une série, avec son stockage et son index.
 - La cardinalité est ce produit, et c'est elle qui fait tomber une plateforme.
@@ -3623,7 +3570,7 @@ def metriques() -> Response:
 
 ---
 
-## XXXIV. Le calcul de tête sur l'API
+## XXXIII. Le calcul de tête sur l'API
 
 ![Six routes et trois familles de statut tiennent en dix-huit séries ; un identifiant par objet n'a plus de borne](assets/deck/m5c10-cardinalite.svg)
 
@@ -3633,7 +3580,7 @@ def metriques() -> Response:
 
 ---
 
-## XXXV. Ce qu'une étiquette a le droit de porter
+## XXXIV. Ce qu'une étiquette a le droit de porter
 
 | Étiquette | Cardinalité | Verdict |
 | --- | --- | --- |
@@ -3648,7 +3595,7 @@ Le gabarit se construit à la déclaration de la route.
 
 ---
 
-## XXXVI. Une étiquette par question à laquelle on peut répondre
+## XXXV. Une étiquette par question à laquelle on peut répondre
 
 - `route` dit quelle route ralentit, `statut` distingue une erreur d'un refus.
 - Le nom de la machine n'intéresse que si deux instances diffèrent.
@@ -3656,7 +3603,7 @@ Le gabarit se construit à la déclaration de la route.
 
 ---
 
-## XXXVII. Trois métriques couvrent RED, une quatrième le métier
+## XXXVI. Trois métriques couvrent RED, une quatrième le métier
 
 ```python
 # app/metrics.py : les noms et les etiquettes, sans l'instrumentation.
@@ -3670,7 +3617,7 @@ RESERVATIONS_ACTIVES = "reservations_actives"    # jauge, sans etiquette
 
 ---
 
-## XXXVIII. Ce que chaque métrique porte
+## XXXVII. Ce que chaque métrique porte
 
 | Métrique | Type | Étiquettes | Ce qu'elle apporte |
 | --- | --- | --- | --- |
@@ -3683,7 +3630,7 @@ RESERVATIONS_ACTIVES = "reservations_actives"    # jauge, sans etiquette
 
 ---
 
-## XXXIX. Le point d'appel, dans le middleware
+## XXXVIII. Le point d'appel, dans le middleware
 
 ```python
 # app/middlewares/metriques.py
@@ -3707,7 +3654,7 @@ async def mesurer_requete(request: Request, call_next):
 
 ---
 
-## XL. Le gabarit vient de la route reconnue
+## XXXIX. Le gabarit vient de la route reconnue
 
 - `request.scope.get("route").path` rend le gabarit, pas le chemin appelé.
 - Un 404 n'a pas de route : l'étiquette retombe sur `sans-route`.
@@ -3716,7 +3663,7 @@ async def mesurer_requete(request: Request, call_next):
 
 ---
 
-## XLI. Une règle évaluée n'est pas une alerte reçue
+## XL. Une règle évaluée n'est pas une alerte reçue
 
 ```yaml
 route:
@@ -3737,7 +3684,7 @@ receivers:
 
 ---
 
-## XLII. La règle, écrite pour être lue
+## XLI. La règle, écrite pour être lue
 
 ```yaml
 groups:
@@ -3760,7 +3707,7 @@ groups:
 
 ---
 
-## XLIII. Ce que la règle donne à voir
+## XLII. Ce que la règle donne à voir
 
 - L'expression porte sur un symptôme : la durée vue par l'usager.
 - `for: 10m` interdit de sonner sur une pointe de trafic.
@@ -3769,7 +3716,7 @@ groups:
 
 ---
 
-## XLIV. Les pièces entre la mesure et la personne
+## XLIII. Les pièces entre la mesure et la personne
 
 | Pièce | Rôle | Ce qu'elle n'est pas |
 | --- | --- | --- |
@@ -3782,7 +3729,7 @@ Chaque pièce ajoute un service à exploiter, sauvegarder et surveiller.
 
 ---
 
-## XLV. La rétention décide du disque
+## XLIV. La rétention décide du disque
 
 - Une série relevée toutes les quinze secondes : 5 760 points par jour.
 - 172 800 points sur un mois, beaucoup pour trente mille séries.
@@ -3791,7 +3738,7 @@ Chaque pièce ajoute un service à exploiter, sauvegarder et surveiller.
 
 ---
 
-## XLVI. Quatre panneaux, une ligne
+## XLV. Quatre panneaux, une ligne
 
 | Panneau | Requête | Ce qu'on y lit |
 | --- | --- | --- |
@@ -3804,7 +3751,7 @@ Un intervalle d'une heure par défaut, les seuils tracés sur la même courbe.
 
 ---
 
-## XLVII. Une page, dix secondes
+## XLVI. Une page, dix secondes
 
 - Le tableau se conçoit pour le moment où on le consulte, pas pour sa beauté.
 - Une page qui demande de faire défiler pendant un incident est un rapport.
@@ -3813,7 +3760,7 @@ Un intervalle d'une heure par défaut, les seuils tracés sur la même courbe.
 
 ---
 
-## XLVIII. Ce que le chapitre n'installe pas
+## XLVII. Ce que le chapitre n'installe pas
 
 - Un service de métriques suppose des objectifs de service écrits.
 - Puis une astreinte, une rétention, un disque dimensionné.
@@ -3824,7 +3771,7 @@ Un intervalle d'une heure par défaut, les seuils tracés sur la même courbe.
 
 <!-- _class: exercise -->
 
-## XLIX. Exercice du chapitre 10
+## XLVIII. Exercice du chapitre 10
 
 Énoncé et corrigé : [exercice 24](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/10-metriques-alerting.md#10-exercices).
 
@@ -3832,7 +3779,7 @@ Un intervalle d'une heure par défaut, les seuils tracés sur la même courbe.
 
 ---
 
-## L. Le TP-03, en trois jalons
+## XLIX. Le TP-03, en trois jalons
 
 | Jalon | Ce qui est livré | Ce qui le clôt |
 | --- | --- | --- |
@@ -3844,7 +3791,7 @@ Un intervalle d'une heure par défaut, les seuils tracés sur la même courbe.
 
 ---
 
-## LI. Le point de départ du TP-03
+## L. Le point de départ du TP-03
 
 - Le rendu est votre dépôt du TP précédent, mis à jour.
 - Même projet, même contrat : deux tables, six routes.
@@ -3853,7 +3800,7 @@ Un intervalle d'une heure par défaut, les seuils tracés sur la même courbe.
 
 ---
 
-## LII. Les six routes du contrat
+## LI. Les six routes du contrat
 
 ```text
 GET    /salles
@@ -3866,7 +3813,7 @@ DELETE /reservations/{reservation_id}
 
 ---
 
-## LIII. Deux tables, deux jeux de contraintes
+## LII. Deux tables, deux jeux de contraintes
 
 | Table | Colonnes | Contrainte |
 | --- | --- | --- |
@@ -3875,7 +3822,7 @@ DELETE /reservations/{reservation_id}
 
 ---
 
-## LIV. Le jeu de données du TP
+## LIII. Le jeu de données du TP
 
 - Deux salles : Atelier en 8 places, Amphithéâtre en 60.
 - Trois réservations réparties sur les 11 et 12 janvier 2027.
@@ -3884,7 +3831,7 @@ DELETE /reservations/{reservation_id}
 
 ---
 
-## LV. La chaîne de contrôle, et ce que chaque barrière laisse passer
+## LIV. La chaîne de contrôle, et ce que chaque barrière laisse passer
 
 | Barrière | Ce qu'elle arrête | Ce qu'elle laisse passer |
 | --- | --- | --- |
@@ -3896,7 +3843,7 @@ DELETE /reservations/{reservation_id}
 
 ---
 
-## LVI. Aucune barrière ne remplace la suivante
+## LV. Aucune barrière ne remplace la suivante
 
 - Un crochet ne voit que ce qu'un commit prépare.
 - Un pipeline voit le dépôt, jamais l'état d'un service lancé.
@@ -3905,7 +3852,7 @@ DELETE /reservations/{reservation_id}
 
 ---
 
-## LVII. Une image, pas un commit
+## LVI. Une image, pas un commit
 
 - En exploitation, ce qui tourne est une image, pas un commit.
 - Un `git revert` fabrique un commit qu'il faut reconstruire, tester, étiqueter.
@@ -3914,7 +3861,7 @@ DELETE /reservations/{reservation_id}
 
 ---
 
-## LVIII. Trois commandes, trois preuves
+## LVII. Trois commandes, trois preuves
 
 ```text
 python -m app.db.init
@@ -3929,7 +3876,7 @@ python -m pytest
 
 ---
 
-## LIX. La note de fin de module
+## LVIII. La note de fin de module
 
 - `NOTE-FIN-DE-MODULE.md` tient en une page et quatre paragraphes.
 - Ce que le dépôt fait, ce qui a été exécuté, ce qui ne l'a pas été et pourquoi.
@@ -3938,7 +3885,7 @@ python -m pytest
 
 ---
 
-## LX. La relecture, et les secrets
+## LIX. La relecture, et les secrets
 
 - Le tag `tp-03` se pose sur le dernier commit du jalon 3, et sur lui seul.
 - Un dépôt qui fait moins et le prouve vaut mieux qu'un dépôt qui annonce tout.
