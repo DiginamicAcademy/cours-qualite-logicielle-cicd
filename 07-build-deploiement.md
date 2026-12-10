@@ -144,7 +144,7 @@ service. C'est ce que la procédure de la section V appelle en premier.
 
 Une API se numérote sur son contrat, c'est-à-dire sur ce que l'appelant a le droit d'attendre :
 les six routes, les champs des corps, les codes de statut, et l'enveloppe d'erreur `{code,
-message}` avec ses trois codes métier.
+message}` avec ses quatre codes métier.
 
 | Changement | Numéro | Exemple sur le socle |
 | --- | --- | --- |

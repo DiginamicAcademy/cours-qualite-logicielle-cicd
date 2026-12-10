@@ -122,7 +122,7 @@ L'application de réservation de salles sert de matière : deux ressources, six 
 
 ### A. Ce que contient le dépôt de réservation
 
-Une salle porte un nom et une capacité. Une réservation désigne une salle, une date de début, une date de fin, un demandeur et un effectif. Les six routes n'ont pas de préfixe, et les refus métier sortent sous une seule enveloppe, `{code, message}`, avec trois codes : `salle_indisponible`, `capacite_depassee`, `annulation_tardive`.
+Une salle porte un nom et une capacité. Une réservation désigne une salle, une date de début, une date de fin, un demandeur et un effectif. Les six routes n'ont pas de préfixe, et les refus métier sortent sous une seule enveloppe, `{code, message}`, avec quatre codes : `salle_deja_connue`, `salle_indisponible`, `capacite_depassee`, `annulation_tardive`.
 
 ```text
 reservation/

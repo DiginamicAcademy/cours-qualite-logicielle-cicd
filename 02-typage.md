@@ -160,12 +160,12 @@ Depuis Python 3.10, `str | None` remplace `Optional[str]`, et depuis Python 3.9 
 
 `str` accepte tout, y compris une faute de frappe. Quand l'ensemble des valeurs possibles est connu à l'écriture, deux types le disent au vérificateur : `Literal` pour une valeur choisie dans une liste fermée, `TypedDict` pour un dictionnaire dont les clés sont un contrat.
 
-L'enveloppe d'erreur du socle, `{code, message}`, en donne l'exemple exact : trois codes métier existent, `salle_indisponible`, `capacite_depassee` et `annulation_tardive`, et aucun autre.
+L'enveloppe d'erreur du socle, `{code, message}`, en donne l'exemple exact : quatre codes métier existent, `salle_deja_connue`, `salle_indisponible`, `capacite_depassee` et `annulation_tardive`, et aucun autre.
 
 ```python
 from typing import Literal, TypedDict
 
-CodeErreur = Literal["salle_indisponible", "capacite_depassee", "annulation_tardive"]
+CodeErreur = Literal["salle_deja_connue", "salle_indisponible", "capacite_depassee", "annulation_tardive"]
 
 
 class CorpsErreur(TypedDict):
@@ -177,7 +177,7 @@ def enveloppe(code: CodeErreur, message: str) -> CorpsErreur:
     return {"code": code, "message": message}
 ```
 
-Appelée avec `"salle_indisponnible"`, cette fonction est refusée avant l'exécution : le message nomme l'argument fautif, puis la liste des trois valeurs admises. La faute de frappe ne coûte rien, elle est signalée sans test à écrire. `TypedDict` apporte le même service sur les clés, et refuse un dictionnaire qui en porterait une de trop ou une de moins. Ces deux types évitent le commentaire qui répète la règle en français, et qu'aucun outil ne relit.
+Appelée avec `"salle_indisponnible"`, cette fonction est refusée avant l'exécution : le message nomme l'argument fautif, puis la liste des quatre valeurs admises. La faute de frappe ne coûte rien, elle est signalée sans test à écrire. `TypedDict` apporte le même service sur les clés, et refuse un dictionnaire qui en porterait une de trop ou une de moins. Ces deux types évitent le commentaire qui répète la règle en français, et qu'aucun outil ne relit.
 
 Deux limites, à connaître avant d'en mettre partout. Un `Literal` se modifie dans le code : une liste de codes qui vient d'une configuration ou d'une base reste `str` et se valide à l'exécution. Et `TypedDict` ne vérifie rien à l'exécution : un dictionnaire construit dynamiquement lui ressemble sans lui obéir.
 
