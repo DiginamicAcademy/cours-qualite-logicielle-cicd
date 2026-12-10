@@ -99,7 +99,7 @@ Le taux d'erreur est le plus facile à croire et le plus rassurant : une répons
 
 Le débit, lui, ne devient intéressant qu'une fois la durée connue : un débit qui double avec une durée stable est une bonne nouvelle, un débit qui double avec une durée qui double est une saturation en cours.
 
-Un piège attend l'axe des erreurs sur cette API. Les refus métier du contrat, à savoir `salle_indisponible`, `capacite_depassee` et `annulation_tardive`, sont des réponses attendues et non des pannes : une salle déjà prise est un fonctionnement normal, pas un défaut du service. Les compter comme des erreurs gonfle le taux, et fait sonner une alerte pour une application qui va bien. Le taux d'erreur compte les réponses que le service n'a pas su produire : statut 5xx, et exceptions non rattrapées.
+Un piège attend l'axe des erreurs sur cette API. Les refus métier du contrat, à savoir `salle_deja_connue`, `salle_indisponible`, `capacite_depassee` et `annulation_tardive`, sont des réponses attendues et non des pannes : une salle déjà prise est un fonctionnement normal, pas un défaut du service. Les compter comme des erreurs gonfle le taux, et fait sonner une alerte pour une application qui va bien. Le taux d'erreur compte les réponses que le service n'a pas su produire : statut 5xx, et exceptions non rattrapées.
 
 La bonne nouvelle est que la matière première existe déjà. Le middleware du chapitre précédent mesure la durée de chaque requête pour l'écrire dans le journal ; la même mesure, rangée dans un histogramme au lieu d'une ligne, donne l'axe des durées sans instrumenter deux fois.
 

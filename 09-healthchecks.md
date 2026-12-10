@@ -276,9 +276,11 @@ tard. Un `depends_on` mal compris se prend pour une surveillance continue qu'il 
 Ici, le motif ne s'applique pas, et il vaut mieux le dire que le contourner : la base est un
 fichier SQLite, pas un service, donc `condition: service_healthy` n'a aucune cible. L'attente
 est portée par la commande du conteneur, qui exécute `python -m app.db.init` avant de lancer le
-serveur. Pendant cette migration, `/health/live` répond déjà et `/health/ready` répond 503 :
-l'état vivant mais pas prêt est observable de l'extérieur, sans qu'un conteneur ait à attendre
-l'autre.
+serveur. Pendant cette migration, rien n'écoute encore : la commande chaîne les deux étapes,
+donc le port n'est ouvert qu'une fois la migration finie, et du dehors le conteneur démarre
+sans être ni vivant ni prêt. L'état vivant mais pas prêt suppose un serveur qui répond déjà et
+une base qui ne suit plus : il s'observe sur un redémarrage où le fichier SQLite est tenu en
+écriture par un autre processus, la vivacité restant verte pendant que la préparation rend 503.
 
 La seule façon d'exercer vraiment la directive est une variante à deux services : un service
 `migrate` ponctuel, attendu par `api` en `service_completed_successfully`. Le motif reste
@@ -514,8 +516,8 @@ au-dessus.
 
 **2. La sonde en cause.** C'est la sonde de vivacité, et elle interroge la base : le seul
 `HEALTHCHECK` de l'image appelle `/health/ready`, qui exécute un `SELECT 1`. Pendant la
-migration, le fichier SQLite est tenu en écriture et la lecture échoue, la route rend 503, la
-sonde sort en erreur. À 5 secondes d'intervalle, 2 secondes de délai et 2 échecs consécutifs, le
+migration, le port n'est pas encore ouvert : la sonde est refusée sans recevoir de statut, et
+elle sort en erreur. À 5 secondes d'intervalle, 2 secondes de délai et 2 échecs consécutifs, le
 verdict tombe en une dizaine de secondes, alors que le démarrage en demande vingt. La plateforme
 tue une instance qui était simplement en train de naître.
 

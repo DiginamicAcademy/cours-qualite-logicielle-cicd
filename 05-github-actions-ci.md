@@ -431,7 +431,8 @@ jobs:
 
 ### Exercice 13 - Typage et lint en CI
 
-Voici l'état du workflow de tests avant l'ajout des contrôles :
+Voici le workflow de tests tel qu'il est à l'issue de la section V, avant l'ajout des
+contrôles :
 
 ```yaml
 jobs:

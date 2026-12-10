@@ -118,10 +118,11 @@ Mesuré sur une signature FastAPI, `def lire(session: Session = Depends(get_sess
 déclenche, et l'exception est juste : FastAPI lit ces valeurs pour construire ses dépendances,
 les évaluer à l'import serait le vrai défaut.
 
-L'exemple qui ne tient pas est `N818`, qui veut un suffixe `Error` sur le nom d'une exception.
-Mesuré, `class AppException(Exception)` la déclenche, et `class ErreurMetier`, le nom
-qu'emploie ce socle, ne la déclenche pas du tout, faute de suffixe reconnu. L'exception ne
-protège donc rien ici : elle a été recopiée avec la configuration.
+L'autre exemple tient, et son commentaire demande une phrase de décision plutôt qu'une mesure.
+`N818` veut un suffixe `Error` sur le nom d'une exception ; mesuré, `class ErreurMetier(Exception)`
+la déclenche : le nom qu'emploie ce socle ne finit pas par `Error`. L'exception protège donc
+quelque chose de réel, et sa raison s'énonce comme un choix, non comme un fait : le socle garde
+des noms français, et c'est ce choix qui s'écrit à côté de la ligne (section IV).
 
 > 💡 Une exception se mesure. Avant de l'écrire, retirez-la et regardez ce qui sort : si rien
 > ne sort, la ligne ne protège rien et son commentaire est une histoire.
@@ -200,7 +201,7 @@ select = ["E", "F", "W", "I", "N", "UP", "B", "ERA"]
 ignore = [
     "B008",   # Depends() dans une valeur par defaut : FastAPI la lit
     "N805",   # cls dans les validators Pydantic
-    "N818",   # AppException : le suffixe Exception suffit
+    "N818",   # ErreurMetier : nom français assumé, la règle exige un suffixe Error
     "UP046",  # Generic[T] impose par Pydantic v2
 ]
 
@@ -324,7 +325,7 @@ from app.db.session import get_session
 T = TypeVar("T")
 
 
-class AppException(Exception):
+class ErreurMetier(Exception):
     code = "app"
 
 
@@ -341,7 +342,7 @@ def lire(session: Session = Depends(get_session)) -> None:
 Ce fichier rend trois alertes, et non quatre :
 
 ```text
-exceptions.py:11:7: N818 Exception name `AppException` should be named with an Error suffix
+exceptions.py:11:7: N818 Exception name `ErreurMetier` should be named with an Error suffix
 exceptions.py:15:18: UP046 Generic class `Pagination` uses `Generic` subclass instead of type parameters
 exceptions.py:21:29: B008 Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
 Found 3 errors.

@@ -513,18 +513,20 @@ hier.
 `latest`, donc le contenu d'hier est remplacé par celui d'aujourd'hui : plus aucun nom ne désigne
 l'image qui fonctionnait.
 
-**2. Les étiquettes corrigées.** Deux lignes s'ajoutent, et `latest` reste, en dernier.
+**2. Les étiquettes corrigées.** Une ligne s'ajoute, et `latest` reste, en dernier.
 
 ```yaml
           tags: |
             ghcr.io/diginamic/reservation:${{ github.sha }}
-            ghcr.io/diginamic/reservation:v1.0.0
             ghcr.io/diginamic/reservation:latest
 ```
 
 L'étiquette d'empreinte suffit à revenir, puisqu'elle désigne un commit et ne bouge pas : le
-commit d'hier garde son nom. L'étiquette de version, elle, n'est juste que si elle n'est pas
-réutilisée pour un contenu différent ; une version publiée ne se republie pas.
+commit d'hier garde son nom. Aucune étiquette de version ne s'ajoute ici, et c'est le point
+de l'exercice : sur un déclencheur `push`, il n'existe aucun nom de version à porter, et une
+étiquette figée comme `v1.0.0` serait réécrite à chaque envoi, donc exactement l'écrasement
+que l'exercice dénonce. La version se nomme dans une livraison décidée par un tag, où
+`${{ github.ref_name }}` la donne (section III).
 
 **3. La commande.** L'image d'hier se retrouve par son empreinte, qu'il faut avoir notée au
 moment de la publication, ou par la page du paquet dans le dépôt.

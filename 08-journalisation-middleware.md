@@ -132,6 +132,20 @@ async def journaliser(request: Request, call_next) -> Response:
     return reponse
 ```
 
+Sans enregistrement, cette fonction existe et ne s'exécute jamais : le module reste
+importable, mais FastAPI ne la connaît pas, et aucune requête ne la traverse. Le lien se
+fait une fois, dans `main.py`, et non dans le module du middleware, qui n'a ainsi pas
+besoin de connaître l'application :
+
+```python
+# app/main.py
+from starlette.middleware.base import BaseHTTPMiddleware
+
+from app.middlewares.journal import journaliser
+
+app.add_middleware(BaseHTTPMiddleware, dispatch=journaliser)
+```
+
 Cette version suffit à mesurer, elle ne suffit pas à tout voir : elle n'écrit aucune ligne quand le service lève une exception, pour la raison exposée à la section précédente. Une couche d'essai règle le cas en journalisant l'échec puis en relançant l'exception, et l'exercice 20 l'écrit en entier.
 
 Une dernière limite, à connaître pour ne pas accuser le middleware : la durée mesurée va de l'entrée dans le middleware au moment où l'objet réponse est prêt, pas jusqu'à ce que le client ait tout reçu. Sur une réponse ordinaire l'écart est négligeable, sur une réponse en flux il ne l'est plus, et un client lent n'apparaît nulle part.
@@ -157,6 +171,7 @@ Le choix des champs se déduit des trois questions de la section I : chaque cham
 | `duree_ms` | entier | combien de temps cela a pris |
 | `request_id` | identifiant de corrélation | relier les lignes d'une même requête |
 | `ip` | adresse pseudonymisée | d'où venait l'appel |
+| `code` | `salle_indisponible`, `capacite_depassee` | quelle règle a refusé |
 
 Ce qui n'a rien à y faire est aussi net : l'URL complète avec sa chaîne de requête, qui peut porter une valeur qu'on ne veut pas conserver ; les en-têtes en bloc ; le corps de la requête ; et l'agent utilisateur, dont la variété est telle qu'il remplit le fichier de journal sans jamais répondre à une question.
 
@@ -178,7 +193,7 @@ import json
 import logging
 from datetime import datetime
 
-CHAMPS = ("methode", "route", "statut", "duree_ms", "request_id", "ip")
+CHAMPS = ("methode", "route", "statut", "duree_ms", "request_id", "ip", "code")
 
 
 class FormateurJSON(logging.Formatter):
@@ -243,7 +258,7 @@ Généré, il vient de `uuid.uuid4().hex`, un UUID (Universally Unique Identifie
 
 Repris de l'appelant, il arrive dans un en-tête `X-Request-ID` posé par un proxy inverse ou par un autre service, et le même identifiant traverse alors toute la chaîne. C'est la seule façon de suivre une requête d'un bout à l'autre d'un système.
 
-Reprendre a un prix, et c'est le point qu'on oublie : une valeur venue du client est une donnée non fiable. Écrite telle quelle dans un journal, elle peut mesurer quatre mille caractères, contenir un retour à la ligne qui fabrique une fausse entrée, ou recopier un fragment de JSON. La parade tient en deux contrôles, la longueur et le jeu de caractères, appliqués avant l'écriture : une valeur acceptée si elle correspond à `[A-Za-z0-9._-]{1,64}`, un identifiant généré sinon.
+Le reprendre a un prix, et c'est le point qu'on oublie : une valeur venue du client est une donnée non fiable. Écrite telle quelle dans un journal, elle peut mesurer quatre mille caractères, contenir un retour à la ligne qui fabrique une fausse entrée, ou recopier un fragment de JSON. La parade tient en deux contrôles, la longueur et le jeu de caractères, appliqués avant l'écriture : une valeur acceptée si elle correspond à `[A-Za-z0-9._-]{1,64}`, un identifiant généré sinon.
 
 ### B. Le faire circuler
 
@@ -435,12 +450,12 @@ async def journaliser(request: Request, call_next) -> Response:
 
 Le `raise` est la partie qu'on oublie : journaliser puis relancer rend la ligne sans avaler l'erreur, et l'application continue de rendre un 500 au client. `journal.exception` ajoute le débogage au champ `exception`, sur la même ligne.
 
-**3. La ligne d'un 404.** La requête rend un statut, pas une exception : c'est la branche nominale qui s'exécute, et la ligne porte les mêmes champs que celle de la section III, à trois valeurs près.
+**3. La ligne d'un 404.** La requête rend un statut, pas une exception : c'est la branche nominale qui s'exécute, et la ligne porte les mêmes champs que celle de la section III, à trois valeurs près. En voici les trois champs qui changent, extraits de la ligne :
 
-```json
-  "methode": "GET",
-  "route": "/reservations/42",
-  "statut": 404,
+```text
+"methode": "GET",
+"route": "/reservations/42",
+"statut": 404
 ```
 
 Le reste est identique, et la ligne mesure 265 caractères sur notre relevé. Un 404 journalisé en `INFO` est un choix assumé : c'est un résultat rendu au client, pas une anomalie du service. Un 404 qui revient mille fois par heure se voit alors comme un chiffre, ce qui est le but.

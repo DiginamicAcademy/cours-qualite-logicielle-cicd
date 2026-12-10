@@ -193,7 +193,7 @@ La forme est toujours la même : un chemin, un numéro de ligne, un niveau, un t
 
 ```text
 app/services/reservations.py:57: error: Item "None" of "Reservation | None" has no attribute "demandeur"  [union-attr]
-app/routes/salles.py:23: error: Missing return statement  [return]
+app/services/reservations.py:63: error: Missing return statement  [return]
 app/services/reservations.py:74: error: Need type annotation for "conflits" (hint: "conflits: list[<type>] = ...")  [var-annotated]
 ```
 
@@ -415,7 +415,7 @@ Trois fonctions du socle viennent d'être annotées, et le contrôle rend ces tr
 
 ```text
 app/services/reservations.py:57: error: Item "None" of "Reservation | None" has no attribute "demandeur"  [union-attr]
-app/routes/salles.py:23: error: Missing return statement  [return]
+app/services/reservations.py:63: error: Missing return statement  [return]
 app/services/reservations.py:74: error: Need type annotation for "conflits" (hint: "conflits: list[<type>] = ...")  [var-annotated]
 ```
 
@@ -428,7 +428,7 @@ def demandeur_de(reservation_id: int, session: Session) -> str:
     return reservation.demandeur
 
 
-# app/routes/salles.py, ligne 23
+# app/services/reservations.py, ligne 63
 def reservations_de_la_salle(salle_id: int, session: Session) -> list[Reservation]:
     salle = session.get(Salle, salle_id)
     if salle is not None:
@@ -470,7 +470,7 @@ def demandeur_de(reservation_id: int, session: Session) -> str:
     return reservation.demandeur
 
 
-# app/routes/salles.py
+# app/services/reservations.py
 def reservations_de_la_salle(salle_id: int, session: Session) -> list[Reservation]:
     salle = session.get(Salle, salle_id)
     if salle is None:
@@ -489,7 +489,7 @@ def reserver(charge: ReservationCreate, session: Session) -> Reservation:
     return creer(charge, session)
 ```
 
-**3. Le correctif qui change le comportement.** Les deux premiers. `demandeur_de` levait une `AttributeError` sur une réservation inconnue et lève désormais une `LookupError`, que le gestionnaire d'exceptions transforme en réponse d'erreur au lieu d'un 500. `reservations_de_la_salle` rendait `None` pour une salle absente, ce qui rompait la promesse de sa signature et produisait une erreur plus loin ; elle rend une liste vide, et le 404 se décide dans la route, pas dans le calcul.
+**3. Le correctif qui change le comportement.** Les deux premiers. `demandeur_de` levait une `AttributeError` sur une réservation inconnue et lève désormais une `LookupError`, qui nomme la cause et arrête la fonction avant l'usage fautif. Ni l'une ni l'autre n'est une exception HTTP : ce qui transforme un refus en réponse, c'est le gestionnaire posé sur `ErreurMetier`, donc la traduction reste à écrire dans la route. `reservations_de_la_salle` rendait `None` pour une salle absente, ce qui rompait la promesse de sa signature et produisait une erreur plus loin ; elle rend une liste vide, et le 404 se décide dans la route, pas dans le calcul.
 
 Le troisième ne change rien : l'annotation d'une variable locale disparaît à l'exécution. C'est le seul des trois dont la correction est purement destinée au vérificateur.
 

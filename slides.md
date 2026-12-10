@@ -97,9 +97,9 @@ Un linter qu'on lance à la main, une sonde que personne n'interroge, un seuil q
 
 ## Un dépôt, un fil conducteur
 
-Le module travaille sur un seul dépôt, celui de l'API de réservation, et ne le remplace jamais.
+Le module travaille sur un **seul dépôt**, celui de l'API de réservation, et ne le **remplace jamais**.
 
-- Deux ressources, six routes, trois refus métier, une base SQLite.
+- Deux ressources, six routes, quatre refus métier, une base SQLite.
 - La suite de tests du module précédent passe déjà : ce module ne la réécrit pas.
 - Chaque chapitre ajoute un contrôle, et le suivant suppose le précédent installé.
 - Le TP-03 fait passer ce dépôt par trois jalons, pas par un projet neuf.
@@ -124,14 +124,14 @@ Le module travaille sur un seul dépôt, celui de l'API de réservation, et ne l
 | Convention | une règle écrite, avec son périmètre | citer la règle, ou la changer |
 | Défaut | une reproduction | une correction, et un test qui la tient |
 
-- Un défaut bloque une fusion dès qu'il est visible sur le chemin nominal.
-- Une préférence ne bloque jamais ; une convention, seulement si elle est déclarée telle.
+- Un défaut **bloque** une fusion dès qu'il est visible sur le chemin nominal.
+- Une préférence ne bloque jamais ; une convention, seulement si elle est **déclarée telle**.
 
 ---
 
 ## II. La dette ne se voit pas dans le diff
 
-Deux questions la caractérisent : le raccourci était-il délibéré, et était-il prudent.
+Deux questions la caractérisent : le raccourci était-il **délibéré**, et était-il **prudent**.
 
 | | Délibéré | Accidentel |
 | --- | --- | --- |
@@ -150,7 +150,7 @@ Le raccourci de janvier et sa correction de juin font des diffs de même taille 
 | Temps de la peur | un code dont on ignore les garanties se modifie en tremblant |
 | Temps de la reprise | une règle écrite à trois endroits se corrige à deux |
 
-Une dette qui ne dit ni son taux ni son échéance n'est pas une dette : c'est un raccourci.
+Une dette qui ne dit ni son taux ni son échéance n'est pas une dette : c'est un **raccourci**.
 
 ---
 
@@ -159,7 +159,7 @@ Une dette qui ne dit ni son taux ni son échéance n'est pas une dette : c'est u
 ![Un changement part à l'outil quand une règle écrite peut le trancher, et revient à la revue sinon](assets/deck/m5c01-frontiere.svg)
 
 - Quatre familles se mécanisent : la forme, les types, les tests, les dépendances.
-- Un outil rend le même verdict pour tout le monde, et il le rend avant l'humain.
+- Un outil rend le **même verdict** pour tout le monde, et il le rend **avant** l'humain.
 
 ---
 
@@ -169,7 +169,7 @@ Une dette qui ne dit ni son taux ni son échéance n'est pas une dette : c'est u
 - Son verdict ne dépend pas de l'intention de l'auteur.
 - Les fausses alertes restent rares, sinon on cesse de les lire.
 
-Une règle qui échoue à la troisième condition finit désactivée, et ne protège plus rien.
+Une règle qui échoue à la troisième condition finit **désactivée**, et ne protège plus rien.
 
 ---
 
@@ -182,7 +182,7 @@ Une règle qui échoue à la troisième condition finit désactivée, et ne prot
 | La conception | la frontière entre deux modules est un arbitrage |
 | L'usage sûr | ce qu'une réponse révèle, ce qu'un journal garde |
 
-À la machine ce qui se décide par une règle écrite ; à la revue ce qui se décide par un argument.
+À la machine ce qui se décide par une **règle écrite** ; à la revue ce qui se décide par un **argument**.
 
 ---
 
@@ -195,7 +195,7 @@ Une règle qui échoue à la troisième condition finit désactivée, et ne prot
 | Duplication | les suites de jetons identiques | deux blocs différents qui portent la même règle |
 | Couverture | les lignes ou les branches exécutées | un test qui appelle la fonction sans rien affirmer |
 
-Le calcul est juste dans les quatre cas : c'est la conclusion qu'on en tire qui trompe.
+Le calcul est **juste** dans les quatre cas : c'est la **conclusion** qu'on en tire qui trompe.
 
 ---
 
@@ -214,7 +214,7 @@ def chevauche(debut_a: datetime, fin_a: datetime, debut_b: datetime, fin_b: date
 - Un `if` en ajoute un, un `and` aussi.
 - Ruff la porte sous le code `C901`, inactive par défaut, réglée par `max-complexity`.
 
-Aucune des quatre mesures n'a de seuil universel : un seuil posé sans avoir mesuré le dépôt est une opinion déguisée en norme.
+Aucune des quatre mesures n'a de **seuil universel** : un seuil posé sans avoir mesuré le dépôt est une **opinion** déguisée en norme.
 <div class="glossaire"><strong>Ruff</strong> : linter et formateur Python, qui remplace Flake8 et Black réunis.</div>
 
 ---
@@ -223,7 +223,7 @@ Aucune des quatre mesures n'a de seuil universel : un seuil posé sans avoir mes
 
 - Le nom : des fonctions `traiter`, `gerer`, `donnees` passent tous les seuils.
 - L'intention : deux fonctions opposées, de même taille, sont notées pareil.
-- Un dépôt bien noté peut rester illisible, et c'est le cas ordinaire, pas l'exception.
+- Un dépôt bien noté peut rester **illisible**, et c'est le cas **ordinaire**, pas l'exception.
 
 ---
 
@@ -236,7 +236,7 @@ def test_chevauchement_verifie_par_lui_meme():
 ```
 
 - L'assertion est vraie par construction, quelle que soit la valeur rendue.
-- La ligne est donc exécutée, la fonction couverte, et le test ne peut pas échouer.
+- La ligne est donc exécutée, la fonction couverte, et le test ne peut **pas échouer**.
 
 ---
 
@@ -292,7 +292,7 @@ def test_creation_reservation_reussie():
 
 - Une règle qui ne se déclenche jamais laisse la suite verte.
 - Non conforme ne veut pas dire mauvais : le dépôt est propre, court, lisible.
-- Ce qui manque ne s'ajoute pas en réécrivant, mais en déposant des contrôles autour.
+- Ce qui manque ne s'ajoute pas **en réécrivant**, mais **en déposant des contrôles autour**.
 
 ---
 
@@ -314,7 +314,7 @@ def create_client(data: ClientPost, session: Session = Depends(get_session)):
         )
 ```
 
-- Le dernier `except` avale ce que le précédent n'a pas su nommer.
+- Le dernier `except` **avale** ce que le précédent n'a pas su nommer.
 - Le refus légitime sort en 500, indiscernable d'une panne du serveur.
 
 ---
@@ -332,7 +332,7 @@ def get_by_id(id: int, session: Session):
     return repository.get_by_id(id=id, session=session)
 ```
 
-- Elle ne décide rien, ne valide rien, ne traduit rien : elle recopie la ligne suivante.
+- Elle ne décide rien, ne valide rien, ne traduit rien : elle **recopie** la ligne suivante.
 - Un champ ajouté se change dans trois fichiers, une erreur se relit à trois endroits.
 
 ---
@@ -352,7 +352,7 @@ def get_client_by_id(client_id: int, session: Session = Depends(get_session)):
 
 - L'alias fait passer une classe pour un objet.
 - `id` masque la fonction native, d'où le `client_id` écrit à côté pour se faire comprendre.
-- `if not client` teste la vacuité là où le code veut dire que la ligne n'existe pas.
+- `if not client` teste la **vacuité** là où le code veut dire que la ligne n'existe pas.
 
 ---
 
@@ -377,14 +377,14 @@ def patch(id: int, data: dict, session: Session):
 ```
 
 - Ce qui pèse ici n'est pas la longueur : la fonction fait cinq choses.
-- Ce qui pèse est le nombre de choses qu'elle fait, pas le nombre de lignes.
+- Ce qui pèse est le **nombre de choses** qu'elle fait, pas le **nombre de lignes**.
 - `session.add` est redondant : l'objet est déjà rattaché à la session.
 
 ---
 
 ## XIX. La revue qui rate l'essentiel
 
-> Le style n'est pas un défaut. Une revue qui ne rend que des remarques de forme n'a pas trouvé de défaut : elle n'en a pas cherché.
+> Le style n'est **pas un défaut**. Une revue qui ne rend que des remarques de forme n'a pas trouvé de défaut : elle **n'en a pas cherché**.
 
 - L'œil juge d'abord la forme, qu'il sait juger sans contexte.
 - Un `except Exception` passe inaperçu dans le diff, jusqu'à la réclamation.
@@ -406,7 +406,7 @@ def patch(id: int, data: dict, session: Session):
 - Ce que cela produit : sans lui, la remarque paraît gratuite.
 - Ce que je propose : sans lui, le travail reste à celui qui l'a déjà fait.
 
-On commente le code, jamais la personne, et on pose une question quand on n'est pas certain.
+On commente le **code**, jamais la **personne**, et on pose une question quand on n'est pas certain.
 
 ---
 
@@ -416,7 +416,7 @@ On commente le code, jamais la personne, et on pose une question quand on n'est 
 - On approuve sous réserve d'un point nommé.
 - On refuse en disant ce qui manque.
 
-Un "à discuter" sans destinataire est une revue qui n'a pas eu lieu.
+Un "à discuter" sans destinataire est une revue qui **n'a pas eu lieu**.
 
 ---
 
@@ -431,7 +431,7 @@ Un "à discuter" sans destinataire est une revue qui n'a pas eu lieu.
 ```
 
 - Conventional Commits 1.0.0 n'impose que `feat` et `fix`.
-- La liste qui circule vient d'une configuration inspirée d'Angular, pas du texte.
+- La liste qui circule vient d'une **configuration** inspirée d'Angular, pas du **texte**.
 - Une rupture se signale d'un `!` avant les deux-points, ou d'un pied `BREAKING CHANGE:`.
 
 ---
@@ -444,13 +444,13 @@ Un "à discuter" sans destinataire est une revue qui n'a pas eu lieu.
 | `feat` | une fonctionnalité ajoutée | une mineure |
 | `!` ou `BREAKING CHANGE` | une rupture de compatibilité | une majeure |
 
-Un `fix` qui ajoute une fonctionnalité décale le numéro et trompe le lecteur du journal des changements.
+Un `fix` qui ajoute une fonctionnalité **décale le numéro** et trompe le lecteur du journal des changements.
 
 ---
 
 ## XXV. Un message qui dit pourquoi
 
-- Le sujet dit ce qui change, le corps dit pourquoi : c'est lui qui manque partout.
+- Le sujet dit ce qui change, le corps dit **pourquoi** : c'est lui qui **manque partout**.
 - Trois lignes suffisent : la situation d'avant, la décision, ce qui a été écarté.
 
 Un commit lisible se relit seul, se comprend sans ouvrir le diff, et reste vrai dans un an.
@@ -459,7 +459,7 @@ Un commit lisible se relit seul, se comprend sans ouvrir le diff, et reste vrai 
 
 ## XXVI. Un commit, un sujet
 
-- Un commit qui traite deux sujets oblige à choisir un type faux pour l'un des deux.
+- Un commit qui traite deux sujets oblige à choisir un **type faux** pour l'un des deux.
 - La spécification le dit elle-même : deux types, deux commits.
 
 ---
@@ -501,7 +501,7 @@ nom_affiche(None)           # rend None, sans lever quoi que ce soit
 
 - L'annotation est rangée dans `__annotations__`, évaluée à la définition.
 - Aucune valeur n'est convertie, aucune n'est refusée.
-- Le type appartient à la valeur, pas à la variable.
+- Le type appartient à la **valeur**, pas à la **variable**.
 
 ---
 
@@ -531,7 +531,7 @@ Aucune annotation ne dit qu'une capacité est positive, qu'une fin suit un débu
 ## IV. Où une annotation rapporte
 
 - Typer un dépôt entier d'un coup n'est ni utile ni tenable.
-- Une valeur entre dans une fonction, en sort : c'est là qu'un désaccord coûte.
+- Une valeur entre dans une fonction, en **sort** : c'est là qu'un désaccord coûte.
 - Une valeur traverse deux couches : service, route, modèle.
 - Variables locales et boucles s'infèrent toutes seules.
 
@@ -557,7 +557,7 @@ def trouver(reservation_id: int, session: Session) -> Reservation | None:
     return session.get(Reservation, reservation_id)
 ```
 
-- Le retour est le plus souvent oublié, et c'est lui qui attrape les défauts.
+- Le retour est le plus souvent **oublié**, et c'est lui qui **attrape les défauts**.
 - `trouver` rend `Reservation | None` : `session.get` rend `None` si la ligne manque.
 
 ---
@@ -593,7 +593,7 @@ def annuler(reservation: Reservation, session: Session) -> None:
 
 ```text
 app/services/reservations.py:57: error: Item "None" of "Reservation | None" has no attribute "demandeur"  [union-attr]
-app/routes/salles.py:23: error: Missing return statement  [return]
+app/services/reservations.py:63: error: Missing return statement  [return]
 app/services/reservations.py:74: error: Need type annotation for "conflits"  [var-annotated]
 ```
 
@@ -607,7 +607,7 @@ app/services/reservations.py:74: error: Need type annotation for "conflits"  [va
 ![Un message de vérificateur se lit en quatre parties, du chemin au code entre crochets qui nomme la famille et donc la cause](assets/deck/m5c02-anatomie-message.svg)
 
 - Le lire jusqu'au mot correctif empile les `cast` et les `assert`.
-- Le vérificateur dit où la contradiction se voit, jamais où elle naît.
+- Le vérificateur dit **où la contradiction se voit**, jamais **où elle naît**.
 
 ---
 
@@ -660,8 +660,9 @@ def demandeur_de(reservation_id: int, session: Session) -> str:
 ```
 
 - `dict.get` et la lecture en base rendent `X | None` : le vérificateur exige le cas.
-- `assert reservation is not None` fait taire le message et laisse la panne.
+- `assert reservation is not None` fait **taire** le message et **laisse la panne**.
 - Une réservation inconnue est un cas d'usage, pas une hypothèse.
+- `LookupError` n'est pas une réponse HTTP : la traduction s'écrit dans la route.
 
 ---
 
@@ -716,7 +717,7 @@ def enveloppe(code: CodeErreur, message: str) -> CorpsErreur:
 ![L'ordre de conversion va des services aux tests, et chaque paquet converti retire une exception jusqu'au défaut strict](assets/deck/m5c02-perimetre.svg)
 
 - Un dépôt qui produit soudain trois cents erreurs se contourne, et le contrôle meurt.
-- L'ordre suit la valeur du code, non son volume.
+- L'ordre suit la **valeur** du code, non son **volume**.
 - Les services d'abord : fonctions presque pures, leurs règles métier se confrontent.
 
 ---
@@ -725,7 +726,7 @@ def enveloppe(code: CodeErreur, message: str) -> CorpsErreur:
 
 - Deux nombres : le compte d'erreurs, le compte de fonctions non annotées.
 - Un module converti ne revient pas en arrière : il entre dans la configuration.
-- On annote les bords, pas les variables locales : signatures et structures.
+- On annote les **bords**, pas les variables locales : signatures et structures.
 
 ---
 
@@ -769,7 +770,7 @@ disallow_untyped_defs = false
 
 - Un `overrides` nomme un paquet précis, jamais une expression large.
 - Il dit pourquoi il existe et ce qui le fera disparaître.
-- L'inverse protège le passé et laisse passer le neuf : l'erreur la plus fréquente.
+- L'inverse **protège le passé** et **laisse passer le neuf** : l'erreur la plus fréquente.
 
 > Une exception sans sortie est une dette que personne ne rembourse.
 
@@ -779,7 +780,7 @@ disallow_untyped_defs = false
 
 ![Des octets au modèle Pydantic puis au service : le vérificateur ne voit rien avant le modèle, c'est Pydantic qui refuse](assets/deck/m5c02-frontiere-reseau.svg)
 
-- L'annotation décrit ce que le programme attend, jamais ce qu'il reçoit.
+- L'annotation décrit ce que le programme **attend**, jamais ce qu'il **reçoit**.
 - Un client peut envoyer une chaîne là où un entier est attendu.
 
 ---
@@ -807,7 +808,7 @@ def relire(cle: str) -> ReservationCreate:
 
 ## XXIV. Le type juste, la valeur fausse
 
-- Un effectif entier peut dépasser la capacité de la salle : le type est bon.
+- Un effectif entier peut dépasser la capacité de la salle : **le type est bon**.
 - Une salle déjà prise sur la même plage a de bons types et viole la règle.
 - Le code métier tranche : `capacite_depassee`, `salle_indisponible`.
 
@@ -863,7 +864,7 @@ def relire(cle: str) -> ReservationCreate:
 
 - `ruff check` énumère ce qui cloche et laisse les fichiers intacts.
 - `ruff format` réécrit et ne rend rien.
-- Un linter demande une décision, un formateur la prend pour vous.
+- Un linter **demande une décision**, un formateur **la prend pour vous**.
 
 ---
 
@@ -885,7 +886,7 @@ def relire(cle: str) -> ReservationCreate:
 ![Sur le fichier de l'exercice 7, le formateur seul fait tomber les alertes de trente à vingt-sept](assets/deck/m5c03-ordre-des-gestes.svg)
 
 - Ce qu'il supprime : un espace avant une parenthèse, des blancs en fin de ligne, un dictionnaire coupé en une clé par ligne.
-- Lancer le lint d'abord, c'est discuter de lignes que le formateur aurait réécrites.
+- Lancer le lint **d'abord**, c'est discuter de lignes que le formateur aurait réécrites.
 
 ---
 
@@ -896,13 +897,14 @@ def relire(cle: str) -> ReservationCreate:
 ignore = [
     "B008",   # Depends() dans une valeur par defaut : FastAPI la lit
     "N805",   # cls dans les validators Pydantic
-    "N818",   # AppException : le suffixe Exception suffit
+    "N818",   # ErreurMetier : nom français assumé, la règle exige un suffixe Error
     "UP046",  # Generic[T] impose par Pydantic v2
 ]
 ```
 
 - `B008` se déclenche sur `def lire(session: Session = Depends(get_session))` : l'exception est juste.
-- `N818` ne protège rien ici : `ErreurMetier` ne porte aucun suffixe reconnu.
+- `N818` se déclenche : `ErreurMetier` ne finit pas par `Error`.
+- Le nom français s'assume : la raison s'écrit comme un choix, sur la ligne.
 - `N805` désigne une règle qui ne peut pas se déclencher : une méthode de classe relève de `N804`.
 
 > Une exception s'écrit avec sa raison, sur sa ligne, puis se mesure : retirez-la et regardez ce qui sort.
@@ -923,7 +925,7 @@ Ruff réimplémente en Rust plus de neuf cents règles, reprises de Flake8, d'is
 | `B` | flake8-bugbear | une valeur par défaut mutable, un `raise` sans `from` |
 | `ERA` | eradicate | du code laissé en commentaire |
 
-- La lettre d'un code dit sa provenance, pas sa gravité.
+- La lettre d'un code dit sa **provenance**, pas sa **gravité**.
 
 ---
 
@@ -954,7 +956,7 @@ Ruff réimplémente en Rust plus de neuf cents règles, reprises de Flake8, d'is
 
 ## IX. select = ["ALL"] n'est pas une réponse
 
-- Il active les règles instables et celles qui se contredisent.
+- Il active les règles **instables** et celles qui **se contredisent**.
 - Chaque mise à jour en ajoute : le dépôt échoue un matin pour une règle que personne n'a lue.
 
 ---
@@ -977,7 +979,7 @@ Ruff réimplémente en Rust plus de neuf cents règles, reprises de Flake8, d'is
 
 ## XII. Formater supprime une discussion, pas un défaut
 
-- Il ne rend pas le code juste : il rend les différences lisibles.
+- Il ne rend pas le code juste : il rend les différences **lisibles**.
 - La moitié des remarques de revue portent sur des espaces.
 - La docstring échappe à la réécriture, sauf les exemples de code, si l'option est activée.
 
@@ -1005,7 +1007,7 @@ select = ["E", "F", "W", "I", "N", "UP", "B", "ERA"]
 ignore = [
     "B008",   # Depends() dans une valeur par defaut : FastAPI la lit
     "N805",   # cls dans les validators Pydantic
-    "N818",   # AppException : le suffixe Exception suffit
+    "N818",   # ErreurMetier : nom français assumé, la règle exige un suffixe Error
     "UP046",  # Generic[T] impose par Pydantic v2
 ]
 
@@ -1064,7 +1066,7 @@ known-first-party = ["app"]
 
 - Corriger d'abord, puis un `noqa` avec son code et sa raison.
 - Une exception de configuration ensuite, jamais un silence sans code.
-- Une forme étroite coûte une ligne et se relit ; une forme large coûte une relecture entière.
+- Une forme **étroite** coûte une ligne et se relit ; une forme **large** coûte une relecture entière.
 
 ---
 
@@ -1080,7 +1082,7 @@ known-first-party = ["app"]
 
 - Sans code, il couvre toutes les règles de sa ligne, même celles qui n'existaient pas encore.
 - Trois questions le précèdent : quelle règle, pourquoi ce code est correct, qu'est-ce qui supprimerait le besoin.
-- Un `noqa` qui ne répond qu'à la première est une dette déguisée en décision.
+- Un `noqa` qui ne répond qu'à la première est une **dette déguisée en décision**.
 
 ---
 
@@ -1135,7 +1137,7 @@ known-first-party = ["app"]
 | aucun test n'y tourne | rien sur la justesse du code |
 | pas de crochet serveur, GitHub n'en donne pas la main | un hook local qui prévient, une CI qui tranche |
 
-Un contrôle qui n'existe que sur votre machine est une habitude, pas un contrôle d'équipe.
+Un contrôle qui n'existe que sur votre machine est **une habitude, pas un contrôle d'équipe**.
 
 ---
 
@@ -1152,7 +1154,7 @@ Un contrôle qui n'existe que sur votre machine est une habitude, pas un contrô
 ![Trois niveaux : le fichier, une entrée par dépôt de hooks, puis la liste des identifiants retenus](assets/deck/m5c04-anatomie.svg)
 
 - Une chaîne montée à la main vit dans la mémoire de celui qui l'a montée.
-- `.pre-commit-config.yaml` est la seule description partageable de ce qui est vérifié.
+- `.pre-commit-config.yaml` est la **seule description partageable** de ce qui est vérifié.
 - Un relecteur y lit ce que le commit subit, avant de lire le code.
 
 ---
@@ -1212,7 +1214,7 @@ Les mêmes clés existent au-dessus de `repos`, avec une portée qui vaut pour t
 - `additional_dependencies` installe des paquets dans l'environnement du hook.
 - C'est ce qui fait voir les classes du projet au vérificateur de types.
 - `stages: [pre-push]` sort un contrôle lent du commit.
-- Sans `pre-commit install --hook-type pre-push`, ce hook ne tourne jamais.
+- Sans `pre-commit install --hook-type pre-push`, ce hook **ne tourne jamais**.
 
 ---
 
@@ -1227,7 +1229,7 @@ Les mêmes clés existent au-dessus de `repos`, avec une portée qui vaut pour t
 ## X. Épingler, jamais suivre
 
 - `rev` désigne la révision à laquelle le dépôt de hooks est cloné.
-- `v6.0.0` fige un contenu ; un nom de branche ne fige rien.
+- `v6.0.0` **fige** un contenu ; un nom de branche **ne fige rien**.
 - Deux postes installés à une semaine d'intervalle auraient deux chaînes.
 - Mêmes fichiers, verdicts différents : la pire situation pour diagnostiquer.
 
@@ -1246,7 +1248,7 @@ Les mêmes clés existent au-dessus de `repos`, avec une portée qui vaut pour t
 
 - Un hook s'exécute pendant qu'on attend.
 - Quelques secondes agacent ; au-delà d'une dizaine, on cherche à passer à côté.
-- Le calcul se fait sur la journée : c'est l'interruption qui use, pas la durée.
+- Le calcul se fait sur la journée : c'est l'**interruption** qui use, pas la durée.
 - Vingt secondes cinq fois par jour s'installent en réflexe de contournement.
 
 ---
@@ -1270,7 +1272,7 @@ Les mêmes clés existent au-dessus de `repos`, avec une portée qui vaut pour t
 | `ruff-check` | lint, avec `--fix` sur le corrigeable | réécrit ou signale |
 | `ruff-format` | reformate | réécrit |
 
-L'ordre n'est pas décoratif : les correcteurs instantanés, puis le lint, puis le formateur qui écrit en dernier.
+L'ordre **n'est pas décoratif** : les correcteurs instantanés, puis le lint, puis le formateur qui écrit en dernier.
 
 ---
 
@@ -1282,7 +1284,7 @@ L'ordre n'est pas décoratif : les correcteurs instantanés, puis le lint, puis 
 | `check-merge-conflict` | un fichier qui porte encore `<<<<<<<` ou `=======` |
 | `name-tests-test` | le fichier de test mal nommé, que pytest ignore |
 
-Ces contrôles arrêtent des oublis, jamais une erreur de logique.
+Ces contrôles arrêtent des **oublis**, jamais une **erreur de logique**.
 <div class="glossaire"><strong>pytest</strong> : outil de test Python : il découvre les fichiers test_*.py et exécute leurs fonctions.</div>
 
 ---
@@ -1292,7 +1294,7 @@ Ces contrôles arrêtent des oublis, jamais une erreur de logique.
 - `detect-private-key` reconnaît un bloc de clé privée par son en-tête.
 - Il ne voit pas un jeton collé dans un fichier de configuration.
 
-> Un secret poussé une fois est un secret à remplacer, pas à effacer.
+> Un secret poussé une fois est un secret **à remplacer**, pas à effacer.
 
 ---
 
@@ -1305,7 +1307,7 @@ Ces contrôles arrêtent des oublis, jamais une erreur de logique.
 | image Docker | en CI | demandent un démon et des minutes |
 | audit des dépendances | en CI | dépendent d'une base qui bouge |
 
-Ce qui doit être garanti va en CI : un job ne se saute pas tout seul. Ce qui doit être commode reste local, où le retour est immédiat.
+Ce qui doit être **garanti** va en CI : un job ne se saute pas tout seul. Ce qui doit être **commode** reste local, où le retour est immédiat.
 
 ---
 
@@ -1412,7 +1414,7 @@ Fixing notes.md
 | le faux positif | une exception étroite, écrite avec sa raison |
 | le blocage légitime mais gênant | changer la portée du contrôle |
 
-Réparer ne veut jamais dire désactiver : retirer un hook du fichier commun le supprime pour tout le monde.
+Réparer **ne veut jamais dire désactiver** : retirer un hook du fichier commun le supprime pour tout le monde.
 
 ---
 
@@ -1420,7 +1422,7 @@ Réparer ne veut jamais dire désactiver : retirer un hook du fichier commun le 
 
 - La sortie se lit dans l'ordre : hook, fichier, `files were modified`.
 - Une exception se commente avec la raison, pas avec la constatation.
-- Un contrôle trop lent passe en `pre-push` plutôt que de s'éteindre.
+- Un contrôle trop lent passe en `pre-push` **plutôt que de s'éteindre**.
 
 ---
 
@@ -1496,7 +1498,7 @@ le push, et le point est note dans la proposition de modification.
 
 - Le hook local rend les contrôles obligatoires sur le poste qui l'a installé.
 - Il ne dit rien des autres postes, ni d'une proposition avant sa fusion.
-- Le workflow transporte les mêmes contrôles sur une machine que personne ne configure.
+- Le workflow transporte les mêmes contrôles sur une machine **que personne ne configure**.
 
 ---
 
@@ -1552,7 +1554,7 @@ jobs:
 
 ![Un workflow contient des jobs, un job contient des étapes, chaque job tourne sur un runner neuf](assets/deck/m5c05-anatomie.svg)
 
-- Deux jobs sans `needs` partent en parallèle, chacun sur sa machine.
+- Deux jobs sans `needs` partent **en parallèle**, chacun sur sa machine.
 - Un fichier écrit par le premier n'existe pas chez le second, d'où les artefacts.
 - Une variable exportée ne survit pas : il faut l'écrire au fichier d'environnement.
 
@@ -1577,7 +1579,7 @@ jobs:
 
 - `push` s'exécute à chaque envoi, sur les branches listées ; sur toutes sans liste.
 - `pull_request` s'exécute à l'ouverture, à chaque envoi et à la réouverture.
-- Les deux ne mesurent pas la même chose : une branche verte peut donner une fusion rouge.
+- Les deux ne mesurent pas la même chose : **une branche verte peut donner une fusion rouge**.
 
 ---
 
@@ -1585,7 +1587,7 @@ jobs:
 
 - `workflow_dispatch` ajoute un bouton, à condition de le déclarer dans `on`.
 - Le bouton n'existe que depuis la version du fichier présente sur la branche principale.
-- `[skip ci]` écarte une exécution : utile pour la documentation, jamais pour du code.
+- `[skip ci]` écarte une exécution : utile pour la documentation, **jamais pour du code**.
 
 ---
 
@@ -1670,7 +1672,7 @@ jobs:
 
 - `if-no-files-found: error` transforme l'oubli en échec, `warn` le laisse passer.
 - Aucun `--cov-fail-under` : réglé sur un dépôt qui s'écrit, il échoue sur du code absent.
-- Un seuil pousse à écrire des tests qui traversent des lignes sans rien vérifier.
+- Un seuil pousse à écrire des tests qui **traversent des lignes sans rien vérifier**.
 
 ---
 
@@ -1706,7 +1708,7 @@ permissions:
 
 - Le masquage n'est pas garanti, et ne couvre que les secrets employés dans le job courant.
 - Aucun secret sur une ligne de commande : il apparaît dans la liste des processus.
-- Un jeton personnel survit à l'exécution, `GITHUB_TOKEN` non.
+- Un jeton personnel **survit** à l'exécution, `GITHUB_TOKEN` **non**.
 
 ---
 
@@ -1787,7 +1789,7 @@ permissions:
 - Une commande qui finit par un tube rend le code de la dernière.
 - Un `tee` vers un fichier rend zéro quand les tests échouent.
 - `shell: bash` ajoute `-eo pipefail` : le premier échec du tube devient visible.
-- Un `|| true` en fin de ligne neutralise le contrôle qu'on vient d'écrire.
+- Un `|| true` en fin de ligne **neutralise** le contrôle qu'on vient d'écrire.
 
 ---
 
@@ -1808,7 +1810,7 @@ permissions:
 
 - L'audit interroge une base de vulnérabilités qui change sans qu'aucune ligne ne bouge.
 - `continue-on-error: true` rend le job rouge sans que l'exécution le soit.
-- Un job toléré qu'on ne consulte jamais est un décor : mieux vaut le supprimer.
+- Un job toléré qu'on ne consulte jamais est un **décor** : mieux vaut le supprimer.
 
 ---
 
@@ -1817,7 +1819,7 @@ permissions:
 - La suite de tests et la vérification des types sur le code neuf.
 - Le seuil de couverture s'affiche et ne décide pas.
 
-> Un pipeline qui les laisse passer en avertissement ne prouve plus rien.
+> Un pipeline qui les laisse passer en avertissement **ne prouve plus rien**.
 
 ---
 
@@ -1893,7 +1895,7 @@ jobs:
 
 ## IV. Trois coûts, tous lisibles dans le fichier
 
-- Les permissions se déclarent par job, jamais par étape.
+- Les permissions se déclarent **par job, jamais par étape**.
 - Une permission inutilisée reste ouverte à tout ce que le job exécute.
 - Un run rouge ne dit plus quel moment a échoué.
 - Le jeton d'une contribution extérieure est en lecture seule.
@@ -1927,7 +1929,7 @@ permissions:
     password: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-- Sans `packages: write`, la connexion réussit et la publication est refusée.
+- Sans `packages: write`, la connexion réussit et la publication est **refusée**.
 - `github.actor` ne décide de rien : le jeton porte les droits.
 
 ---
@@ -1969,7 +1971,7 @@ permissions:
 
 - `env.IMAGE` se déclare une fois en tête de fichier, puis se réutilise.
 - Dans un run sur tag, `github.ref_name` vaut `v1.4.0` ; sur une branche, `main`.
-- Une branche n'est pas une version : d'où un déclencheur qui ne retient que les tags.
+- Une branche **n'est pas une version** : d'où un déclencheur qui ne retient que les tags.
 
 ---
 
@@ -1993,7 +1995,7 @@ permissions:
 
 - La publication rend une empreinte de contenu dans `steps.publication.outputs.digest`.
 - Cette empreinte commence par `sha256:` et désigne les octets, pas une intention.
-- Une image tirée par son digest est reproductible six mois plus tard, `latest` non.
+- Une image tirée par son digest est **reproductible** six mois plus tard, `latest` non.
 
 ---
 
@@ -2049,7 +2051,7 @@ git push origin v1.4.0
 | qu'il est immuable | `git tag -f` et un push forcé remplacent le nom |
 | qui avait le droit | sans règle `v*`, c'est une convention d'équipe |
 
-Seul le digest est immuable.
+Seul le digest est **immuable**.
 
 ---
 
@@ -2058,7 +2060,7 @@ Seul le digest est immuable.
 ![Le job se rattache à un environnement ; ses règles passent avant le démarrage et avant les secrets](assets/deck/m5c06-environnement.svg)
 
 - `environment: production` : les règles s'appliquent avant que le job ne démarre.
-- Un job qui ne nomme pas l'environnement ne peut pas lire ses secrets.
+- Un job qui ne nomme pas l'environnement **ne peut pas lire ses secrets**.
 
 ---
 
@@ -2073,7 +2075,7 @@ Seul le digest est immuable.
 
 ## XX. Ce que l'environnement ne protège pas
 
-> Un compte qui peut écrire dans le dépôt peut retirer la ligne `environment:` et publier sans approbation.
+> Un compte qui peut écrire dans le dépôt peut **retirer la ligne `environment:`** et publier sans approbation.
 
 - Ce qui protège réellement : la protection de branche et la règle sur les tags.
 - Un secret de dépôt, lui, est lisible par tous les workflows.
@@ -2101,7 +2103,7 @@ S'y ajoutent le chiffrement des échanges et la journalisation du déploiement.
 ![Une image de base qui change et des dépendances ouvertes produisent deux images du même commit ; le digest et les versions exactes les figent](assets/deck/m5c06-reproductible.svg)
 
 - Rejoué sur le même commit, un build reproductible produit la même image.
-- Rien dans un workflow ne l'obtient par soi-même : tout dépend de ce qu'on a épinglé.
+- Rien dans un workflow ne l'obtient par soi-même : **tout dépend de ce qu'on a épinglé**.
 
 ---
 
@@ -2150,7 +2152,7 @@ Un runner hébergé est une machine neuve à chaque exécution.
 
 - `from app.Models import Salle` passe sous Windows, qui ne distingue pas la casse.
 - Le runner distingue `Models` de `models`, et l'import échoue.
-- Sans rapport avec le code : la panne la plus fréquente des premiers pipelines.
+- Sans rapport avec le code : la **panne la plus fréquente** des premiers pipelines.
 
 ---
 
@@ -2295,7 +2297,7 @@ LABEL org.opencontainers.image.version="${VERSION}"
 
 ## IX. Une API se numérote sur son contrat
 
-Le contrat, c'est ce que l'appelant a le droit d'attendre : les six routes, les champs des corps, les codes de statut, l'enveloppe d'erreur `{code, message}` avec ses quatre codes métier.
+Le contrat, c'est ce que l'appelant **a le droit d'attendre** : les six routes, les champs des corps, les codes de statut, l'enveloppe d'erreur `{code, message}` avec ses quatre codes métier.
 
 | Changement | Numéro | Exemple sur le socle |
 | --- | --- | --- |
@@ -2369,7 +2371,7 @@ volumes:
 - L'attente est portée par l'entrée du conteneur, qui migre avant de servir.
 - Entre deux services, elle s'écrirait `depends_on` avec `condition: service_healthy`.
 - `docker compose up -d --wait --wait-timeout 60` bloque jusqu'à l'état sain.
-- `sleep 5` attendrait cinq secondes même quand la migration en prend trente.
+- `sleep 5` attendrait cinq secondes **même quand la migration en prend trente**.
 
 ---
 
@@ -2393,7 +2395,7 @@ volumes:
 ## XVI. Ce qui casse entre deux versions
 
 - `create_all` crée les tables absentes, et ne touche jamais une table existante.
-- Le décalage n'apparaît pas au démarrage, il apparaît au premier `INSERT`.
+- Le décalage n'apparaît pas au démarrage, il apparaît **au premier `INSERT`**.
 
 | Changement | Version précédente | Migration applicable |
 | --- | --- | --- |
@@ -2482,7 +2484,7 @@ def migre() -> None:
 
 ## XXII. Une sauvegarde se vérifie
 
-- Une sauvegarde dont personne n'a vérifié la lecture n'est pas une sauvegarde.
+- Une sauvegarde dont personne n'a vérifié la lecture **n'est pas une sauvegarde**.
 - `PRAGMA integrity_check` rend `ok` quand le fichier est sain.
 - Le compte de lignes se compare avant et après la migration.
 
@@ -2514,7 +2516,7 @@ exec uvicorn app.main:app --host 0.0.0.0 --port 8000
 ![git revert impose de reconstruire, tester et republier ; l'image précédente n'attend qu'un pull](assets/deck/m5c07-retour-arriere.svg)
 
 - `git revert` fabrique un commit à reconstruire, tester, étiqueter, publier.
-- L'image précédente existe déjà dans le registre et n'attend qu'un `pull`.
+- L'image précédente existe déjà dans le registre et **n'attend qu'un `pull`**.
 - Revenir rétablit aussi le défaut que la version corrigeait.
 
 ---
@@ -2523,7 +2525,7 @@ exec uvicorn app.main:app --host 0.0.0.0 --port 8000
 
 - Les données écrites sous la version fautive : une ligne supprimée ne revient pas.
 - L'incompatibilité de schéma : le repli échoue, la restauration prend le relais.
-- Le défaut lui-même : c'est un arrêt de la dégradation, pas une réparation.
+- Le défaut lui-même : c'est **un arrêt de la dégradation**, pas une réparation.
 
 ---
 
@@ -2544,7 +2546,7 @@ docker compose up -d --wait --wait-timeout 60
 
 - La quatrième vérifie sur le service : `POST` puis `GET /reservations/{id}`.
 - La cinquième ne sert qu'après une migration, et perd les écritures de l'intervalle.
-- `down` suffit pendant un incident ; `down -v` détruit le volume, donc la base.
+- `down` suffit pendant un incident ; `down -v` **détruit le volume, donc la base**.
 - Chacune produit une information dont la suivante a besoin.
 
 ---
@@ -2593,7 +2595,7 @@ docker compose up -d --wait --wait-timeout 60
 
 ## I. Un journal répond à une question posée plus tard
 
-- Il ne raconte pas le présent : il sert à répondre, des mois après.
+- Il ne raconte pas le présent : il sert à répondre, **des mois après**.
 - La question vient de quelqu'un qui n'était pas là pour la poser.
 - Forme et niveau de détail découlent de cette contrainte.
 
@@ -2622,7 +2624,7 @@ docker compose up -d --wait --wait-timeout 60
 ## IV. Un nom de champ est un contrat
 
 - Renommer `statut` en `status` casse les recherches écrites avant.
-- Aucun test ne tombe : la panne est dans l'exploitation, pas dans le code.
+- Aucun test ne tombe : la panne est dans **l'exploitation**, pas dans le code.
 - Un statut rangé dans un champ se compte ; noyé dans du texte, il se cherche.
 
 ---
@@ -2651,7 +2653,7 @@ docker compose up -d --wait --wait-timeout 60
 ## VII. Un middleware, une ligne pour toutes les routes
 
 - Il reçoit la requête avant le routage et la réponse avant le départ.
-- Il s'enregistre sur l'application, pas sur une route : six routes, une ligne.
+- Il s'enregistre sur l'application, **pas sur une route** : six routes, une ligne.
 - Il voit la méthode, le chemin, les en-têtes et le statut, pas la fonction exécutée.
 
 ---
@@ -2716,11 +2718,27 @@ async def journaliser(request: Request, call_next) -> Response:
     return reponse
 ```
 
-- La durée s'arrête quand la réponse est prête, pas quand le client l'a reçue.
+- La durée s'arrête quand la réponse est prête, **pas quand le client l'a reçue**.
 
 ---
 
-## XIII. Une ligne, un événement
+## XIII. Rien ne s'exécute sans l'enregistrement
+
+```python
+# app/main.py
+from starlette.middleware.base import BaseHTTPMiddleware
+
+from app.middlewares.journal import journaliser
+
+app.add_middleware(BaseHTTPMiddleware, dispatch=journaliser)
+```
+
+- Sans cette ligne, la fonction existe et ne s'exécute jamais : aucune requête.
+- Le lien se fait dans `main.py` : le middleware n'a pas à connaître l'application.
+
+---
+
+## XIV. Une ligne, un événement
 
 - Un collecteur lit ligne par ligne : une entrée de dix lignes compte pour dix.
 - L'URL complète, les en-têtes en bloc et le corps n'ont rien à y faire.
@@ -2729,7 +2747,7 @@ async def journaliser(request: Request, call_next) -> Response:
 
 ---
 
-## XIV. Le niveau décide de ce qui existe
+## XV. Le niveau décide de ce qui existe
 
 - `INFO` pour les accès, `WARNING` pour l'anormal, `ERROR` pour l'interruption.
 - Une route en `DEBUG` en production remplit le journal sans l'enrichir.
@@ -2738,14 +2756,14 @@ async def journaliser(request: Request, call_next) -> Response:
 
 ---
 
-## XV. La forme se décide dans le formateur
+## XVI. La forme se décide dans le formateur
 
 ```python
 import json
 import logging
 from datetime import datetime
 
-CHAMPS = ("methode", "route", "statut", "duree_ms", "request_id", "ip")
+CHAMPS = ("methode", "route", "statut", "duree_ms", "request_id", "ip", "code")
 
 
 class FormateurJSON(logging.Formatter):
@@ -2767,7 +2785,7 @@ class FormateurJSON(logging.Formatter):
 
 ---
 
-## XVI. La ligne obtenue, sur une création acceptée
+## XVII. La ligne obtenue, sur une création acceptée
 
 ```json
 {
@@ -2786,10 +2804,11 @@ class FormateurJSON(logging.Formatter):
 
 - `ensure_ascii=False` garde les accents lisibles au lieu de les échapper.
 - Un seul tenant : 263 caractères mesurés, un quart de kilo-octet par requête.
+- Un refus y ajoute `code` : quelle règle a refusé, en un mot.
 
 ---
 
-## XVII. Un nom réservé se paie à la première requête
+## XVIII. Un nom réservé se paie à la première requête
 
 ```python
 journal.info("essai", extra={"message": "valeur"})
@@ -2802,7 +2821,7 @@ journal.info("essai", extra={"message": "valeur"})
 
 ---
 
-## XVIII. Un identifiant généré ne relie rien hors du service
+## XIX. Un identifiant généré ne relie rien hors du service
 
 | Généré | Repris de l'appelant |
 | --- | --- |
@@ -2812,7 +2831,7 @@ journal.info("essai", extra={"message": "valeur"})
 
 ---
 
-## XIX. Reprendre à un prix : la valeur vient du client
+## XX. Reprendre à un prix : la valeur vient du client
 
 - Écrite telle quelle, quatre mille caractères possibles.
 - Un retour à la ligne dans la valeur fabrique une fausse entrée.
@@ -2822,7 +2841,7 @@ journal.info("essai", extra={"message": "valeur"})
 
 ---
 
-## XX. L'identifiant accepté, sinon généré
+## XXI. L'identifiant accepté, sinon généré
 
 ```python
 import re
@@ -2845,7 +2864,7 @@ def identifiant_de(request: Request) -> str:
 
 ---
 
-## XXI. Faire circuler sans changer les signatures
+## XXII. Faire circuler sans changer les signatures
 
 ![L'en-tête reçu est contrôlé, posé dans la ContextVar, ajouté à chaque ligne, puis remis à zéro](assets/deck/m5c08-identifiant-circulation.svg)
 
@@ -2853,7 +2872,7 @@ def identifiant_de(request: Request) -> str:
 
 ---
 
-## XXII. Une `ContextVar`, et un filtre sur le gestionnaire
+## XXIII. Une `ContextVar`, et un filtre sur le gestionnaire
 
 ```python
 import contextvars
@@ -2876,7 +2895,7 @@ class InjecteIdentifiant(logging.Filter):
 
 ---
 
-## XXIII. Le cas de la fuite, et sa correction
+## XXIV. Le cas de la fuite, et sa correction
 
 ```text
 INFO validation echouee POST /auth/login corps={"email": "camille.martin@example.org", "password": <saisi>}
@@ -2885,11 +2904,11 @@ WARNING validation echouee route=/auth/login champs=en_email,en_password
 
 - Le corps d'une requête ne s'écrit jamais : on veut les noms des champs fautifs.
 - Les en-têtes ne s'écrivent pas en bloc : `Authorization` et `Cookie` sont des secrets.
-- Masquer par liste d'autorisation, jamais par liste d'interdiction.
+- Masquer **par liste d'autorisation**, jamais par liste d'interdiction.
 
 ---
 
-## XXIV. Le journal manipule des données personnelles
+## XXV. Le journal manipule des données personnelles
 
 - Une adresse IP est une donnée personnelle au sens du RGPD.
 - Chaque réservation porte un `demandeur`, qui est un nom de personne.
@@ -2898,16 +2917,16 @@ WARNING validation echouee route=/auth/login champs=en_email,en_password
 
 ---
 
-## XXV. Anonymiser plutôt que supprimer
+## XXVI. Anonymiser plutôt que supprimer
 
 - Supprimer l'adresse empêche de distinguer un client qui martèle.
 - Masquer la fin garde le réseau et perd ce qui désigne la machine.
-- Vingt-quatre bits conservés ne font pas une anonymisation au sens juridique.
+- Vingt-quatre bits conservés **ne font pas une anonymisation** au sens juridique.
 - Une empreinte calculée avec un secret gardé à part sert autant.
 
 ---
 
-## XXVI. La fonction, et ses sorties
+## XXVII. La fonction, et ses sorties
 
 ```python
 def anonymise_ip(ip: str | None) -> str:
@@ -2930,7 +2949,7 @@ def anonymise_ip(ip: str | None) -> str:
 
 <!-- _class: exercise -->
 
-## XXVII. Exercices du chapitre 08
+## XXVIII. Exercices du chapitre 08
 
 Énoncés et corrigés : [exercices 19 à 21](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/08-journalisation-middleware.md#08-exercices).
 
@@ -2963,7 +2982,7 @@ def anonymise_ip(ip: str | None) -> str:
 
 ![Trois états : le serveur écoute avant que la base ne soit prête, puis la disponibilité passe au vert et peut revenir à 503](assets/deck/m5c09-etats.svg)
 
-- Un conteneur qui démarre tourne, ne doit pas recevoir de trafic, et rien n'est cassé.
+- Un conteneur qui démarre tourne, **ne doit pas recevoir de trafic**, et rien n'est cassé.
 - Une disponibilité à 503 pendant vingt secondes au démarrage n'est pas une panne.
 
 ---
@@ -2972,7 +2991,7 @@ def anonymise_ip(ip: str | None) -> str:
 
 ![Le cycle : une sonde unique interroge la base, l'hébergeur tue, le redémarrage rejoue la migration et reverrouille la base](assets/deck/m5c09-boucle-redemarrage.svg)
 
-- Une vivacité qui interroge la base tue le service : redémarrer ne répare rien.
+- Une vivacité qui interroge la base **tue le service** : redémarrer ne répare rien.
 - Le cycle s'aggrave à chaque tour, et la panne d'une dépendance devient une panne de l'API.
 
 ---
@@ -3057,7 +3076,7 @@ def pret(session: SessionDep, reponse: Response) -> EtatSante:
 ## X. Pas l'enveloppe d'erreur du métier
 
 - Une sonde est lue par une machine, jamais affichée à un usager.
-- Son échec n'est pas un refus métier : personne n'a demandé une réservation.
+- Son échec **n'est pas un refus métier** : personne n'a demandé une réservation.
 - Un corps de sonde est public : aucune adresse de base, aucune version.
 - `base: indisponible` suffit à un répartiteur de charge.
 
@@ -3076,7 +3095,7 @@ def pret(session: SessionDep, reponse: Response) -> EtatSante:
 - Ce régime est ce qui interdit les trois gestes précédents.
 - Sur SQLite, l'attente par défaut sur un fichier verrouillé est de cinq secondes.
 - Trop long pour une sonde appelée toutes les dix secondes.
-- Cela se règle à la création du moteur, pas dans la route.
+- Cela se règle **à la création du moteur, pas dans la route**.
 
 ---
 
@@ -3112,7 +3131,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 - `python:3.12-slim` n'a ni `curl` ni `wget` : d'où la forme `python -c`.
 - Installer un client HTTP pour la sonde ajoute une dépendance et une surface d'attaque.
-- Quand `curl` est présent, il s'emploie avec `-f`, sinon il sort en 0 sur un 500.
+- Quand `curl` est présent, il s'emploie avec `-f`, **sinon il sort en 0 sur un 500**.
 
 ---
 
@@ -3150,34 +3169,42 @@ La déclaration du compose remplace celle de l'image.
 
 ## XIX. `depends_on` n'est pas une surveillance
 
-- Compose évalue la condition une fois, puis ne retire rien si la dépendance tombe malade.
+- Compose évalue la condition **une fois**, puis ne retire rien si la dépendance tombe malade.
 - Ici, aucune cible : la base est un fichier SQLite, pas un service.
-- L'attente est portée par la commande du conteneur, qui exécute `python -m app.db.init`.
+- L'attente est portée par la commande : `python -m app.db.init`, puis le serveur.
+- Le port n'ouvre donc qu'après la migration : ni vivant ni prêt, vu du dehors.
 
 ---
 
-## XX. Un 200 ne dit rien de la justesse
+## XX. Vivant mais pas prêt se voit au redémarrage
+
+- Cet état suppose un serveur qui répond déjà et une base qui ne suit plus.
+- Ici, il s'observe quand un autre processus tient le fichier SQLite en écriture.
+
+---
+
+## XXI. Un 200 ne dit rien de la justesse
 
 - Une route peut rendre une liste vide parce que la requête a porté sur la mauvaise table.
 - La sonde verte ne verra rien : elle n'appelle pas cette route.
-- Son contrat porte sur la capacité à répondre, pas sur la justesse du contenu.
+- Son contrat porte sur **la capacité à répondre**, pas sur la justesse du contenu.
 
 ---
 
-## XXI. La latence se mesure, elle ne se sonde pas
+## XXII. La latence se mesure, elle ne se sonde pas
 
 - Une sonde qui tolère trois secondes déclare sain un service qui met deux secondes.
 - La latence est une série de valeurs, pas un verdict binaire.
 
 ---
 
-## XXII. Trois instruments, trois lecteurs
+## XXIII. Trois instruments, trois lecteurs
 
 ![La sonde est lue par la plateforme, le journal par une personne, la métrique par un seuil](assets/deck/m5c09-trois-lecteurs.svg)
 
 ---
 
-## XXIII. Le chemin de santé quitte le journal d'accès
+## XXIV. Le chemin de santé quitte le journal d'accès
 
 - Une sonde toutes les dix secondes par instance remplit le journal d'accès.
 - Le chemin de santé s'en filtre, et n'y revient que sur un 503 : un fait.
@@ -3186,7 +3213,7 @@ La déclaration du compose remplace celle de l'image.
 
 <!-- _class: exercise -->
 
-## XXIV. Exercices du chapitre 09
+## XXV. Exercices du chapitre 09
 
 Énoncés et corrigés : [exercices 22 et 23](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/09-healthchecks.md#09-exercices).
 
@@ -3215,7 +3242,7 @@ La déclaration du compose remplace celle de l'image.
 | erreurs | quelle part des requêtes échoue | si le service est lent |
 | durée | combien de temps attend l'usager | pourquoi il attend |
 
-Les trois se lisent ensemble : un débit stable peut recouvrir 30 % d'erreurs.
+Les trois se lisent ensemble : **un débit stable peut recouvrir 30 % d'erreurs**.
 
 ---
 
@@ -3232,6 +3259,7 @@ Les trois se lisent ensemble : un débit stable peut recouvrir 30 % d'erreurs.
 
 | Réponse du service | Code | Est-ce une panne |
 | --- | --- | --- |
+| une salle déjà connue | 409 | non |
 | une salle déjà prise | 409 | non |
 | un effectif au-dessus de la capacité | 409 | non |
 | une annulation hors délai | 409 | non |
@@ -3244,7 +3272,7 @@ Le taux d'erreur compte ce que le service n'a pas su produire.
 ## IV. La saturation, l'angle mort de RED
 
 - RED garde trois des quatre signaux dorés de Google.
-- La saturation se mesure sur la ressource, pas sur le service.
+- La saturation se mesure **sur la ressource, pas sur le service**.
 - Une jauge de requêtes en cours ou de fichier complète RED sans le doubler.
 - Un service peut ralentir pour une raison que RED ne montrera jamais.
 
@@ -3253,7 +3281,7 @@ Le taux d'erreur compte ce que le service n'a pas su produire.
 ## V. Un seuil rond ne veut rien dire
 
 - 80 % ne se déclenche jamais, ou tous les jours jusqu'à l'indifférence.
-- Un seuil se choisit pour la décision qu'il provoque, pas pour sa valeur.
+- Un seuil se choisit pour **la décision qu'il provoque**, pas pour sa valeur.
 - À deux secondes, il dit : au-delà, l'usager recommence son geste.
 - À cinquante millisecondes, il sonne toujours et n'apprend rien.
 
@@ -3287,7 +3315,7 @@ Une alerte de cause consomme la même attention et apprend à ignorer les autres
 
 - Prometheus évalue les règles et laisse les alertes en attente.
 - Alertmanager les groupe, les atténue et les envoie à un canal.
-- Le destinataire est un canal d'équipe, jamais une boîte personnelle.
+- Le destinataire est un canal d'équipe, **jamais une boîte personnelle**.
 - Le premier sans le second, c'est une lettre sans adresse.
 
 ---
@@ -3310,7 +3338,7 @@ La question décide du signal, et aucun des trois ne remplace les autres.
 
 - Une ligne de journal le porte, une trace aussi.
 - C'est lui qui mène d'une alerte à la requête qui l'a provoquée.
-- Une métrique compte des milliers de requêtes et n'en raconte aucune.
+- Une métrique compte des milliers de requêtes et **n'en raconte aucune**.
 
 ---
 
@@ -3326,7 +3354,7 @@ La question décide du signal, et aucun des trois ne remplace les autres.
 ## XII. Un journal ne compte pas
 
 - Le middleware du chapitre précédent écrit déjà statut et durée en JSON.
-- Ces lignes disent ce qui s'est passé, jamais combien de fois.
+- Ces lignes disent ce qui s'est passé, **jamais combien de fois**.
 - Compter demande de lire chaque ligne et d'extraire un champ.
 - Une heure : un script ; un mois : une base ; un trimestre : un projet.
 
@@ -3372,7 +3400,7 @@ Il se garde, à condition de le vouloir : disque, sauvegarde, moteur de recherch
 | histogramme | croît, rangé par seaux de valeur | ses seaux, puis un quantile |
 | résumé | quantiles calculés dans le processus | ses quantiles, non agrégeables |
 
-Un mauvais type ne casse rien : il donne des chiffres faux.
+Un mauvais type **ne casse rien** : il donne des chiffres faux.
 
 ---
 
@@ -3401,7 +3429,7 @@ rate(http_requests_total[5m])       # le meme nombre, divise par la duree
 ## XIX. Un résumé ne s'additionne pas
 
 - Ses quantiles sont calculés dans le processus, donc figés.
-- La moyenne de deux 95e centiles n'est pas le 95e centile de l'ensemble.
+- La moyenne de deux 95e centiles **n'est pas** le 95e centile de l'ensemble.
 - Sur une API déployée en plusieurs conteneurs, le défaut est rédhibitoire.
 - L'histogramme le remplace, parce que ses seaux, eux, s'additionnent.
 
@@ -3429,7 +3457,7 @@ Trois séries pour une même mesure : les comptes par borne, la somme, le nombre
 ![Chaque seau contient les précédents, et le seau plus l'infini vaut exactement le nombre total d'observations](assets/deck/m5c10-seaux-cumulatifs.svg)
 
 - `le="0.5"` contient aussi les requêtes de `le="0.1"`, et `+Inf` vaut `_count`.
-- Lire chaque seau comme sa tranche donne une distribution fausse et crédible.
+- Lire chaque seau comme sa tranche donne une distribution **fausse et crédible**.
 
 ---
 
@@ -3456,7 +3484,7 @@ Trois séries pour une même mesure : les comptes par borne, la somme, le nombre
 ![Mille requêtes dont dix très lentes : la moyenne reste basse, les centiles gardent la queue](assets/deck/m5c10-moyenne-quantile.svg)
 
 - Sur mille requêtes dont dix durent trente secondes, elle reste sous la seconde.
-- Les tableaux de bord sérieux affichent médiane, 95e et 99e, rarement une moyenne.
+- Les tableaux de bord sérieux affichent médiane, 95e et 99e, **rarement une moyenne**.
 
 ---
 
@@ -3497,7 +3525,7 @@ http_requests_total{route="/reservations/{id}",methode="DELETE",statut="200"} 34
 - Une combinaison de nom et d'étiquettes ne s'écrit qu'une fois par réponse.
 - Deux lignes identiques rendent la collecte indéfinie.
 - Le nom porte son unité : `_seconds`, `_total`, `_bytes`.
-- Une étiquette qui porte du texte libre est un journal déguisé.
+- Une étiquette qui porte du texte libre est un **journal déguisé**.
 
 ---
 
@@ -3565,7 +3593,7 @@ def metriques() -> Response:
 ## XXXII. Une étiquette ne décore pas, elle multiplie
 
 - Chaque valeur distincte crée une série, avec son stockage et son index.
-- La cardinalité est ce produit, et c'est elle qui fait tomber une plateforme.
+- La cardinalité est ce produit, et c'est elle qui **fait tomber une plateforme**.
 - Une valeur qui vient de l'usager n'entre jamais dans une étiquette.
 
 ---
@@ -3576,7 +3604,7 @@ def metriques() -> Response:
 
 - Six routes, trois familles de statut : dix-huit séries.
 - Un identifiant de réservation sur deux mille objets : trente-six mille séries.
-- Le chemin brut au lieu du gabarit : le nombre cesse d'avoir une borne.
+- Le chemin brut au lieu du gabarit : le nombre **cesse d'avoir une borne**.
 
 ---
 
@@ -3599,7 +3627,7 @@ Le gabarit se construit à la déclaration de la route.
 
 - `route` dit quelle route ralentit, `statut` distingue une erreur d'un refus.
 - Le nom de la machine n'intéresse que si deux instances diffèrent.
-- Une étiquette par question, aucune par information qu'on aimerait avoir.
+- Une étiquette par question, **aucune par information qu'on aimerait avoir**.
 
 ---
 
@@ -3854,7 +3882,7 @@ DELETE /reservations/{reservation_id}
 
 ## LVI. Une image, pas un commit
 
-- En exploitation, ce qui tourne est une image, pas un commit.
+- En exploitation, ce qui tourne est **une image, pas un commit**.
 - Un `git revert` fabrique un commit qu'il faut reconstruire, tester, étiqueter.
 - L'image précédente est déjà au registre et n'attend qu'un `pull`.
 - Une étiquette ne se réécrit jamais : le retour arrière deviendrait faux.
@@ -3888,7 +3916,7 @@ python -m pytest
 ## LIX. La relecture, et les secrets
 
 - Le tag `tp-03` se pose sur le dernier commit du jalon 3, et sur lui seul.
-- Un dépôt qui fait moins et le prouve vaut mieux qu'un dépôt qui annonce tout.
+- Un dépôt qui **fait moins et le prouve** vaut mieux qu'un dépôt qui annonce tout.
 - Aucun secret dans le dépôt ni dans l'historique.
 - `docker compose config` affiche les valeurs résolues : ne se colle pas.
 

@@ -118,7 +118,7 @@ Un dépôt bien noté peut ainsi rester illisible, et c'est le cas ordinaire, pa
 
 ## III. Le dépôt de départ, non conforme mais lisible
 
-L'application de réservation de salles sert de matière : deux ressources, six routes, trois refus métier. Avant d'y ajouter des contrôles, il faut savoir ce qu'elle contient, et surtout ce qu'elle ne contient pas encore.
+L'application de réservation de salles sert de matière : deux ressources, six routes, quatre refus métier. Avant d'y ajouter des contrôles, il faut savoir ce qu'elle contient, et surtout ce qu'elle ne contient pas encore.
 
 ### A. Ce que contient le dépôt de réservation
 
@@ -279,7 +279,7 @@ def patch(id: int, data: dict, session: Session):
     return client
 ```
 
-La première fait dix-sept lignes, la seconde quatorze : aucune des deux n'est longue au sens d'un seuil, et c'est précisément ce que la section II annonçait. Ce qui les rend coûteuses se compte autrement. La première porte trois responsabilités, traduire une absence en 404, appeler la couche suivante et traduire une erreur en 400, avec trois niveaux d'imbrication dont un `raise` à l'intérieur d'un `try`. La seconde mêle une requête, un test d'absence, une mise à jour, une écriture et une relecture, avec un `session.add` redondant puisque l'objet est déjà rattaché à la session.
+La première fait dix-sept lignes, la seconde quinze : aucune des deux n'est longue au sens d'un seuil, et c'est précisément ce que la section II annonçait. Ce qui les rend coûteuses se compte autrement. La première porte trois responsabilités, traduire une absence en 404, appeler la couche suivante et traduire une erreur en 400, avec trois niveaux d'imbrication dont un `raise` à l'intérieur d'un `try`. La seconde mêle une requête, un test d'absence, une mise à jour, une écriture et une relecture, avec un `session.add` redondant puisque l'objet est déjà rattaché à la session.
 
 La leçon vaut pour les quatre indicateurs : ce qui rend une fonction difficile à relire est le nombre de choses qu'elle fait, pas le nombre de lignes qu'elle occupe. Une fonction de six lignes qui traduit une erreur, valide un champ et écrit en base porte déjà trois responsabilités.
 
@@ -302,7 +302,7 @@ Ce que la revue aurait dû voir est pourtant écrit dans le même diff, à quelq
 Cinq questions, dans cet ordre. Elles se posent avant d'écrire la première remarque, et la plupart du temps elles suffisent à trouver le défaut qui compte.
 
 1. Le message dit-il ce que le diff fait ? Un message qui annonce une correction et livre une fonctionnalité prive le relecteur du seul résumé dont il disposait.
-2. Que se passe-t-il quand l'entrée est fausse, vide, énorme, ou déjà vue ? C'est là que vivent les trois refus métier, et c'est ce que les deux tests de fumée ne touchent pas.
+2. Que se passe-t-il quand l'entrée est fausse, vide, énorme, ou déjà vue ? C'est là que vivent les quatre refus métier, et c'est ce que les deux tests de fumée ne touchent pas.
 3. Chaque nom dit-il ce qu'il contient ? Un nom faux coûte à chaque lecture, et aucune relecture ultérieure ne le corrige.
 4. Quel test échouerait si ce code était faux ? Un changement sans test qui puisse échouer n'est pas vérifié, il est seulement écrit.
 5. Qu'est-ce qui change hors du fichier touché ? Le contrat d'une route, la forme d'une réponse, une donnée déjà en base : ce sont les effets que le diff ne montre pas.
