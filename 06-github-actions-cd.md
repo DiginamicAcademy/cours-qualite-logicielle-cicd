@@ -70,7 +70,7 @@ rien, un tag `v1.4.0` déclenche. Un dépôt peut aussi publier à chaque fusion
 principale ; ce choix produit une image par fusion, dont aucune n'est nommée par une décision,
 et il sera repris en section III pour être écarté.
 
-![Deux colonnes de déclenchement, trois boîtes communes de contrôles, de build et de registre, et la flèche absente vers un déploiement](assets/deux-pipelines.svg)
+![Deux colonnes de déclenchement, la chaîne de contrôles d'un côté, la construction et le registre de l'autre, et la boîte de déploiement laissée en pointillé avec la raison](assets/deux-pipelines.svg)
 
 L'image ci-dessus montre ce que le second workflow fait, et surtout ce qu'il ne fait pas : la
 flèche entre le registre et une machine d'exécution n'existe pas. Le pipeline s'arrête à la

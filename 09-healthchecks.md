@@ -54,9 +54,11 @@ quelques secondes plus tard.
 > ⚠️ Une sonde de vivacité ne teste que le processus. Elle lève le doigt pour dire "je ne
 > réponds plus", pas "je ne suis pas content de mon environnement".
 
-Un conteneur dont la vivacité échoue est remplacé ou tué par ce qui l'héberge : c'est la seule
-réaction qui rend cette sonde utile. Une sonde de vivacité que personne n'écoute ne coûte que
-du bruit.
+Un conteneur dont la vivacité échoue est remplacé par ce qui l'héberge : c'est la seule réaction
+qui rend cette sonde utile. Encore faut-il que l'hébergeur sache le faire. Un orchestrateur
+remplace le conteneur, tandis que Docker, seul, se contente de le marquer `unhealthy` et le
+laisse tourner : sous `docker compose`, une sonde de vivacité signale sans rien réparer. Une
+sonde que personne n'écoute ne coûte que du bruit.
 
 ### B. Peut-il recevoir du trafic
 

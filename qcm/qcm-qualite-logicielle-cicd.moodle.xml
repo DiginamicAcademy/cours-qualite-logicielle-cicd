@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <!-- QCM formatif Qualité logicielle, CI CD et monitoring (M5) - 15 questions : 12 à choix unique, 3 à réponses multiples, 1 point par question, réponses mélangées -->
+  <!-- Matière : chapitres 01 à 10 du module 5, dossier cours/cours-qualite-logicielle-cicd du parcours API Python. J8 = chapitres 01 à 04, J9 = 05 à 07, J10 = 08 à 10. -->
+  <!-- Config Moodle attendue (formatif) : une seule tentative, temps non limité, aucune note minimale, pas de note au bulletin, correction commentée affichée. -->
+  <!-- Aucun item ne porte sur le pipeline minimal, sur pytest ni sur la couverture : ces acquis ont été couverts par le module 4 et les TP antérieurs. -->
+
+  <question type="category">
+    <category><text>$course$/QCM formatif Qualité logicielle CI CD et monitoring (M5)/Qualité et contrôles locaux</text></category>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q01 (J8, ch. 01)</text></name>
+    <questiontext format="markdown">
+      <text>En revue, un relecteur demande des guillemets doubles plutôt que des guillemets simples. À quelle famille appartient cette remarque ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Une préférence ne se prouve pas : rien hors le goût ne tranche entre deux jeux de guillemets, et elle se clôt par une décision d'équipe écrite une fois. Les deux leurres de défaut sont les plus tentants, parce que le mot défaut sert justement à nommer ce qui se reproduit, et non ce qui déplaît. Chapitre à revoir : 01, section I.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="markdown"><text>Une préférence, réglée par une décision d'équipe</text></answer>
+    <answer fraction="0" format="markdown"><text>Un défaut, qui se prouve par reproduction</text></answer>
+    <answer fraction="0" format="markdown"><text>Une convention, tranchée par le guide de style</text></answer>
+    <answer fraction="0" format="markdown"><text>Un défaut, qui bloque la fusion dès qu'il existe</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q02 (J8, ch. 01)</text></name>
+    <questiontext format="markdown">
+      <text>Une équipe garde SQLite pour cet exercice et note la date et la raison de ce raccourci. Comment qualifier cette dette technique ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Fowler croise deux questions : le raccourci était-il délibéré, et était-il prudent ? Une dette qui porte sa date et sa raison est délibérée et prudente, et c'est la seule case qui se repaie à une échéance connue. Le leurre est la case accidentelle, jugée inévitable mais qui ne dit ni son taux ni son échéance. Chapitre à revoir : 01, section I.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Imprudente et accidentelle, puisque personne ne savait</text></answer>
+    <answer fraction="0" format="markdown"><text>Accidentelle et prudente, découverte en écrivant le code</text></answer>
+    <answer fraction="100" format="markdown"><text>Délibérée et prudente, avec sa date et sa raison</text></answer>
+    <answer fraction="0" format="markdown"><text>Délibérée et imprudente, remise à plus tard sans date</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q03 (J8, ch. 02)</text></name>
+    <questiontext format="markdown">
+      <text>Une fonction annotée reçoit une valeur d'un autre type et rend quand même un résultat, sans erreur. Que fait l'interpréteur de cette annotation ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Pour l'interpréteur, une annotation est une information rangée dans `__annotations__`, évaluée à la définition et jamais confrontée à une valeur. Confondre annotation et contrôle fait croire qu'annoter protège : c'est le vérificateur, lancé par une commande séparée, qui compare chaque usage aux types déclarés. Chapitre à revoir : 02, section I.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Il refuse l'appel dès que le type ne correspond pas</text></answer>
+    <answer fraction="100" format="markdown"><text>Il la range dans `__annotations__`, sans rien contrôler</text></answer>
+    <answer fraction="0" format="markdown"><text>Il convertit la valeur pour respecter l'annotation</text></answer>
+    <answer fraction="0" format="markdown"><text>Il lève une erreur au retour, faute de correspondance</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q04 (J8, ch. 03)</text></name>
+    <questiontext format="markdown">
+      <text>Le linter Ruff ne remplace pas tout. Que laisse-t-il passer, même avec toutes ses règles actives ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Ruff ne vérifie pas les types et ne comprend pas l'intention : une annotation fausse le laisse muet, un nom qui ment ne lui dit rien. L'import inutilisé et le blanc en fin de ligne sont au contraire ses prises les plus courantes, une règle de la famille F et une de la famille E. Chapitre à revoir : 03, section I.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>false</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="50" format="markdown"><text>Une annotation de type fausse</text></answer>
+    <answer fraction="0" format="markdown"><text>Un import inutilisé laissé en tête de fichier</text></answer>
+    <answer fraction="0" format="markdown"><text>Un blanc resté en fin de ligne de code</text></answer>
+    <answer fraction="50" format="markdown"><text>Un nom qui ment sur son rôle</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q05 (J8, ch. 04)</text></name>
+    <questiontext format="markdown">
+      <text>Un fichier est indexé, puis retouché sur le disque sans être réindexé. Sur quoi porte le contrôle du hook au moment du commit ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>pre-commit ne contrôle que le contenu indexé, et il met de côté les modifications non indexées le temps de la passe : ce qu'il constate porte sur ce qui entrerait réellement dans l'historique. Le leurre est de croire qu'il lit le fichier sur le disque, alors qu'une retouche non indexée n'est jamais vue. Chapitre à revoir : 04, section I.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Sur le fichier tel qu'il est sur le disque à cet instant</text></answer>
+    <answer fraction="0" format="markdown"><text>Sur la version du dernier commit, sans les ajouts récents</text></answer>
+    <answer fraction="0" format="markdown"><text>Sur tous les fichiers suivis du dépôt, indexés ou non</text></answer>
+    <answer fraction="100" format="markdown"><text>Sur le contenu indexé, le reste mis de côté</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q06 (J8, ch. 01)</text></name>
+    <questiontext format="markdown">
+      <text>La spécification des commits conventionnels n'impose que deux types obligatoires. Quels sont-ils ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>La spécification n'impose que `feat` et `fix`, et elle autorise explicitement les autres types, à charge pour l'équipe de les définir. La liste qui circule le plus vient d'une configuration d'outil inspirée de la convention Angular : un `chore` employé sans règle d'équipe finit par vouloir dire n'importe quoi. Chapitre à revoir : 01, section V.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>`feat`, `fix` et `chore`, repris de la convention Angular</text></answer>
+    <answer fraction="100" format="markdown"><text>`feat` et `fix`, le reste étant défini par l'équipe</text></answer>
+    <answer fraction="0" format="markdown"><text>`feature` et `bugfix`, avec une portée facultative</text></answer>
+    <answer fraction="0" format="markdown"><text>`add` et `change`, suivis de deux-points obligatoires</text></answer>
+  </question>
+
+  <question type="category">
+    <category><text>$course$/QCM formatif Qualité logicielle CI CD et monitoring (M5)/Intégration et livraison continues</text></category>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q07 (J9, ch. 05)</text></name>
+    <questiontext format="markdown">
+      <text>Deux jobs d'un même workflow sont déclarés sans `needs`. Que partagent-ils pendant l'exécution ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Sans `needs`, deux jobs partent en parallèle, chacun sur sa machine : un fichier écrit par le premier n'existe pas chez le second, et c'est la raison d'être des artefacts. Le leurre est de transposer au job ce qui vaut pour l'étape, où le disque se partage effectivement d'une étape à la suivante. Chapitre à revoir : 05, section I.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Le disque du runner, d'un job au suivant</text></answer>
+    <answer fraction="0" format="markdown"><text>Les étapes déjà exécutées par le premier job</text></answer>
+    <answer fraction="100" format="markdown"><text>Rien : chacun a sa propre machine, neuve</text></answer>
+    <answer fraction="0" format="markdown"><text>Le fichier d'environnement écrit par le premier job</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q08 (J9, ch. 05)</text></name>
+    <questiontext format="markdown">
+      <text>Une branche passe au vert sur `push`, mais l'exécution de sa proposition de modification échoue. D'où vient l'écart ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Une exécution `pull_request` porte sur le résultat de la fusion avec la branche visée, et non sur la branche seule : une branche peut être verte sans que sa fusion le soit. Le leurre est de croire les deux déclencheurs interchangeables, alors qu'ils ne mesurent pas la même chose. Chapitre à revoir : 05, section II.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="markdown"><text>La proposition mesure la fusion avec la branche visée</text></answer>
+    <answer fraction="0" format="markdown"><text>La proposition relance la suite sur une autre version</text></answer>
+    <answer fraction="0" format="markdown"><text>Le push ignore les fichiers ajoutés par la branche</text></answer>
+    <answer fraction="0" format="markdown"><text>La proposition s'exécute sur un runner différent</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q09 (J9, ch. 05)</text></name>
+    <questiontext format="markdown">
+      <text>Un secret d'exécution peut finir dans un journal malgré le masquage. Quels gestes réduisent réellement ce risque ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Le masquage cherche la chaîne exacte : une valeur encodée, coupée ou recomposée n'est plus reconnue, et un fichier d'environnement publié en artefact ne traverse aucun journal. Les deux gestes qui tiennent sont donc de ne pas exposer un secret sur une ligne de commande, où il apparaît dans la liste des processus, et de ne jamais joindre le fichier qui le porte. Chapitre à revoir : 05, section IV.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>false</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Compter sur le masquage automatique de la plateforme</text></answer>
+    <answer fraction="50" format="markdown"><text>Ne pas passer un secret en argument</text></answer>
+    <answer fraction="0" format="markdown"><text>Encoder la valeur avant de l'afficher dans le journal</text></answer>
+    <answer fraction="50" format="markdown"><text>Ne jamais joindre un fichier d'environnement</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q10 (J9, ch. 06)</text></name>
+    <questiontext format="markdown">
+      <text>Une image est publiée sous l'empreinte de son commit, sous `v1.4.0` et sous `latest`. Laquelle ne peut pas désigner autre chose demain ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>L'empreinte du commit désigne un contenu et ne ment jamais. `latest` pointe ailleurs à chaque publication, et `v1.4.0` ne tient sa promesse que si l'étiquette n'est jamais réécrite, ce qui est justement la raison pour laquelle un retour arrière s'appuie sur une image déjà publiée. Chapitre à revoir : 06, section II.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>`latest`, qui suit la dernière image publiée</text></answer>
+    <answer fraction="0" format="markdown"><text>`v1.4.0`, dès que la version est publiée</text></answer>
+    <answer fraction="0" format="markdown"><text>Les trois, une étiquette de version ne bouge pas</text></answer>
+    <answer fraction="100" format="markdown"><text>L'empreinte du commit, qui désigne un contenu</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q11 (J9, ch. 07)</text></name>
+    <questiontext format="markdown">
+      <text>Une version vient de dégrader la production, et l'image `1.3.0` est toujours au registre. Quel geste remet le service en état le plus vite ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>En production, ce qui tourne est une image, pas un commit : un revert doit être reconstruit, testé, étiqueté, publié puis tiré, soit le temps du pipeline au moment précisément où l'on n'en a pas. L'image précédente attend dans le registre, et c'est pourquoi une étiquette de version ne se réécrit jamais. Chapitre à revoir : 07, section V.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="markdown"><text>Tirer l'image `1.3.0`, qui existe déjà</text></answer>
+    <answer fraction="0" format="markdown"><text>Fabriquer un commit de revert, puis le republier</text></answer>
+    <answer fraction="0" format="markdown"><text>Reconstruire une image avec l'ancien code</text></answer>
+    <answer fraction="0" format="markdown"><text>Restaurer la sauvegarde de la base de données</text></answer>
+  </question>
+
+  <question type="category">
+    <category><text>$course$/QCM formatif Qualité logicielle CI CD et monitoring (M5)/Observabilité</text></category>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q12 (J10, ch. 08)</text></name>
+    <questiontext format="markdown">
+      <text>Un champ de journal est renommé en cours de route, sans qu'aucun test ne tombe. Quelle conséquence ce renommage porte-t-il ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Un nom de champ est un contrat : renommer `statut` en `status` casse toutes les recherches écrites avant, sans qu'aucun test ne tombe. Le leurre est de chercher une panne bruyante là où le défaut est silencieux, et c'est ce silence qui rend la faute de conception coûteuse. Chapitre à revoir : 08, section I.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Le collecteur rejette les lignes au nom inconnu</text></answer>
+    <answer fraction="0" format="markdown"><text>Le niveau de journalisation retombe au niveau INFO</text></answer>
+    <answer fraction="100" format="markdown"><text>Les recherches déjà écrites ne trouvent plus rien</text></answer>
+    <answer fraction="0" format="markdown"><text>La ligne d'accès cesse d'être écrite par le middleware</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q13 (J10, ch. 08)</text></name>
+    <questiontext format="markdown">
+      <text>Un service reprend l'identifiant de corrélation fourni par l'appelant dans un en-tête. Quelle précaution s'impose avant de l'écrire ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Une valeur venue du client est une donnée non fiable : écrite telle quelle, elle peut mesurer quatre mille caractères ou contenir un retour à la ligne qui fabrique une fausse entrée. Les deux contrôles sont la longueur et le jeu de caractères, appliqués avant l'écriture, un identifiant généré prenant le relais en cas d'échec. Chapitre à revoir : 08, section IV.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Le hacher, pour ne pas conserver l'adresse du client</text></answer>
+    <answer fraction="100" format="markdown"><text>Vérifier sa longueur et son jeu de caractères</text></answer>
+    <answer fraction="0" format="markdown"><text>Le préfixer du nom du service appelant</text></answer>
+    <answer fraction="0" format="markdown"><text>Le remplacer par un identifiant généré</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q14 (J10, ch. 09)</text></name>
+    <questiontext format="markdown">
+      <text>Un conteneur en cours de démarrage rend 503 sur sa sonde de disponibilité. Que faut-il en conclure ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Un conteneur qui exécute sa migration avant de lancer le serveur est exactement dans cet état : il tourne, il ne doit pas encore recevoir de trafic, et rien n'est cassé. Une disponibilité à 503 pendant vingt secondes au démarrage n'est pas une panne mais une information juste, et c'est le redémarrage réflexe qui transforme une attente normale en incident. Chapitre à revoir : 09, section I.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="markdown"><text>Rien n'est cassé : il est vivant, pas encore prêt</text></answer>
+    <answer fraction="0" format="markdown"><text>Le service doit être redémarré, il ne répond pas</text></answer>
+    <answer fraction="0" format="markdown"><text>La sonde est mal configurée, elle doit rendre 200</text></answer>
+    <answer fraction="0" format="markdown"><text>La migration a échoué et bloque le démarrage</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Qualité logicielle - Q15 (J10, ch. 10)</text></name>
+    <questiontext format="markdown">
+      <text>Le modèle RED, débit, erreurs et durée, décrit ce qu'un service rend à ses usagers. Que compte son axe des erreurs ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Le taux d'erreur compte les réponses que le service n'a pas su produire : un statut 5xx, et les exceptions non rattrapées. Les refus métier du contrat, salle indisponible, capacité dépassée, annulation tardive, sont des réponses attendues, et les compter gonfle le taux jusqu'à faire sonner une alerte pour une application qui va bien. Chapitre à revoir : 10, section II.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>false</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="50" format="markdown"><text>Les exceptions non rattrapées</text></answer>
+    <answer fraction="0" format="markdown"><text>Les refus métier du contrat, comme capacite_depassee</text></answer>
+    <answer fraction="50" format="markdown"><text>Les réponses rendues en 5xx par le service</text></answer>
+    <answer fraction="0" format="markdown"><text>Les réponses plus lentes que le seuil d'alerte</text></answer>
+  </question>
+
+</quiz>
