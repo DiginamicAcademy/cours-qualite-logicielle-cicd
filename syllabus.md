@@ -15,7 +15,7 @@
 
 ### Public visé
 
-Le module s'adresse aux apprenants du parcours API Python qui préparent le titre professionnel Concepteur développeur d'applications (RNCP37873, niveau 6).
+Le module s'adresse aux apprenants du parcours API Python qui préparent le titre professionnel Concepteur développeur d'applications (RNCP37873, niveau 6). Aucun bloc optionnel n'est visé.
 
 ### Prérequis
 
@@ -90,7 +90,7 @@ Le module se déroule sur trois journées de 7 heures, de 9h00 à 12h30 et de 13
 | Horaire | Phase | Contenu |
 | --- | --- | --- |
 | 9h00 - 9h15 | Rappel | Retour sur le jalon 2 et objectifs de la journée. |
-| 9h15 - 10h30 | Chapitre 08 - Journalisation par middleware | Journal structuré ; middleware de mesure ; corrélation ; fuites de secrets et de données personnelles. Exercices 19 et 20. |
+| 9h15 - 10h30 | Chapitre 08 - Journalisation par middleware | Journal structuré ; middleware de mesure ; corrélation ; fuites de secrets et de données personnelles. Exercices 19 à 21. |
 | 10h30 - 10h45 | Pause | |
 | 10h45 - 12h00 | Chapitre 09 - Healthchecks et disponibilité | Vivacité et disponibilité ; deux routes de sonde ; branchement sur Docker. Exercices 22 et 23. |
 | 12h00 - 12h30 | Exercices | Consolidation des exercices 19 à 23. |
@@ -105,7 +105,7 @@ Le module se déroule sur trois journées de 7 heures, de 9h00 à 12h30 et de 13
 ### Méthodes pédagogiques
 
 - Chaque chapitre part d'un problème du dépôt de réservation, en expose les notions, puis fait écrire ou configurer la réponse.
-- Les exercices sont traités en séance et corrigés; les corrigés détaillés figurent dans le support. Les exercices non traités servent de prolongement en autonomie.
+- Les exercices sont traités en séance et corrigés ; les corrigés détaillés figurent dans le support. Les exercices non traités servent de prolongement en autonomie.
 - Le TP-03 sert de fil conducteur : trois jalons, un par journée, sur le même dépôt. Le jalon 3 ne commence pas avant que le jalon 2 ne soit vert.
 - La revue de code et les commits conventionnels sont pratiqués dès la première journée.
 - Le QCM formatif clôt le module et donne lieu à une correction commentée.
@@ -117,7 +117,7 @@ Le module se déroule sur trois journées de 7 heures, de 9h00 à 12h30 et de 13
 - Un compte GitHub ; un dépôt public suffit pour les pipelines.
 - Docker, facultatif, pour les chapitres 07 et 09.
 - Le dépôt de l'API de réservation et sa suite de tests pytest.
-- Les dix chapitres, le glossaire et les diapositives du module.
+- Les dix chapitres, le TP-03, le glossaire et les diapositives du module.
 - Un outil d'évaluation en ligne / LMS pour le QCM formatif.
 - Une organisation adaptée à la modalité retenue : la formation peut se dérouler en présentiel, en distanciel ou en mode mixte.
 - Un formateur ou une formatrice, en présentiel ou à distance, selon la modalité retenue.
@@ -217,5 +217,5 @@ Portée pédagogique : il appuie les cinq objectifs, en donnant à chaque terme 
 ### Mise à jour
 
 - Dernière mise à jour du syllabus : 10 décembre 2026.
-- Version du cours : v0.0.1.
+- Version du cours : v0.0.3.
 - Référentiel RNCP consulté le 10 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/
