@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="690" viewBox="0 0 1100 690" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-sondes">
+  <title id="titre-sondes">Vivacité et disponibilité : deux questions, deux contrats, deux réactions de l'hébergeur</title>
+  <desc>Comparaison en cinq lignes : la question posée, la route et son code, ce que la sonde touche, ce que fait l'hébergeur sur un échec, et ce que cet échec coûte. La vivacité ne teste que le processus et fait remplacer le conteneur. La disponibilité peut interroger la base, rend 503 et retire l'instance du trafic, sans la tuer.</desc>
+  <defs>
+    <style>
+      .panneau { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .colonne { fill: #1f2328; font-family: sans-serif; font-size: 17px; font-weight: bold; }
+      .ligne { fill: #1f2328; font-family: sans-serif; font-size: 15px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .separation { stroke: #7c5ce6; stroke-width: 1; stroke-dasharray: 6 5; fill: none; }
+    </style>
+  </defs>
+
+  <text class="colonne" x="442" y="100" text-anchor="middle">Vivacité (liveness)</text>
+  <text class="colonne" x="882" y="100" text-anchor="middle">Disponibilité (readiness)</text>
+
+  <rect class="panneau" x="240" y="120" width="405" height="470" rx="8"/>
+  <rect class="panneau" x="680" y="120" width="405" height="470" rx="8"/>
+
+  <path class="separation" d="M 240 200 L 645 200"/>
+  <path class="separation" d="M 240 270 L 645 270"/>
+  <path class="separation" d="M 240 340 L 645 340"/>
+  <path class="separation" d="M 240 460 L 645 460"/>
+  <path class="separation" d="M 680 200 L 1085 200"/>
+  <path class="separation" d="M 680 270 L 1085 270"/>
+  <path class="separation" d="M 680 340 L 1085 340"/>
+  <path class="separation" d="M 680 460 L 1085 460"/>
+
+  <text class="ligne" x="40" y="166">La question</text>
+  <text class="detail" x="442" y="172" text-anchor="middle">le processus répond-il encore ?</text>
+  <text class="detail" x="882" y="172" text-anchor="middle">peut-on m'envoyer des requêtes ?</text>
+
+  <text class="ligne" x="40" y="240">La route</text>
+  <text class="detail" x="442" y="232" text-anchor="middle">GET /health/live</text>
+  <text class="detail" x="442" y="254" text-anchor="middle">200, ou aucune réponse</text>
+  <text class="detail" x="882" y="232" text-anchor="middle">GET /health/ready</text>
+  <text class="detail" x="882" y="254" text-anchor="middle">200, ou 503 et non 500</text>
+
+  <text class="ligne" x="40" y="310">Ce qu'elle touche</text>
+  <text class="detail" x="442" y="316" text-anchor="middle">rien : ni la base, ni le voisin</text>
+  <text class="detail" x="882" y="316" text-anchor="middle">la base, en lecture seule</text>
+
+  <text class="ligne" x="40" y="406">Sur un échec</text>
+  <text class="detail" x="442" y="378" text-anchor="middle">l'hébergeur remplace ou tue</text>
+  <text class="detail" x="442" y="400" text-anchor="middle">le conteneur, puis le relance</text>
+  <text class="detail" x="442" y="422" text-anchor="middle">de zéro</text>
+  <text class="detail" x="882" y="378" text-anchor="middle">il est retiré de la liste de</text>
+  <text class="detail" x="882" y="400" text-anchor="middle">ceux qui reçoivent le trafic,</text>
+  <text class="detail" x="882" y="422" text-anchor="middle">sans être tué</text>
+
+  <text class="ligne" x="40" y="526">Ce que ça coûte</text>
+  <text class="detail" x="442" y="518" text-anchor="middle">les requêtes en cours sont</text>
+  <text class="detail" x="442" y="540" text-anchor="middle">perdues au redémarrage</text>
+  <text class="detail" x="882" y="518" text-anchor="middle">il suffit d'attendre le</text>
+  <text class="detail" x="882" y="540" text-anchor="middle">retour, rien ne redémarre</text>
+
+  <text class="detail" x="560" y="620" text-anchor="middle">Vivant n'est pas prêt : une disponibilité à 503 pendant vingt secondes au démarrage est une information juste.</text>
+  <text class="detail" x="560" y="644" text-anchor="middle">Docker ne redémarre pas sur le verdict unhealthy ; un orchestrateur remplace une tâche dont la vivacité échoue.</text>
+  <text class="detail" x="560" y="668" text-anchor="middle">Une sonde unique qui interroge la base transforme la panne d'une dépendance en panne de l'API.</text>
+</svg>

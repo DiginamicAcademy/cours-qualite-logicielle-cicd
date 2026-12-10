@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-cycle-requete-log">
+  <title id="titre-cycle-requete-log">Le trajet d'une requête à travers le middleware de journalisation, de l'entrée à la réponse</title>
+  <desc>Six étapes : entrée dans le middleware, identifiant de corrélation, appel du traitement, mesure de la durée, écriture de la ligne, réponse au client. Une colonne de notes dit ce que chaque étape décide, et deux panneaux disent ce que la ligne permet et ce qu'elle ne dit pas.</desc>
+  <defs>
+    <marker id="pointe-cycle" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6aa0"/>
+    </marker>
+    <style>
+      .noeud { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .cadre { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .titre { fill: #1f2328; font-family: sans-serif; font-size: 16px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .note { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .trait { stroke: #5f6aa0; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="noeud" x="60" y="56" width="600" height="64" rx="8"/>
+  <text class="titre" x="80" y="84">Entrée dans le middleware</text>
+  <text class="detail" x="80" y="106">la requête arrive avec sa méthode, sa route et ses en-têtes</text>
+  <text class="note" x="690" y="82">debut = perf_counter(), avant</text>
+  <text class="note" x="690" y="102">toute lecture d'en-tête</text>
+
+  <path class="trait" d="M 360 120 L 360 134" marker-end="url(#pointe-cycle)"/>
+
+  <rect class="noeud" x="60" y="138" width="600" height="64" rx="8"/>
+  <text class="titre" x="80" y="166">Identifiant de corrélation</text>
+  <text class="detail" x="80" y="188">repris de l'appelant ou généré, posé sur la tâche en cours</text>
+  <text class="note" x="690" y="164">X-Request-ID s'il est conforme,</text>
+  <text class="note" x="690" y="184">sinon uuid4().hex</text>
+
+  <path class="trait" d="M 360 202 L 360 216" marker-end="url(#pointe-cycle)"/>
+
+  <rect class="noeud" x="60" y="220" width="600" height="64" rx="8"/>
+  <text class="titre" x="80" y="248">Appel du traitement</text>
+  <text class="detail" x="80" y="270">call_next : la route, ses dépendances, la base, le métier</text>
+  <text class="note" x="690" y="246">les lignes du métier héritent</text>
+  <text class="note" x="690" y="266">de l'identifiant par le filtre</text>
+
+  <path class="trait" d="M 360 284 L 360 298" marker-end="url(#pointe-cycle)"/>
+
+  <rect class="noeud" x="60" y="302" width="600" height="64" rx="8"/>
+  <text class="titre" x="80" y="330">Mesure de la durée</text>
+  <text class="detail" x="80" y="352">int((fin - debut) * 1000), en millisecondes entières</text>
+  <text class="note" x="690" y="328">horloge monotone, insensible</text>
+  <text class="note" x="690" y="348">à l'heure du système</text>
+
+  <path class="trait" d="M 360 366 L 360 380" marker-end="url(#pointe-cycle)"/>
+
+  <rect class="noeud" x="60" y="384" width="600" height="64" rx="8"/>
+  <text class="titre" x="80" y="412">Écriture de la ligne</text>
+  <text class="detail" x="80" y="434">horodatage, niveau, route, statut, duree_ms, request_id, ip</text>
+  <text class="note" x="690" y="410">une seule ligne par requête,</text>
+  <text class="note" x="690" y="430">sur la sortie standard</text>
+
+  <path class="trait" d="M 360 448 L 360 462" marker-end="url(#pointe-cycle)"/>
+
+  <rect class="noeud" x="60" y="466" width="600" height="64" rx="8"/>
+  <text class="titre" x="80" y="494">Réponse au client</text>
+  <text class="detail" x="80" y="516">le statut part, l'identifiant repart dans un en-tête</text>
+  <text class="note" x="690" y="492">citer un identifiant, jamais</text>
+  <text class="note" x="690" y="512">une heure ni une adresse</text>
+
+  <rect class="cadre" x="60" y="556" width="440" height="180" rx="8"/>
+  <text class="titre" x="84" y="588">Ce que la ligne permet</text>
+  <text class="detail" x="84" y="620">retrouver les lignes d'une requête par identifiant</text>
+  <text class="detail" x="84" y="644">filtrer par statut, par route, sans lire le texte</text>
+  <text class="detail" x="84" y="668">compter les durées au-delà d'un seuil</text>
+  <text class="detail" x="84" y="692">citer un identifiant plutôt qu'une heure</text>
+
+  <rect class="cadre" x="520" y="556" width="460" height="180" rx="8"/>
+  <text class="titre" x="544" y="588">Ce que la ligne ne dit pas</text>
+  <text class="detail" x="544" y="620">le travail après l'envoi de la réponse</text>
+  <text class="detail" x="544" y="644">ce que le client a réellement reçu</text>
+  <text class="detail" x="544" y="668">une exception, si aucune couche d'essai n'écrit</text>
+  <text class="detail" x="544" y="692">le service voisin, si l'identifiant ne circule pas</text>
+</svg>

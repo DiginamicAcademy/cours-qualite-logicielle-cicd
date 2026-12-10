@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-modele-red">
+  <title id="titre-modele-red">Les quatre signaux d'alerte : débit, erreurs, durée et saturation, ce que chacun révèle et ce qu'il cache</title>
+  <desc>Quatre quadrants. Le débit dit la charge sans dire la qualité des réponses. Les erreurs disent ce que le service n'a pas su produire sans dire s'il est lent. La durée dit l'attente de l'usager sans dire pourquoi. La saturation dit la marge avant la rupture, et c'est l'angle mort du modèle RED.</desc>
+  <defs>
+    <style>
+      .quadrant { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .nom { fill: #1f2328; font-family: sans-serif; font-size: 17px; font-weight: bold; }
+      .etiquette { fill: #1f2328; font-family: sans-serif; font-size: 13px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .entete { fill: #1f2328; font-family: sans-serif; font-size: 16px; font-weight: bold; }
+      .croix { stroke: #5f6aa0; stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; }
+    </style>
+  </defs>
+
+  <text class="entete" x="500" y="40" text-anchor="middle">Trois signaux pour RED, un quatrième pour l'angle mort</text>
+
+  <path class="croix" d="M 500 54 L 500 618"/>
+  <path class="croix" d="M 30 340 L 970 340"/>
+
+  <rect class="quadrant" x="40" y="70" width="440" height="260" rx="8"/>
+  <text class="nom" x="62" y="106">Débit</text>
+  <text class="etiquette" x="62" y="134">Ce qu'on mesure</text>
+  <text class="detail" x="62" y="156">requêtes par seconde, par route,</text>
+  <text class="detail" x="62" y="178">comptées par rate() sur cinq minutes</text>
+  <text class="etiquette" x="62" y="206">Ce qu'il révèle</text>
+  <text class="detail" x="62" y="228">la charge, et son changement</text>
+  <text class="detail" x="62" y="250">de forme</text>
+  <text class="etiquette" x="62" y="278">Ce qu'il ne dit pas</text>
+  <text class="detail" x="62" y="300">si les réponses sont bonnes</text>
+
+  <rect class="quadrant" x="520" y="70" width="440" height="260" rx="8"/>
+  <text class="nom" x="542" y="106">Erreurs</text>
+  <text class="etiquette" x="542" y="134">Ce qu'on mesure</text>
+  <text class="detail" x="542" y="156">la part des 5xx et des exceptions,</text>
+  <text class="detail" x="542" y="178">jamais les refus métier du contrat</text>
+  <text class="etiquette" x="542" y="206">Ce qu'elles révèlent</text>
+  <text class="detail" x="542" y="228">ce que le service n'a pas</text>
+  <text class="detail" x="542" y="250">su produire</text>
+  <text class="etiquette" x="542" y="278">Ce qu'elles ne disent pas</text>
+  <text class="detail" x="542" y="300">si le service est lent</text>
+
+  <rect class="quadrant" x="40" y="350" width="440" height="260" rx="8"/>
+  <text class="nom" x="62" y="386">Durée</text>
+  <text class="etiquette" x="62" y="414">Ce qu'on mesure</text>
+  <text class="detail" x="62" y="436">la distribution des temps de réponse,</text>
+  <text class="detail" x="62" y="458">lue en 50e, 95e et 99e centiles</text>
+  <text class="etiquette" x="62" y="486">Ce qu'elle révèle</text>
+  <text class="detail" x="62" y="508">l'attente de l'usager, le seul axe</text>
+  <text class="detail" x="62" y="530">où tout est vert et tout ralentit</text>
+  <text class="etiquette" x="62" y="558">Ce qu'elle ne dit pas</text>
+  <text class="detail" x="62" y="580">pourquoi l'usager attend</text>
+
+  <rect class="quadrant" x="520" y="350" width="440" height="260" rx="8"/>
+  <text class="nom" x="542" y="386">Saturation</text>
+  <text class="etiquette" x="542" y="414">Ce qu'on mesure</text>
+  <text class="detail" x="542" y="436">processeur, mémoire, verrous, disque,</text>
+  <text class="detail" x="542" y="458">requêtes en cours de traitement</text>
+  <text class="etiquette" x="542" y="486">Ce qu'elle révèle</text>
+  <text class="detail" x="542" y="508">la marge avant la rupture,</text>
+  <text class="detail" x="542" y="530">que RED ne montre jamais</text>
+  <text class="etiquette" x="542" y="558">Ce qu'elle ne dit pas</text>
+  <text class="detail" x="542" y="580">si la saturation explique la lenteur</text>
+
+  <text class="detail" x="500" y="650" text-anchor="middle">Les trois premiers forment le modèle RED ; la saturation vient des quatre signaux dorés, c'est son angle mort.</text>
+  <text class="detail" x="500" y="674" text-anchor="middle">Chacun cache les deux autres : un débit stable avec 30 % d'erreurs décrit un service rapide qui refuse.</text>
+  <text class="detail" x="500" y="698" text-anchor="middle">Un taux d'erreur nul et une durée médiane de quatre secondes décrivent un service qui répond à tout, trop tard.</text>
+  <text class="detail" x="500" y="722" text-anchor="middle">Les refus métier du contrat ne sont pas des erreurs : une salle déjà prise est un fonctionnement normal.</text>
+</svg>

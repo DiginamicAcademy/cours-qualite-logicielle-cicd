@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-deux-pipelines">
+  <title id="titre-deux-pipelines">Deux pipelines, deux déclencheurs, et la flèche absente entre le registre et un déploiement</title>
+  <desc>À gauche, l'intégration continue se déclenche sur une poussée et une proposition de modification : trois contrôles, un verdict sur la fusion, et un rapport pour seul livrable. À droite, la livraison continue se déclenche sur une étiquette : construction de l'image, poussée vers le registre, et aucune flèche vers un déploiement.</desc>
+  <defs>
+    <marker id="pointe-pipelines" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6aa0"/>
+    </marker>
+    <style>
+      .noeud { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .absent { fill: none; stroke: #7c5ce6; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .titre { fill: #1f2328; font-family: sans-serif; font-size: 16px; font-weight: bold; }
+      .colonne { fill: #1f2328; font-family: sans-serif; font-size: 17px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .legende { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .trait { stroke: #5f6aa0; stroke-width: 2; fill: none; }
+      .frontiere { stroke: #5f6aa0; stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+    </style>
+  </defs>
+
+  <path class="frontiere" d="M 550 44 L 550 640"/>
+
+  <text class="colonne" x="280" y="52" text-anchor="middle">Intégration continue</text>
+  <text class="detail" x="280" y="76" text-anchor="middle">question : ce changement peut-il être fusionné</text>
+  <text class="legende" x="280" y="96" text-anchor="middle">.github/workflows/ci.yml</text>
+
+  <text class="colonne" x="820" y="52" text-anchor="middle">Livraison continue</text>
+  <text class="detail" x="820" y="76" text-anchor="middle">question : que publie-t-on de cet état</text>
+  <text class="legende" x="820" y="96" text-anchor="middle">.github/workflows/cd.yml</text>
+
+  <rect class="noeud" x="40" y="106" width="480" height="118" rx="8"/>
+  <text class="titre" x="280" y="140" text-anchor="middle">Déclencheur</text>
+  <text class="detail" x="280" y="168" text-anchor="middle">poussée sur une branche, et proposition</text>
+  <text class="detail" x="280" y="190" text-anchor="middle">de modification : le run porte sur le</text>
+  <text class="detail" x="280" y="212" text-anchor="middle">résultat de la fusion, pas sur la branche</text>
+
+  <rect class="noeud" x="580" y="106" width="480" height="118" rx="8"/>
+  <text class="titre" x="820" y="140" text-anchor="middle">Déclencheur</text>
+  <text class="detail" x="820" y="168" text-anchor="middle">poussée d'une étiquette, jamais une</text>
+  <text class="detail" x="820" y="190" text-anchor="middle">poussée sur la branche : un envoi sur</text>
+  <text class="detail" x="820" y="212" text-anchor="middle">main ne déclenche rien</text>
+
+  <path class="trait" d="M 280 228 L 280 238" marker-end="url(#pointe-pipelines)"/>
+  <path class="trait" d="M 820 228 L 820 238" marker-end="url(#pointe-pipelines)"/>
+
+  <rect class="noeud" x="40" y="242" width="480" height="118" rx="8"/>
+  <text class="titre" x="280" y="276" text-anchor="middle">Contrôles du changement</text>
+  <text class="detail" x="280" y="304" text-anchor="middle">ruff check et ruff format --check</text>
+  <text class="detail" x="280" y="326" text-anchor="middle">mypy app</text>
+  <text class="detail" x="280" y="348" text-anchor="middle">pytest, avec son rapport</text>
+
+  <rect class="noeud" x="580" y="242" width="480" height="118" rx="8"/>
+  <text class="titre" x="820" y="276" text-anchor="middle">Construction de l'image</text>
+  <text class="detail" x="820" y="304" text-anchor="middle">multi-stage, trois étiquettes :</text>
+  <text class="detail" x="820" y="326" text-anchor="middle">empreinte du commit, v1.4.0, latest</text>
+  <text class="detail" x="820" y="348" text-anchor="middle">la même image qu'en local</text>
+
+  <path class="trait" d="M 280 364 L 280 374" marker-end="url(#pointe-pipelines)"/>
+  <path class="trait" d="M 820 364 L 820 374" marker-end="url(#pointe-pipelines)"/>
+
+  <rect class="noeud" x="40" y="378" width="480" height="100" rx="8"/>
+  <text class="titre" x="280" y="412" text-anchor="middle">Verdict sur la fusion</text>
+  <text class="detail" x="280" y="440" text-anchor="middle">vert : la fusion peut se faire</text>
+  <text class="detail" x="280" y="462" text-anchor="middle">rouge : elle reste bloquée</text>
+
+  <rect class="noeud" x="580" y="378" width="480" height="100" rx="8"/>
+  <text class="titre" x="820" y="412" text-anchor="middle">Registre ghcr.io</text>
+  <text class="detail" x="820" y="440" text-anchor="middle">l'image poussée, son digest</text>
+  <text class="detail" x="820" y="462" text-anchor="middle">écrit dans le résumé du run</text>
+
+  <rect class="noeud" x="40" y="496" width="480" height="90" rx="8"/>
+  <text class="titre" x="280" y="528" text-anchor="middle">Ce qui sort du run</text>
+  <text class="detail" x="280" y="556" text-anchor="middle">un verdict, un rapport de couverture</text>
+  <text class="detail" x="280" y="578" text-anchor="middle">aucune image, aucun livrable</text>
+
+  <rect class="absent" x="580" y="496" width="480" height="90" rx="8"/>
+  <text class="titre" x="820" y="528" text-anchor="middle">Déploiement</text>
+  <text class="detail" x="820" y="556" text-anchor="middle">la flèche n'existe pas</text>
+  <text class="detail" x="820" y="578" text-anchor="middle">le pipeline s'arrête à la publication</text>
+
+  <text class="detail" x="550" y="628" text-anchor="middle">Un pipeline unique à conditions mélange les deux questions : un run rouge ne dit plus laquelle a échoué.</text>
+</svg>
