@@ -17,7 +17,9 @@
     </style>
   </defs>
 
+  <rect fill="#f2f2f7" x="27.3" y="15.8" width="270.3" height="18.3" rx="3"/>
   <text class="bande" x="30" y="30">Sur le poste de développement</text>
+  <rect fill="#f2f2f7" x="487.3" y="15.8" width="425.9" height="18.3" rx="3"/>
   <text class="bande" x="490" y="30">Sur le runner, machine neuve à chaque exécution</text>
 
   <path class="frontiere" d="M 465 44 L 465 250"/>
@@ -59,10 +61,15 @@
   <path class="trait" d="M 724 126 L 746 126" marker-end="url(#pointe-chaine)"/>
   <path class="trait" d="M 944 126 L 966 126" marker-end="url(#pointe-chaine)"/>
 
+  <rect fill="#f2f2f7" x="64.7" y="203.7" width="110.7" height="15.9" rx="3"/>
   <text class="legende" x="120" y="216" text-anchor="middle">rien n'est vérifié</text>
+  <rect fill="#f2f2f7" x="295.6" y="203.7" width="98.9" height="15.9" rx="3"/>
   <text class="legende" x="345" y="216" text-anchor="middle">commit refusé</text>
+  <rect fill="#f2f2f7" x="549.7" y="203.7" width="100.5" height="15.9" rx="3"/>
   <text class="legende" x="600" y="216" text-anchor="middle">fusion bloquée</text>
+  <rect fill="#f2f2f7" x="776.9" y="203.7" width="136.2" height="15.9" rx="3"/>
   <text class="legende" x="845" y="216" text-anchor="middle">pas d'image publiée</text>
+  <rect fill="#f2f2f7" x="999.1" y="203.7" width="111.8" height="15.9" rx="3"/>
   <text class="legende" x="1055" y="216" text-anchor="middle">rien ne part seul</text>
 
   <rect class="cadre" x="30" y="250" width="540" height="250" rx="8"/>
@@ -84,5 +91,6 @@
   <text class="detail" x="638" y="420">une vérification requise qui bloque la fusion</text>
   <text class="detail" x="638" y="446">le journal de l'exécution, relu après coup</text>
 
+  <rect fill="#f2f2f7" x="292.8" y="526.7" width="594.3" height="17.1" rx="3"/>
   <text class="detail" x="590" y="540" text-anchor="middle">Un contrôle que la machine ne rejoue pas n'est pas un contrôle, c'est une intention.</text>
 </svg>

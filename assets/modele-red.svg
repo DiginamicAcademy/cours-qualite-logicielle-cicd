@@ -12,6 +12,7 @@
     </style>
   </defs>
 
+  <rect fill="#f2f2f7" x="244.5" y="24.8" width="510.9" height="19.5" rx="3"/>
   <text class="entete" x="500" y="40" text-anchor="middle">Trois signaux pour RED, un quatrième pour l'angle mort</text>
 
   <path class="croix" d="M 500 54 L 500 618"/>
@@ -61,8 +62,12 @@
   <text class="etiquette" x="542" y="558">Ce qu'elle ne dit pas</text>
   <text class="detail" x="542" y="580">si la saturation explique la lenteur</text>
 
+  <rect fill="#f2f2f7" x="110.2" y="636.7" width="779.6" height="17.1" rx="3"/>
   <text class="detail" x="500" y="650" text-anchor="middle">Les trois premiers forment le modèle RED ; la saturation vient des quatre signaux dorés, c'est son angle mort.</text>
+  <rect fill="#f2f2f7" x="135.0" y="660.7" width="730.0" height="17.1" rx="3"/>
   <text class="detail" x="500" y="674" text-anchor="middle">Chacun cache les deux autres : un débit stable avec 30 % d'erreurs décrit un service rapide qui refuse.</text>
+  <rect fill="#f2f2f7" x="101.0" y="684.7" width="798.0" height="17.1" rx="3"/>
   <text class="detail" x="500" y="698" text-anchor="middle">Un taux d'erreur nul et une durée médiane de quatre secondes décrivent un service qui répond à tout, trop tard.</text>
+  <rect fill="#f2f2f7" x="131.0" y="708.7" width="738.1" height="17.1" rx="3"/>
   <text class="detail" x="500" y="722" text-anchor="middle">Les refus métier du contrat ne sont pas des erreurs : une salle déjà prise est un fonctionnement normal.</text>
 </svg>

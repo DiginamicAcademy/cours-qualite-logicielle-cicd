@@ -18,6 +18,7 @@
   <rect class="noeud" x="60" y="56" width="600" height="64" rx="8"/>
   <text class="titre" x="80" y="84">Entrée dans le middleware</text>
   <text class="detail" x="80" y="106">la requête arrive avec sa méthode, sa route et ses en-têtes</text>
+  <rect fill="#f2f2f7" x="687.7" y="69.7" width="199.7" height="35.9" rx="3"/>
   <text class="note" x="690" y="82">debut = perf_counter(), avant</text>
   <text class="note" x="690" y="102">toute lecture d'en-tête</text>
 
@@ -26,6 +27,7 @@
   <rect class="noeud" x="60" y="138" width="600" height="64" rx="8"/>
   <text class="titre" x="80" y="166">Identifiant de corrélation</text>
   <text class="detail" x="80" y="188">repris de l'appelant ou généré, posé sur la tâche en cours</text>
+  <rect fill="#f2f2f7" x="687.7" y="151.7" width="206.0" height="35.9" rx="3"/>
   <text class="note" x="690" y="164">X-Request-ID s'il est conforme,</text>
   <text class="note" x="690" y="184">sinon uuid4().hex</text>
 
@@ -34,6 +36,7 @@
   <rect class="noeud" x="60" y="220" width="600" height="64" rx="8"/>
   <text class="titre" x="80" y="248">Appel du traitement</text>
   <text class="detail" x="80" y="270">call_next : la route, ses dépendances, la base, le métier</text>
+  <rect fill="#f2f2f7" x="687.7" y="233.7" width="188.9" height="35.9" rx="3"/>
   <text class="note" x="690" y="246">les lignes du métier héritent</text>
   <text class="note" x="690" y="266">de l'identifiant par le filtre</text>
 
@@ -42,6 +45,7 @@
   <rect class="noeud" x="60" y="302" width="600" height="64" rx="8"/>
   <text class="titre" x="80" y="330">Mesure de la durée</text>
   <text class="detail" x="80" y="352">int((fin - debut) * 1000), en millisecondes entières</text>
+  <rect fill="#f2f2f7" x="687.7" y="315.6" width="197.6" height="35.9" rx="3"/>
   <text class="note" x="690" y="328">horloge monotone, insensible</text>
   <text class="note" x="690" y="348">à l'heure du système</text>
 
@@ -50,6 +54,7 @@
   <rect class="noeud" x="60" y="384" width="600" height="64" rx="8"/>
   <text class="titre" x="80" y="412">Écriture de la ligne</text>
   <text class="detail" x="80" y="434">horodatage, niveau, route, statut, duree_ms, request_id, ip</text>
+  <rect fill="#f2f2f7" x="687.7" y="397.6" width="188.6" height="35.9" rx="3"/>
   <text class="note" x="690" y="410">une seule ligne par requête,</text>
   <text class="note" x="690" y="430">sur la sortie standard</text>
 
@@ -58,6 +63,7 @@
   <rect class="noeud" x="60" y="466" width="600" height="64" rx="8"/>
   <text class="titre" x="80" y="494">Réponse au client</text>
   <text class="detail" x="80" y="516">le statut part, l'identifiant repart dans un en-tête</text>
+  <rect fill="#f2f2f7" x="687.7" y="479.6" width="175.8" height="35.9" rx="3"/>
   <text class="note" x="690" y="492">citer un identifiant, jamais</text>
   <text class="note" x="690" y="512">une heure ni une adresse</text>
 

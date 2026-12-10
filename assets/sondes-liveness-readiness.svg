@@ -11,7 +11,9 @@
     </style>
   </defs>
 
+  <rect fill="#f2f2f7" x="350.6" y="83.8" width="182.8" height="20.7" rx="3"/>
   <text class="colonne" x="442" y="100" text-anchor="middle">Vivacité (liveness)</text>
+  <rect fill="#f2f2f7" x="761.0" y="83.8" width="242.0" height="20.7" rx="3"/>
   <text class="colonne" x="882" y="100" text-anchor="middle">Disponibilité (readiness)</text>
 
   <rect class="panneau" x="240" y="120" width="405" height="470" rx="8"/>
@@ -26,20 +28,24 @@
   <path class="separation" d="M 680 340 L 1085 340"/>
   <path class="separation" d="M 680 460 L 1085 460"/>
 
+  <rect fill="#f2f2f7" x="37.3" y="151.8" width="104.1" height="18.3" rx="3"/>
   <text class="ligne" x="40" y="166">La question</text>
   <text class="detail" x="442" y="172" text-anchor="middle">le processus répond-il encore ?</text>
   <text class="detail" x="882" y="172" text-anchor="middle">peut-on m'envoyer des requêtes ?</text>
 
+  <rect fill="#f2f2f7" x="37.3" y="225.8" width="76.0" height="18.3" rx="3"/>
   <text class="ligne" x="40" y="240">La route</text>
   <text class="detail" x="442" y="232" text-anchor="middle">GET /health/live</text>
   <text class="detail" x="442" y="254" text-anchor="middle">200, ou aucune réponse</text>
   <text class="detail" x="882" y="232" text-anchor="middle">GET /health/ready</text>
   <text class="detail" x="882" y="254" text-anchor="middle">200, ou 503 et non 500</text>
 
+  <rect fill="#f2f2f7" x="37.3" y="295.8" width="151.6" height="18.3" rx="3"/>
   <text class="ligne" x="40" y="310">Ce qu'elle touche</text>
   <text class="detail" x="442" y="316" text-anchor="middle">rien : ni la base, ni le voisin</text>
   <text class="detail" x="882" y="316" text-anchor="middle">la base, en lecture seule</text>
 
+  <rect fill="#f2f2f7" x="37.3" y="391.8" width="114.9" height="18.3" rx="3"/>
   <text class="ligne" x="40" y="406">Sur un échec</text>
   <text class="detail" x="442" y="378" text-anchor="middle">l'hébergeur remplace ou tue</text>
   <text class="detail" x="442" y="400" text-anchor="middle">le conteneur, puis le relance</text>
@@ -48,13 +54,17 @@
   <text class="detail" x="882" y="400" text-anchor="middle">ceux qui reçoivent le trafic,</text>
   <text class="detail" x="882" y="422" text-anchor="middle">sans être tué</text>
 
+  <rect fill="#f2f2f7" x="37.3" y="511.8" width="140.1" height="18.3" rx="3"/>
   <text class="ligne" x="40" y="526">Ce que ça coûte</text>
   <text class="detail" x="442" y="518" text-anchor="middle">les requêtes en cours sont</text>
   <text class="detail" x="442" y="540" text-anchor="middle">perdues au redémarrage</text>
   <text class="detail" x="882" y="518" text-anchor="middle">il suffit d'attendre le</text>
   <text class="detail" x="882" y="540" text-anchor="middle">retour, rien ne redémarre</text>
 
+  <rect fill="#f2f2f7" x="167.0" y="606.7" width="786.0" height="17.1" rx="3"/>
   <text class="detail" x="560" y="620" text-anchor="middle">Vivant n'est pas prêt : une disponibilité à 503 pendant vingt secondes au démarrage est une information juste.</text>
+  <rect fill="#f2f2f7" x="158.1" y="630.7" width="803.9" height="17.1" rx="3"/>
   <text class="detail" x="560" y="644" text-anchor="middle">Docker ne redémarre pas sur le verdict unhealthy ; un orchestrateur remplace une tâche dont la vivacité échoue.</text>
+  <rect fill="#f2f2f7" x="212.9" y="654.7" width="694.3" height="17.1" rx="3"/>
   <text class="detail" x="560" y="668" text-anchor="middle">Une sonde unique qui interroge la base transforme la panne d'une dépendance en panne de l'API.</text>
 </svg>
