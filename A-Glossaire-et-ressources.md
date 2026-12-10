@@ -1,4 +1,4 @@
-[← Chapitre précédent](11-TP-03-industrialisation.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](12-TP-03-corrige.md) · [Sommaire](Readme.md)
 
 # A - Glossaire et ressources
 
@@ -108,4 +108,4 @@ Liens consultés le 10 décembre 2026.
 
 ---
 
-[← Chapitre précédent](11-TP-03-industrialisation.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](12-TP-03-corrige.md) · [Sommaire](Readme.md)

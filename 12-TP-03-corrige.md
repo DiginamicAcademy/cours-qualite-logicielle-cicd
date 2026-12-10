@@ -1,4 +1,4 @@
-[← Le sujet du TP](11-TP-03-industrialisation.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](11-TP-03-industrialisation.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
 
 # TP-03 - Corrigé
 
@@ -1012,4 +1012,6 @@ Trois pièces du livrable ne s'écrivent pas dans un corrigé, parce qu'elles d�
 
 Le tag `tp-03` demande un geste, `git tag`, sur le dernier commit du jalon 3, et il n'a de sens que si les trois jalons ont chacun leur commit. Un tag posé sur un jalon raté ne se rattrape pas : il désigne l'état, pas l'intention.
 
-[← Le sujet du TP](11-TP-03-industrialisation.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+---
+
+[← Chapitre précédent](11-TP-03-industrialisation.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
