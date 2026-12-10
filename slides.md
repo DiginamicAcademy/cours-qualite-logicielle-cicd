@@ -54,7 +54,7 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 <!-- _footer: "**CI** : integration continue : les controles s'executent automatiquement a chaque poussee." -->
 # Qualité logicielle, CI/CD et monitoring
 
-## I. Du contrôle au service observé
+## Du contrôle au service observé
 
 ---
 
@@ -67,7 +67,7 @@ Un linter qu'on lance à la main, une sonde que personne n'interroge, un seuil q
 
 ---
 
-## I. Ce que couvre ce module
+## Ce que couvre ce module
 
 - Trier une remarque de revue, et nommer une dette au lieu de la subir.
 - Rendre mécaniques les contrôles qui le supportent : types, style, format.
@@ -77,7 +77,7 @@ Un linter qu'on lance à la main, une sonde que personne n'interroge, un seuil q
 ---
 
 <!-- _footer: "**API** : interface de programmation : ce qu'un programme expose a un autre, sous contrat." -->
-## II. Le programme du module
+## Le programme du module
 
 | # | Chapitre | Ce qu'il traite |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ Un linter qu'on lance à la main, une sonde que personne n'interroge, un seuil q
 ---
 
 <!-- _footer: "**SQLite** : moteur SQL sans serveur : la base est un fichier." -->
-## III. Un dépôt, un fil conducteur
+## Un dépôt, un fil conducteur
 
 Le module travaille sur un seul dépôt, celui de l'API de réservation, et ne le remplace jamais.
 
