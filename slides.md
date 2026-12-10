@@ -265,7 +265,7 @@ def test_chevauchement_verifie_par_lui_meme():
 | `app/conf/` | lire la configuration | décider quoi faire d'une base absente |
 
 Un routeur expose, un modèle décrit, une session fournit, une configuration lit.
-<div class="glossaire"><strong>HTTP</strong> : protocole requête et réponse sans état, où une méthode dit l'intention.</div>
+<div class="glossaire"><strong>HTTP</strong> : HyperText Transfer Protocol, protocole de requête et de réponse sans état où une méthode dit l'intention.</div>
 
 ---
 
@@ -1136,7 +1136,7 @@ known-first-party = ["app"]
 - Un défaut trouvé pendant l'écriture coûte une correction ; après livraison, une analyse.
 - Ce que le hook refuse n'entre pas dans l'historique, et ne se discute plus en revue.
 - Ce qu'il laisse passer, la CI le reprend : elle ne connaît ni le cache ni le poste.
-<div class="glossaire"><strong>CI</strong> : intégration continue : les contrôles s'exécutent automatiquement à chaque poussée.</div>
+<div class="glossaire"><strong>CI</strong> : Continuous Integration, intégration continue : les contrôles s'exécutent à chaque poussée.</div>
 
 ---
 
@@ -2069,7 +2069,7 @@ git push origin v1.4.0
 - Correctif pour une réparation, mineure pour un ajout compatible.
 - Majeure pour une rupture du contrat de l'API.
 - La release est un objet attaché au tag, que le pipeline n'attend pas.
-<div class="glossaire"><strong>API</strong> : interface de programmation : ce qu'un programme expose à un autre, sous contrat.</div>
+<div class="glossaire"><strong>API</strong> : Application Programming Interface, l'interface de programmation qu'un programme expose à un autre sous contrat.</div>
 
 ---
 
@@ -2768,7 +2768,7 @@ async def journaliser(request: Request, call_next) -> Response:
 - Un collecteur lit ligne par ligne : une entrée de dix lignes compte pour dix.
 - L'URL complète, les en-têtes en bloc et le corps n'ont rien à y faire.
 - L'agent utilisateur remplit le fichier sans jamais répondre à une question.
-<div class="glossaire"><strong>URL</strong> : adresse d'une ressource : schéma, hôte, chemin, paramètres.</div>
+<div class="glossaire"><strong>URL</strong> : Uniform Resource Locator, adresse d'une ressource : schéma, hôte, chemin, paramètres.</div>
 
 ---
 
@@ -2861,7 +2861,7 @@ journal.info("essai", extra={"message": "valeur"})
 - Un retour à la ligne dans la valeur fabrique une fausse entrée.
 - Un fragment de JSON recopié casse la lecture de l'outil.
 - Deux contrôles avant l'écriture : la longueur et le jeu de caractères.
-<div class="glossaire"><strong>JSON</strong> : format texte à six types de valeur, celui que l'API échange.</div>
+<div class="glossaire"><strong>JSON</strong> : JavaScript Object Notation, format texte à six types de valeur que l'API échange.</div>
 
 ---
 
