@@ -157,8 +157,8 @@ Une préférence ne bloque jamais une fusion. Une convention ne la bloque que si
 
 Énoncés et corrigés : [exercices 1 et 2](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/01-qualite-code.md#01-exercices).
 
-- 1. Classer six remarques de revue : famille, ce qui la clôt, ce qu'on répond.
-- 2. Trois diffs, trois messages : dire ce que la dette a coûté et quand on repaie.
+- 1\. Classer six remarques de revue : famille, ce qui la clôt, ce qu'on répond.
+- 2\. Trois diffs, trois messages : dire ce que la dette a coûté et quand on repaie.
 
 ---
 
@@ -229,9 +229,9 @@ app/services/reservations.py:74: error: Need type annotation for "conflits"  [va
 
 Énoncés et corrigés : [exercices 3 à 5](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/02-typage.md#02-exercices).
 
-- 3. Annoter cinq signatures, dont les retours.
-- 4. Trois erreurs de vérificateur, trois causes à nommer.
-- 5. Échouer sur le code neuf : régler le périmètre pour protéger le code de demain.
+- 3\. Annoter cinq signatures, dont les retours.
+- 4\. Trois erreurs de vérificateur, trois causes à nommer.
+- 5\. Échouer sur le code neuf : régler le périmètre pour protéger le code de demain.
 
 ---
 
@@ -292,9 +292,9 @@ ignore = [
 
 Énoncés et corrigés : [exercices 6 à 8](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/03-lint-format.md#03-exercices).
 
-- 6. Justifier les exceptions d'une configuration, ligne par ligne.
-- 7. Assainir un fichier : formater, puis relire ce qui reste.
-- 8. Le message du linter : dire ce qu'il reproche et ce qu'il ignore.
+- 6\. Justifier les exceptions d'une configuration, ligne par ligne.
+- 7\. Assainir un fichier : formater, puis relire ce qui reste.
+- 8\. Le message du linter : dire ce qu'il reproche et ce qu'il ignore.
 
 ---
 
@@ -362,8 +362,8 @@ repos:
 
 Énoncés et corrigés : [exercices 9 et 10](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/04-pre-commit.md#04-exercices).
 
-- 9. Écrire la configuration du socle : trois hooks au moins, et leurs raisons.
-- 10. Le hook qui bloque à tort : diagnostiquer, réparer, décider de le garder.
+- 9\. Écrire la configuration du socle : trois hooks au moins, et leurs raisons.
+- 10\. Le hook qui bloque à tort : diagnostiquer, réparer, décider de le garder.
 
 ---
 
@@ -448,9 +448,9 @@ jobs:
 
 Énoncés et corrigés : [exercices 11 à 13](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/05-github-actions-ci.md#05-exercices).
 
-- 11. Lire un pipeline GitLab : mêmes gestes, autre vocabulaire.
-- 12. Trois runs rouges, trois familles : nommer avant d'ouvrir le journal.
-- 13. Typage et lint en CI : compléter le workflow de la suite de tests.
+- 11\. Lire un pipeline GitLab : mêmes gestes, autre vocabulaire.
+- 12\. Trois runs rouges, trois familles : nommer avant d'ouvrir le journal.
+- 13\. Typage et lint en CI : compléter le workflow de la suite de tests.
 
 ---
 
@@ -511,8 +511,8 @@ permissions:
 
 Énoncés et corrigés : [exercices 14 et 15](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/06-github-actions-cd.md#06-exercices).
 
-- 14. Le workflow de build : droits, connexion, publication.
-- 15. L'étiquette qui écrase : retrouver ce qui a été publié.
+- 14\. Le workflow de build : droits, connexion, publication.
+- 15\. L'étiquette qui écrase : retrouver ce qui a été publié.
 
 ---
 
@@ -601,9 +601,9 @@ docker compose up -d --wait --wait-timeout 60
 
 Énoncés et corrigés : [exercices 16 à 18](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/07-build-deploiement.md#07-exercices).
 
-- 16. L'image multi-stage : la construire, puis lire sa taille.
-- 17. Attendre que le schéma soit là : migration avant serveur.
-- 18. La procédure de repli : l'écrire, puis l'exécuter une fois.
+- 16\. L'image multi-stage : la construire, puis lire sa taille.
+- 17\. Attendre que le schéma soit là : migration avant serveur.
+- 18\. La procédure de repli : l'écrire, puis l'exécuter une fois.
 
 ---
 
@@ -682,9 +682,9 @@ WARNING validation echouee route=/auth/login champs=en_email,en_password
 
 Énoncés et corrigés : [exercices 19 à 21](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/08-journalisation-middleware.md#08-exercices).
 
-- 19. Trouver la fuite : la ligne qui publie ce qu'elle ne devrait pas.
-- 20. La ligne JSON : une par requête, avec l'échec compris.
-- 21. L'identifiant qui relie : le poser, le propager, le remettre.
+- 19\. Trouver la fuite : la ligne qui publie ce qu'elle ne devrait pas.
+- 20\. La ligne JSON : une par requête, avec l'échec compris.
+- 21\. L'identifiant qui relie : le poser, le propager, le remettre.
 
 ---
 
@@ -735,8 +735,8 @@ HEALTHCHECK --interval=10s --timeout=3s --start-period=30s --retries=3 \
 
 Énoncés et corrigés : [exercices 22 et 23](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/09-healthchecks.md#09-exercices).
 
-- 22. Les deux sondes : deux routes, deux contrats, deux réactions.
-- 23. Vivant mais pas prêt : rendre l'état observable de l'extérieur.
+- 22\. Les deux sondes : deux routes, deux contrats, deux réactions.
+- 23\. Vivant mais pas prêt : rendre l'état observable de l'extérieur.
 
 ---
 
@@ -787,7 +787,7 @@ HEALTHCHECK --interval=10s --timeout=3s --start-period=30s --retries=3 \
 
 Énoncé et corrigé : [exercice 24](https://github.com/DiginamicAcademy/cours-qualite-logicielle-cicd/blob/main/10-metriques-alerting.md#10-exercices).
 
-- 24. Une métrique, un seuil, un message : choisir les trois et justifier le destinataire.
+- 24\. Une métrique, un seuil, un message : choisir les trois et justifier le destinataire.
 
 ---
 
