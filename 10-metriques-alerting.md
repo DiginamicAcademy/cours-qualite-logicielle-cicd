@@ -212,7 +212,7 @@ Le verrou n'est pas décoratif : deux requêtes simultanées qui incrémentent l
 La route, ensuite, est une route comme les autres, à ceci près qu'elle ne rend pas du JSON mais du texte.
 
 ```python
-# app/routes/metrics.py
+# app/routers/metriques.py
 from fastapi import APIRouter, Response
 
 from app.metrics import rendre

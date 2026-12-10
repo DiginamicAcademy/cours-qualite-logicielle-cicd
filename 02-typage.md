@@ -499,7 +499,7 @@ Reste une question de contrat, que le vérificateur ne tranche pas : une liste v
 
 ### Exercice 5 - Échouer sur le neuf
 
-Le dépôt du socle compte quatre paquets : `app/services`, `app/models`, `app/routes` et `app/repositories`. Seul `app/services` est converti. Les trois autres portent encore des fonctions sans annotation, et l'équipe veut pouvoir écrire du code typé sans attendre leur conversion.
+Le dépôt du socle compte quatre paquets : `app/services`, `app/models`, `app/routers` et `app/repositories`. Seul `app/services` est converti. Les trois autres portent encore des fonctions sans annotation, et l'équipe veut pouvoir écrire du code typé sans attendre leur conversion.
 
 1. écrivez la configuration qui fait échouer le contrôle sur toute fonction non annotée, sauf dans les paquets non convertis ;
 2. donnez la commande qui prouve la configuration, et les deux résultats attendus, l'un sur un fichier neuf dans `app/services`, l'autre sur un fichier de `app/repositories` ;
