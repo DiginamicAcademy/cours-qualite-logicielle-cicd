@@ -17,7 +17,7 @@ style: |
   table { font-size: 0.85em; }
   section img { max-height: 360px; }
   section pre { font-size: 0.9em; }
-  section footer { font-size: 0.68em; color: #c8c4d0; left: 70px; right: 70px; bottom: 32px; border-top: 1px solid #3a3542; padding-top: 6px; }
+  section .glossaire { position: absolute; left: 60px; right: 60px; bottom: 52px; font-size: 0.66em; color: #c8c4d0; border-top: 1px solid #3a3542; padding-top: 6px; }
   section tr, section td { background-color: transparent !important; }
   section th { background-color: #272133 !important; font-weight: bolder; }
   th { color: #8393f0; }
@@ -204,7 +204,6 @@ Le calcul est juste dans les quatre cas : c'est la conclusion qu'on en tire qui 
 
 ---
 
-<!-- _footer: "**Ruff** : linter et formateur Python, qui remplace Flake8 et Black réunis." -->
 ## IX. La complexité se compte, elle ne se juge pas
 
 ```python
@@ -221,6 +220,7 @@ def chevauche(debut_a: datetime, fin_a: datetime, debut_b: datetime, fin_b: date
 - Ruff la porte sous le code `C901`, inactive par défaut, réglée par `max-complexity`.
 
 Aucune des quatre mesures n'a de seuil universel : un seuil posé sans avoir mesuré le dépôt est une opinion déguisée en norme.
+<div class="glossaire"><strong>Ruff</strong> : linter et formateur Python, qui remplace Flake8 et Black réunis.</div>
 
 ---
 
@@ -255,7 +255,6 @@ def test_chevauchement_verifie_par_lui_meme():
 
 ---
 
-<!-- _footer: "**HTTP** : protocole requête et réponse sans état, où une méthode dit l'intention." -->
 ## XIII. Chaque dossier, une responsabilité
 
 | Dossier | Responsabilité | Ce qu'il ne fait pas |
@@ -266,6 +265,7 @@ def test_chevauchement_verifie_par_lui_meme():
 | `app/conf/` | lire la configuration | décider quoi faire d'une base absente |
 
 Un routeur expose, un modèle décrit, une session fournit, une configuration lit.
+<div class="glossaire"><strong>HTTP</strong> : protocole requête et réponse sans état, où une méthode dit l'intention.</div>
 
 ---
 
@@ -516,7 +516,6 @@ nom_affiche(None)           # rend None, sans lever quoi que ce soit
 
 ---
 
-<!-- _footer: "**Pydantic** : bibliothèque qui valide et sérialise à partir des annotations de type." -->
 ## III. Deux programmes lisent la même annotation
 
 ![Le vérificateur compare le code à ses annotations avant l'exécution, l'interpréteur range l'annotation et n'en fait rien](assets/deck/m5c02-deux-lecteurs.svg)
@@ -524,6 +523,7 @@ nom_affiche(None)           # rend None, sans lever quoi que ce soit
 - L'éditeur l'affiche, Pydantic bâtit ses validations dessus : l'engagement n'est pas vide.
 - Une annotation fausse agit quand même, ailleurs et plus tard.
 - Le vérificateur lit le code sans l'exécuter et compare chaque usage au type déclaré.
+<div class="glossaire"><strong>Pydantic</strong> : bibliothèque qui valide et sérialise à partir des annotations de type.</div>
 
 ---
 
@@ -631,7 +631,6 @@ app/services/reservations.py:74: error: Need type annotation for "conflits"  [va
 
 ---
 
-<!-- _footer: "**mypy** : vérificateur de types statiques : il lit les annotations et refuse ce qui ne tient pas." -->
 ## XII. Le lancer, et ce qu'il laisse dehors
 
 ```bash
@@ -641,6 +640,7 @@ python -m mypy app
 - Le périmètre se choisit : ce qui reste dehors n'est pas examiné.
 - Sans annotation, une fonction passe ; `--disallow-untyped-defs` la refuse.
 - Sans les types d'une bibliothèque, l'import est déclaré manquant, le contrôle continue.
+<div class="glossaire"><strong>mypy</strong> : vérificateur de types statiques : il lit les annotations et refuse ce qui ne tient pas.</div>
 
 ---
 
@@ -832,7 +832,6 @@ def relire(cle: str) -> ReservationCreate:
 
 ---
 
-<!-- _footer: "**FastAPI** : cadre d'API web pour Python, bâti sur Starlette et Pydantic." -->
 ## XXVII. La frontière du cadre
 
 | On n'annote pas | On annote |
@@ -842,6 +841,7 @@ def relire(cle: str) -> ReservationCreate:
 | `Session`, `Request`, `BackgroundTasks` | les structures qui traversent des couches |
 
 - Annoter par-dessus ne vérifie rien de plus et duplique la règle à deux endroits.
+<div class="glossaire"><strong>FastAPI</strong> : cadre d'API web pour Python, bâti sur Starlette et Pydantic.</div>
 
 ---
 
@@ -1129,7 +1129,6 @@ known-first-party = ["app"]
 
 ---
 
-<!-- _footer: "**CI** : intégration continue : les contrôles s'exécutent automatiquement à chaque poussée." -->
 ## II. Le commit est le dernier point de contrôle
 
 ![La chaîne d'une modification, du poste au déploiement, et la frontière où la garantie change de camp](assets/deck/m5c04-frontiere.svg)
@@ -1137,6 +1136,7 @@ known-first-party = ["app"]
 - Un défaut trouvé pendant l'écriture coûte une correction ; après livraison, une analyse.
 - Ce que le hook refuse n'entre pas dans l'historique, et ne se discute plus en revue.
 - Ce qu'il laisse passer, la CI le reprend : elle ne connaît ni le cache ni le poste.
+<div class="glossaire"><strong>CI</strong> : intégration continue : les contrôles s'exécutent automatiquement à chaque poussée.</div>
 
 ---
 
@@ -1297,7 +1297,6 @@ L'ordre n'est pas décoratif : les correcteurs instantanés, puis le lint, puis 
 
 ---
 
-<!-- _footer: "**pytest** : outil de test Python : il découvre les fichiers test_*.py et exécute leurs fonctions." -->
 ## XVI. Trois hooks voisins
 
 | Hook | Ce qu'il attrape |
@@ -1307,6 +1306,7 @@ L'ordre n'est pas décoratif : les correcteurs instantanés, puis le lint, puis 
 | `name-tests-test` | le fichier de test mal nommé, que pytest ignore |
 
 Ces contrôles arrêtent des oublis, jamais une erreur de logique.
+<div class="glossaire"><strong>pytest</strong> : outil de test Python : il découvre les fichiers test_*.py et exécute leurs fonctions.</div>
 
 ---
 
@@ -2064,12 +2064,12 @@ git push origin v1.4.0
 
 ---
 
-<!-- _footer: "**API** : interface de programmation : ce qu'un programme expose à un autre, sous contrat." -->
 ## XVII. Choisir le numéro de version
 
 - Correctif pour une réparation, mineure pour un ajout compatible.
 - Majeure pour une rupture du contrat de l'API.
 - La release est un objet attaché au tag, que le pipeline n'attend pas.
+<div class="glossaire"><strong>API</strong> : interface de programmation : ce qu'un programme expose à un autre, sous contrat.</div>
 
 ---
 
@@ -2154,7 +2154,6 @@ S'y ajoutent le chiffrement des échanges et la journalisation du déploiement.
 
 ---
 
-<!-- _footer: "**SQLite** : moteur SQL sans serveur : la base est un fichier." -->
 ## XXVI. Ce que le runner n'a pas
 
 Un runner hébergé est une machine neuve à chaque exécution.
@@ -2165,6 +2164,7 @@ Un runner hébergé est une machine neuve à chaque exécution.
 | aucune variable de votre shell | la configuration lue dans l'environnement manque |
 | aucun fichier local | la base SQLite du poste est vide sur le runner |
 | aucun terminal interactif | une commande qui attend une saisie bloque |
+<div class="glossaire"><strong>SQLite</strong> : moteur SQL sans serveur : la base est un fichier.</div>
 
 ---
 
@@ -2464,7 +2464,6 @@ volumes:
 
 ---
 
-<!-- _footer: "**PRAGMA** : instruction SQLite qui règle un comportement du moteur pour la connexion." -->
 ## XX. Le numéro de schéma est déjà là
 
 - SQLite inscrit un entier dans l'en-tête de son fichier, lisible par `PRAGMA user_version`.
@@ -2480,10 +2479,10 @@ def version_en_base() -> int:
     with engine.connect() as connexion:
         return connexion.execute(text("PRAGMA user_version")).scalar_one()
 ```
+<div class="glossaire"><strong>PRAGMA</strong> : instruction SQLite qui règle un comportement du moteur pour la connexion.</div>
 
 ---
 
-<!-- _footer: "**SQLModel** : bibliothèque qui réunit modèle Pydantic et table SQLAlchemy." -->
 ## XXI. Appliquer ce qui manque
 
 ```python
@@ -2507,6 +2506,7 @@ def migre() -> None:
 
 - Les deux instructions sont dans la même transaction.
 - Une interruption annule la colonne et le numéro ensemble, et la migration se rejoue.
+<div class="glossaire"><strong>SQLModel</strong> : bibliothèque qui réunit modèle Pydantic et table SQLAlchemy.</div>
 
 ---
 
@@ -2763,12 +2763,12 @@ async def journaliser(request: Request, call_next) -> Response:
 
 ---
 
-<!-- _footer: "**URL** : adresse d'une ressource : schéma, hôte, chemin, paramètres." -->
 ## XIV. Une ligne, un événement
 
 - Un collecteur lit ligne par ligne : une entrée de dix lignes compte pour dix.
 - L'URL complète, les en-têtes en bloc et le corps n'ont rien à y faire.
 - L'agent utilisateur remplit le fichier sans jamais répondre à une question.
+<div class="glossaire"><strong>URL</strong> : adresse d'une ressource : schéma, hôte, chemin, paramètres.</div>
 
 ---
 
@@ -2855,13 +2855,13 @@ journal.info("essai", extra={"message": "valeur"})
 
 ---
 
-<!-- _footer: "**JSON** : format texte à six types de valeur, celui que l'API échange." -->
 ## XX. Reprendre à un prix : la valeur vient du client
 
 - Écrite telle quelle, quatre mille caractères possibles.
 - Un retour à la ligne dans la valeur fabrique une fausse entrée.
 - Un fragment de JSON recopié casse la lecture de l'outil.
 - Deux contrôles avant l'écriture : la longueur et le jeu de caractères.
+<div class="glossaire"><strong>JSON</strong> : format texte à six types de valeur, celui que l'API échange.</div>
 
 ---
 
