@@ -17,7 +17,7 @@ style: |
   table { font-size: 0.85em; }
   section img { max-height: 360px; }
   section pre { font-size: 0.9em; }
-  section .glossaire { position: absolute; left: 60px; right: 60px; bottom: 52px; font-size: 0.66em; color: #c8c4d0; border-top: 1px solid #3a3542; padding-top: 6px; }
+  section .glossaire { position: absolute; left: 150px; right: 90px; bottom: 31px; font-size: 0.6em; line-height: 1.2; color: #c8c4d0; text-align: center; }
   section tr, section td { background-color: transparent !important; }
   section th { background-color: #272133 !important; font-weight: bolder; }
   th { color: #8393f0; }
@@ -217,6 +217,12 @@ def chevauche(debut_a: datetime, fin_a: datetime, debut_b: datetime, fin_b: date
 Aucune des quatre mesures n'a de **seuil universel** : un seuil posé sans avoir mesuré le dépôt est une **opinion** déguisée en norme.
 <div class="glossaire"><strong>Ruff</strong> : linter et formateur Python, qui remplace Flake8 et Black réunis.</div>
 
+<!--
+Le formateur tape la fonction dans l'IDE et fait compter le chemin à la main, comparaison par comparaison, avant d'annoncer le résultat.
+Il fait remarquer qu'un seul and suffit à faire monter le nombre, et demande combien de chemins restent si l'on ajoute un cas en début de plage.
+Le piège est de croire que le chiffre juge le code : il ne fait que compter, et le seuil reste une décision d'équipe, prise une fois et écrite.
+-->
+
 ---
 
 ## IX. Ce qu'aucun indicateur ne lit
@@ -284,6 +290,13 @@ def test_creation_reservation_reussie():
 
 - Ce qu'ils prouvent : l'application s'assemble, le routeur répond, la base écrit.
 
+<!--
+Le formateur exécute les deux tests devant le groupe, verts du premier coup, puis demande lequel des deux contrôle une règle métier.
+La réponse est aucun, et c'est le sujet de la diapositive : ce qui est prouvé, c'est que l'application s'assemble.
+Faire chercher au groupe la requête qui ferait sortir un 409, et laisser la question ouverte jusqu'au chapitre suivant.
+Le piège est de lire une suite verte comme une garantie de justesse.
+-->
+
 ---
 
 ## XIV. Ce qu'aucun des deux ne prouve
@@ -317,6 +330,13 @@ def create_client(data: ClientPost, session: Session = Depends(get_session)):
 - Le dernier `except` **avale** ce que le précédent n'a pas su nommer.
 - Le refus légitime sort en 500, indiscernable d'une panne du serveur.
 
+<!--
+Le formateur lit la route à voix haute et demande ce que fait le dernier except, puis laisse le groupe chercher.
+Il provoque un refus métier et laisse le groupe chercher pourquoi le client reçoit une erreur de serveur.
+Demander quel code le client doit recevoir et qui doit le décider, la route ou le service.
+Le piège est l'ordre des blocs : un except Exception placé plus haut avale tout ce que les suivants auraient nommé.
+-->
+
 ---
 
 ## XVI. Une couche qui recopie la suivante
@@ -334,6 +354,12 @@ def get_by_id(id: int, session: Session):
 
 - Elle ne décide rien, ne valide rien, ne traduit rien : elle **recopie** la ligne suivante.
 - Un champ ajouté se change dans trois fichiers, une erreur se relit à trois endroits.
+
+<!--
+Montrer les deux méthodes côte à côte et demander ce qu'elles décident : la réponse attendue est rien, elles transmettent.
+Faire compter au groupe les fichiers à toucher pour ajouter un champ, puis demander ce que la couche apporte si elle ne traduit ni ne valide.
+Le piège est de la garder par habitude d'architecture : une couche sans décision coûte une relecture à chaque évolution.
+-->
 
 ---
 
@@ -353,6 +379,13 @@ def get_client_by_id(client_id: int, session: Session = Depends(get_session)):
 - L'alias fait passer une classe pour un objet.
 - `id` masque la fonction native, d'où le `client_id` écrit à côté pour se faire comprendre.
 - `if not client` teste la **vacuité** là où le code veut dire que la ligne n'existe pas.
+
+<!--
+Le formateur lit la ligne d'alias et demande ce que désigne service : le groupe répond souvent une instance, alors que c'est une classe.
+Faire chercher au groupe l'appel qui, sur la même ligne, emploie un nom identique à celui de la classe.
+Demander ce que teste if not client, et en quoi cela diffère d'une absence de ligne en base.
+Le piège est silencieux : le code fonctionne, seule la lecture coûte, et elle coûte à chaque passage.
+-->
 
 ---
 
@@ -379,6 +412,13 @@ def patch(id: int, data: dict, session: Session):
 - Ce qui pèse ici n'est pas la longueur : la fonction fait cinq choses.
 - Ce qui pèse est le **nombre de choses** qu'elle fait, pas le **nombre de lignes**.
 - `session.add` est redondant : l'objet est déjà rattaché à la session.
+
+<!--
+Le formateur fait compter les lignes, puis les choses faites, et les deux nombres ne racontent pas la même histoire.
+Il fait relire les deux commentaires anglais, qui répètent le code au lieu de dire pourquoi.
+Demander au groupe de nommer les cinq responsabilités, puis ce qu'apporte session.add alors que l'objet est déjà rattaché.
+Le piège est de couper la fonction en deux pour faire tomber le compte de lignes, ce qui ne retire aucune responsabilité.
+-->
 
 ---
 
@@ -503,6 +543,13 @@ nom_affiche(None)           # rend None, sans lever quoi que ce soit
 - Aucune valeur n'est convertie, aucune n'est refusée.
 - Le type appartient à la **valeur**, pas à la **variable**.
 
+<!--
+Le formateur exécute le fichier tel quel, sans erreur, alors qu'une chaîne attendue porte un entier.
+Il fait afficher __annotations__ pour montrer que la valeur y est rangée et que rien ne la contrôle à l'exécution.
+Demander au groupe ce que produit l'appel avec une valeur absente, et quel programme lirait cette annotation.
+Le piège est de conclure que l'annotation ne sert à rien : c'est un autre programme qui la lit, et c'est la diapositive suivante.
+-->
+
 ---
 
 ## II. Deux programmes lisent la même annotation
@@ -559,6 +606,13 @@ def trouver(reservation_id: int, session: Session) -> Reservation | None:
 
 - Le retour est le plus souvent **oublié**, et c'est lui qui **attrape les défauts**.
 - `trouver` rend `Reservation | None` : `session.get` rend `None` si la ligne manque.
+
+<!--
+Le formateur tape la signature et s'arrête sur le retour, en demandant ce que le groupe aurait écrit spontanément : presque toujours int.
+Faire constater que trouver rend Reservation | None, et que session.get rend None sur une ligne absente.
+Demander quelle ligne casse chez l'appelant si le retour annoncé est faux.
+Le piège est l'oubli du retour : il laisse le vérificateur muet et l'appelant exposé, et c'est l'erreur la plus fréquente de la conversion d'un dépôt.
+-->
 
 ---
 
@@ -635,13 +689,28 @@ python -m mypy app
 
 ## XII. Une collection se type par son contenu
 
+<div style="display: flex; gap: 1.5em; align-items: flex-start">
+
+<div style="flex: 1 1 0; min-width: 0">
+
 | Écriture | Ce qu'elle dit | Ce qu'on oublie |
 | --- | --- | --- |
 | `list[str]` | une liste de chaînes | qu'elle peut être vide |
 | `dict[str, int]` | des clés et des valeurs typées | que la clé peut manquer |
 | `tuple[int, str]` | deux positions, dans cet ordre | qu'un tuple variable se type `tuple[int, ...]` |
+
+</div>
+
+<div style="flex: 1 1 0; min-width: 0">
+
+| Écriture | Ce qu'elle dit | Ce qu'on oublie |
+| --- | --- | --- |
 | `set[str]` | un ensemble de chaînes | qu'il perd l'ordre et les doublons |
 | `Sequence[str]` | de quoi itérer et indexer | qu'on ne peut plus ajouter |
+
+</div>
+
+</div>
 
 - Depuis 3.10 on écrit `str | None` au lieu de `Optional[str]`, depuis 3.9 `list[str]`.
 - Le socle est en 3.12 : la forme courte est celle qu'on écrit.
@@ -664,6 +733,13 @@ def demandeur_de(reservation_id: int, session: Session) -> str:
 - Une réservation inconnue est un cas d'usage, pas une hypothèse.
 - `LookupError` n'est pas une réponse HTTP : la traduction s'écrit dans la route.
 
+<!--
+Le formateur remplace le raise par un assert sous les yeux du groupe : le message du vérificateur disparaît, la panne reste.
+Il fait lancer le code avec python -O pour montrer que l'assert disparaît alors entièrement à l'exécution.
+Demander ce qu'un appelant reçoit aujourd'hui quand l'identifiant n'existe pas, et où cette absence devient une réponse.
+Le piège est la traduction : LookupError ne sort pas telle quelle, c'est la route qui la nomme en refus.
+-->
+
 ---
 
 ## XIV. Quand `str` accepte tout, même une faute de frappe
@@ -684,6 +760,13 @@ def enveloppe(code: CodeErreur, message: str) -> CorpsErreur:
 ```
 
 - Appelée avec `"salle_indisponnible"`, la fonction est refusée avant l'exécution.
+
+<!--
+Le formateur introduit volontairement une faute de frappe dans le code d'erreur et fait tourner le vérificateur devant le groupe.
+Le message nomme l'argument fautif puis les quatre valeurs admises : c'est la démonstration la plus parlante du chapitre.
+Demander ce que coûterait la même faute sans Literal, et à quel moment elle apparaîtrait.
+Le piège est de croire que la liste se met à jour seule quand un code est ajouté au service : c'est un oubli de maintenance, pas une erreur de syntaxe.
+-->
 
 ---
 
@@ -750,17 +833,39 @@ disallow_untyped_defs = false
 - `pyproject.toml` ne porte que des tables `[tool.*]` ; les dépendances restent ailleurs.
 - mypy est retenu : plus lent que pyright, mais sa configuration est déjà écrite.
 
+<!--
+Le formateur lance le vérificateur sur le projet tel qu'il est, ajoute le bloc overrides, puis relance : le compte change sous les yeux du groupe.
+Il fait lire le commentaire posé au-dessus de l'exception et demande ce qui la fera disparaître.
+Question à poser : que se passe-t-il si le motif de l'overrides est plus large que le paquet visé ?
+Le piège est l'inversion : une exception posée sur tout le dépôt protège le code ancien et laisse passer le neuf.
+-->
+
 ---
 
 ## XX. Chaque ligne porte une décision
+
+<div style="display: flex; gap: 1.5em; align-items: flex-start">
+
+<div style="flex: 1 1 0; min-width: 0">
 
 | Clé | Ce qu'elle décide |
 | --- | --- |
 | `python_version` | la version de référence, pas celle du poste |
 | `files` | le périmètre examiné |
 | `disallow_untyped_defs` | une fonction non annotée devient une erreur |
+
+</div>
+
+<div style="flex: 1 1 0; min-width: 0">
+
+| Clé | Ce qu'elle décide |
+| --- | --- |
 | `ignore_missing_imports` | un angle mort assumé sur les bibliothèques |
 | `plugins` | le greffon Pydantic, sans lequel les modèles sont flous |
+
+</div>
+
+</div>
 
 - `strict = false` écarte les contrôles bruyants, `warn_return_any` en tête.
 
@@ -803,6 +908,13 @@ def relire(cle: str) -> ReservationCreate:
 - Le `cast` ne vaut que là où la vérification a eu lieu, et le commentaire dit où.
 - Il ne convertit rien : il déclare, et déplace la responsabilité sur qui l'écrit.
 - `ReservationCreate.model_validate(donnees)` valide, lui, et rend un objet conforme.
+
+<!--
+Le formateur montre le cache typé object, puis le cast qui le ramène au modèle, et demande qui contrôle le type, et à quel moment.
+La réponse est dans le commentaire, pas dans le code, et c'est précisément ce qui rend ce cast défendable.
+Demander ce qui se passerait si l'objet rangé dans le cache était d'un autre type : rien ne le signalerait à cet endroit.
+Le piège est de le poser partout pour faire taire le vérificateur, ce qui rend les vraies contradictions invisibles.
+-->
 
 ---
 
@@ -909,11 +1021,22 @@ ignore = [
 
 > Une exception s'écrit avec sa raison, sur sa ligne, puis se mesure : retirez-la et regardez ce qui sort.
 
+<!--
+Le formateur lit les quatre exceptions une par une et demande, pour chacune, la ligne de code qui la déclenche.
+Laisser le groupe chercher laquelle des quatre ne protège rien ici, au lieu de la nommer.
+Faire remarquer que la raison est écrite sur la même ligne que le code, et non dans un ticket ou un journal de décisions.
+Le piège est l'exception recopiée d'un autre projet, qui ne protège rien ici et donne l'illusion d'une configuration réfléchie.
+-->
+
 ---
 
 ## V. Un outil qui en remplace plusieurs
 
 Ruff réimplémente en Rust plus de neuf cents règles, reprises de Flake8, d'isort, de pydocstyle et de pyupgrade.
+
+<div style="display: flex; gap: 1.5em; align-items: flex-start">
+
+<div style="flex: 1 1 0; min-width: 0">
 
 | Préfixe | Origine | Ce qu'elle attrape sur le socle |
 | --- | --- | --- |
@@ -921,9 +1044,20 @@ Ruff réimplémente en Rust plus de neuf cents règles, reprises de Flake8, d'is
 | `E`, `W` | pycodestyle | une ligne trop longue, un blanc en fin de ligne, `== None` |
 | `I` | isort | un bloc d'imports mal trié ou mal groupé |
 | `N` | pep8-naming | une classe en minuscules, un argument en majuscules |
+
+</div>
+
+<div style="flex: 1 1 0; min-width: 0">
+
+| Préfixe | Origine | Ce qu'elle attrape sur le socle |
+| --- | --- | --- |
 | `UP` | pyupgrade | `List` au lieu de `list`, le format `%` |
 | `B` | flake8-bugbear | une valeur par défaut mutable, un `raise` sans `from` |
 | `ERA` | eradicate | du code laissé en commentaire |
+
+</div>
+
+</div>
 
 - La lettre d'un code dit sa **provenance**, pas sa **gravité**.
 
@@ -1014,6 +1148,13 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101", "E501"]
 ```
+
+<!--
+Le formateur lit le fichier de haut en bas et s'arrête sur select puis ignore, en demandant dans quel ordre ils s'appliquent.
+Il fait chercher au groupe la famille absente de select mais citée dans la section des exceptions par fichiers.
+Question à poser : ce fichier couvre-t-il les fichiers de tests, et par quelle ligne ?
+Le piège est de recopier le bloc sans vérifier que chaque code cité appartient à une famille réellement active.
+-->
 
 ---
 
@@ -1182,17 +1323,39 @@ repos:
 - Un dépôt publie des dizaines de hooks : on ne déclare que ceux qu'on a décidés.
 - Un dépôt `local` exécute une commande du projet : contrôle sans implémentation publiée.
 
+<!--
+Le formateur tape le fichier et lance la chaîne sur un dépôt neuf : les six hooks passent dans l'ordre écrit.
+Il fait remarquer que chaque entrée nomme un dépôt et une révision, et demande ce que changerait un nom de branche à la place.
+Question à poser : que se passe-t-il sur un poste qui n'a pas lancé l'installation ?
+Le piège est de croire que le fichier suffit à protéger : sans installation, le contrôle n'existe pas sur la machine.
+-->
+
 ---
 
 ## VII. Les clés d'un hook
+
+<div style="display: flex; gap: 1.5em; align-items: flex-start">
+
+<div style="flex: 1 1 0; min-width: 0">
 
 | Clé | Ce qu'elle change |
 | --- | --- |
 | `args` | arguments ajoutés à la commande, par exemple `--fix` |
 | `additional_dependencies` | paquets installés dans l'environnement du hook |
 | `files`, `exclude` | restreignent le hook, par expression régulière sur le chemin |
+
+</div>
+
+<div style="flex: 1 1 0; min-width: 0">
+
+| Clé | Ce qu'elle change |
+| --- | --- |
 | `stages` | choisissent le crochet : `pre-commit`, `pre-push`, `manual` |
 | `always_run` | exécute le hook même sans fichier correspondant |
+
+</div>
+
+</div>
 
 Les mêmes clés existent au-dessus de `repos`, avec une portée qui vaut pour tout le fichier.
 
@@ -1215,6 +1378,13 @@ Les mêmes clés existent au-dessus de `repos`, avec une portée qui vaut pour t
 - C'est ce qui fait voir les classes du projet au vérificateur de types.
 - `stages: [pre-push]` sort un contrôle lent du commit.
 - Sans `pre-commit install --hook-type pre-push`, ce hook **ne tourne jamais**.
+
+<!--
+Le formateur ajoute les deux dépendances et relance le hook : sans elles, le vérificateur ne voit pas les classes du projet.
+Il fait lire la ligne de stages et demande pourquoi ce contrôle ne peut pas rester au commit.
+Question à poser : quelle commande faut-il lancer pour que ce crochet existe sur le poste ?
+Le piège est de déclarer pre-push sans installer ce crochet : le hook ne tourne alors jamais, et personne ne s'en aperçoit.
+-->
 
 ---
 
@@ -1263,14 +1433,29 @@ Les mêmes clés existent au-dessus de `repos`, avec une portée qui vaut pour t
 
 ## XIV. Les six hooks du socle
 
+<div style="display: flex; gap: 1.5em; align-items: flex-start">
+
+<div style="flex: 1 1 0; min-width: 0">
+
 | Hook | Ce qu'il fait | Effet |
 | --- | --- | --- |
 | `trailing-whitespace` | retire les espaces en fin de ligne | réécrit |
 | `end-of-file-fixer` | garantit un seul retour à la ligne final | réécrit |
 | `check-yaml` | vérifie qu'un YAML se lit | signale |
+
+</div>
+
+<div style="flex: 1 1 0; min-width: 0">
+
+| Hook | Ce qu'il fait | Effet |
+| --- | --- | --- |
 | `detect-private-key` | cherche un bloc de clé privée | signale |
 | `ruff-check` | lint, avec `--fix` sur le corrigeable | réécrit ou signale |
 | `ruff-format` | reformate | réécrit |
+
+</div>
+
+</div>
 
 L'ordre **n'est pas décoratif** : les correcteurs instantanés, puis le lint, puis le formateur qui écrit en dernier.
 
@@ -1372,6 +1557,13 @@ ruff check...............................................................Passed
 ruff format..............................................................Passed
 ```
 
+<!--
+Le formateur lance les contrôles sur l'ensemble du dépôt et laisse la sortie défiler : c'est souvent long, et c'est le seul moment où la dette de forme se voit d'un coup.
+Il fait comparer le premier passage et le second, et demande au groupe pourquoi le second est presque silencieux.
+Question à poser : dans quel commit cette passe doit-elle partir, et pourquoi pas avec la correction en cours ?
+Le piège est de mêler cette passe à une correction : le diff devient illisible et la relecture est perdue.
+-->
+
 ---
 
 ## XXII. Un hook qui réécrit échoue exprès
@@ -1392,6 +1584,13 @@ Fixing notes.md
 
 - Le commit est refusé pendant que la correction est appliquée sur le disque.
 - L'auteur voit ce qui a changé, au lieu de le découvrir au commit suivant.
+
+<!--
+Le formateur provoque l'échec devant le groupe et fait lire la sortie ligne par ligne : le fichier a été modifié, le commit est refusé.
+Il fait constater que le fichier est corrigé sur le disque, et non perdu.
+Demander ce qu'il reste à faire pour que le même commit aboutisse, et laisser le groupe énoncer les deux gestes.
+Le piège est de conclure que le hook est cassé : il a fait son travail, c'est l'auteur qui doit relire avant d'indexer.
+-->
 
 ---
 
@@ -1443,6 +1642,13 @@ ruff format..............................................................Passed
 
 - `--no-verify` saute tout le crochet et n'affiche rien ; `SKIP` écarte des hooks nommés.
 - Trois cas le justifient : outil inutilisable, urgence sur une panne, fichier hors de portée.
+
+<!--
+Le formateur lance la commande et fait lire la sortie en entier : certains hooks sautent, d'autres passent, un troisième ne s'exécute pas faute de fichier.
+C'est l'occasion de distinguer proprement l'état sauté de l'état passé, souvent confondus à la lecture rapide.
+Demander au groupe quels sont les trois cas qui justifient un contournement, et quel mot les distingue d'une habitude.
+Le piège est la différence entre la variable posée devant la commande, qui laisse une trace lisible, et l'option qui n'affiche rien du tout.
+-->
 
 ---
 
@@ -1534,6 +1740,13 @@ jobs:
 
 - `name` s'affiche, `on` déclenche, `jobs` contient le travail.
 - Sans `name`, GitHub affiche le chemin du fichier à la place.
+
+<!--
+Le formateur écrit le fichier en trois blocs et le pousse : le run apparaît dans l'onglet des actions.
+Il fait supprimer la clé de nom pour montrer ce que l'onglet affiche à la place, et demande au groupe lequel des deux il préfère lire en cas d'échec.
+Demander à quoi sert chaque étape, et laquelle pourrait être supprimée sans rien perdre.
+Le piège est l'indentation : un workflow mal indenté ne démarre pas, et aucun message d'erreur ne le dit dans l'onglet.
+-->
 
 ---
 
@@ -1630,6 +1843,13 @@ jobs:
 - Aucune étape d'installation ne s'ajoute : les deux outils sont des modules Python.
 - Une étape par outil donne un statut par outil ; une étape unique oblige à lire le journal.
 
+<!--
+Le formateur ajoute les deux étapes au job existant et relance la suite devant le groupe.
+Il fait constater que les deux outils sont déjà présents dans l'environnement du job, parce que le projet les y a mis.
+Demander pourquoi une étape par outil plutôt qu'une commande unique, et ce que le groupe préfère lire après un échec.
+Le piège est l'environnement du runner : il ne connaît que le fichier de dépendances, et l'outil doit y figurer.
+-->
+
 ---
 
 ## XIII. L'ordre des étapes décide de ce qu'on voit d'abord
@@ -1665,6 +1885,13 @@ jobs:
 
 - `if: always()` publie le rapport même quand la suite échoue : c'est le run à lire.
 - `retention-days: 7` : un rapport plus vieux n'arbitre plus rien.
+
+<!--
+Le formateur lance le job et ouvre l'artefact à la fin : le rapport n'a d'intérêt que relu, et c'est justement le run rouge qu'on vient lire.
+Il fait remarquer la condition qui publie même en échec, sans quoi le rapport manque exactement quand il compte.
+Demander ce que changerait le réglage de comportement quand aucun fichier n'est trouvé.
+Le piège est de transformer le rapport en verdict : aucun seuil n'est posé ici, et c'est un choix assumé.
+-->
 
 ---
 
@@ -1727,6 +1954,13 @@ permissions:
 - Le téléchargement des dépendances domine une exécution à froid.
 - Nommer les fichiers, c'est décider sur quoi la clé du cache se calcule.
 
+<!--
+Le formateur relance le job deux fois et compare les durées : le second run va nettement plus vite.
+Il fait nommer les deux fichiers de dépendances, puis demande ce que devient le cache quand l'un d'eux change.
+Question à poser : que se passe-t-il si l'on n'en nomme qu'un seul, et à quel moment le cache devient faux ?
+Le piège est de croire le cache acquis : un fichier modifié le périme sans prévenir, et le run redevient lent pour une raison légitime.
+-->
+
 ---
 
 ## XXI. Le cycle du cache
@@ -1759,13 +1993,28 @@ permissions:
 
 ## XXIV. La famille d'échec, avant le message
 
+<div style="display: flex; gap: 1.5em; align-items: flex-start">
+
+<div style="flex: 1 1 0; min-width: 0">
+
 | Famille | Ce qu'on voit | Premier réflexe |
 | --- | --- | --- |
 | chemin | une étape ne trouve pas un fichier qui existe | comparer le répertoire de travail à l'arborescence, et la casse |
 | syntaxe | le workflow n'a jamais démarré | relire l'indentation et les guillemets |
 | permission | l'étape tourne, puis un appel est refusé | relire `permissions` et la portée du jeton |
+
+</div>
+
+<div style="flex: 1 1 0; min-width: 0">
+
+| Famille | Ce qu'on voit | Premier réflexe |
+| --- | --- | --- |
 | secret | une valeur arrive vide, et l'échec survient loin de sa cause | vérifier que le secret est nommé et qu'il existe |
 | cache | l'étape passe, plus lentement, ou restaure un état périmé | regarder `cache-hit` et les fichiers de la clé |
+
+</div>
+
+</div>
 
 ---
 
@@ -1811,6 +2060,13 @@ permissions:
 - L'audit interroge une base de vulnérabilités qui change sans qu'aucune ligne ne bouge.
 - `continue-on-error: true` rend le job rouge sans que l'exécution le soit.
 - Un job toléré qu'on ne consulte jamais est un **décor** : mieux vaut le supprimer.
+
+<!--
+Le formateur fait tourner le job d'audit et montre qu'il apparaît en rouge sans rendre l'exécution rouge.
+Il demande au groupe qui regarde ce job, et à quelle fréquence, avant de laisser la réponse venir.
+Question à poser : combien de temps un avertissement que personne n'ouvre reste-t-il utile ?
+Le piège est l'accumulation de jobs tolérés : ils donnent l'impression d'un pipeline complet sans rien garantir.
+-->
 
 ---
 
@@ -1871,6 +2127,13 @@ on:
 - `tags` filtre sur le nom du tag : pousser `main` ne déclenche rien.
 - Publier à chaque fusion donne une image par fusion, qu'aucune décision ne nomme.
 
+<!--
+Le formateur pousse sur la branche principale puis pose un tag, et montre que seul le tag déclenche quelque chose.
+Il fait modifier le motif du filtre pour montrer qu'une branche ordinaire ne retient plus rien.
+Demander ce que produirait un motif plus large, et ce que le registre contiendrait au bout d'un mois.
+Le piège est de publier à chaque fusion : le registre se remplit d'images qu'aucune décision ne nomme.
+-->
+
 ---
 
 ## III. Le coût d'un pipeline unique
@@ -1890,6 +2153,13 @@ jobs:
 
 - Un fichier unique à conditions ne dit plus, à la lecture, quel chemin a suivi.
 - Une condition oubliée fait tenter une connexion au registre à une contribution extérieure.
+
+<!--
+Le formateur lit le fichier à voix haute et demande quel chemin a suivi le dernier run : la réponse oblige à reconstituer les conditions.
+Il fait constater que la permission d'écrire reste ouverte même quand le job ne publie rien.
+Question à poser : qu'est-ce qu'une contribution extérieure peut déclencher dans ce fichier ?
+Le piège est la condition oubliée : une branche non fiable tente alors une connexion au registre.
+-->
 
 ---
 
@@ -1932,6 +2202,13 @@ permissions:
 - Sans `packages: write`, la connexion réussit et la publication est **refusée**.
 - `github.actor` ne décide de rien : le jeton porte les droits.
 
+<!--
+Le formateur montre le bloc de permissions puis l'étape de connexion, et demande lequel des deux porte réellement le droit.
+La connexion réussit sans la permission d'écriture, c'est la publication qui est refusée : le faire constater vaut mieux que l'annoncer.
+Demander qui décide vraiment de l'autorisation ici, et ce qu'il resterait à créer comme secret pour y arriver.
+Le piège est de chercher un secret là où il suffit d'un droit, ce qui ajoute une rotation à maintenir pour rien.
+-->
+
 ---
 
 ## VII. Le paquet qui refuse le push
@@ -1972,6 +2249,13 @@ permissions:
 - `env.IMAGE` se déclare une fois en tête de fichier, puis se réutilise.
 - Dans un run sur tag, `github.ref_name` vaut `v1.4.0` ; sur une branche, `main`.
 - Une branche **n'est pas une version** : d'où un déclencheur qui ne retient que les tags.
+
+<!--
+Le formateur fait lire les trois étiquettes posées par la même étape et demande, pour chacune, ce qu'elle promet au lecteur.
+Il fait constater que le nom de référence vaut le tag sur un tag, et la branche sur une branche.
+Question à poser : quelle étiquette un humain peut-il citer sans hésiter, et laquelle trompe à la deuxième publication ?
+Le piège est de lire la plus récente comme une version : elle pointe ailleurs à chaque envoi, sans que le fichier change.
+-->
 
 ---
 
@@ -2086,13 +2370,28 @@ Seul le digest est **immuable**.
 
 Le pipeline s'arrête au registre : aucune machine n'est jointe, rien ne déploie pour de vrai.
 
+<div style="display: flex; gap: 1.5em; align-items: flex-start">
+
+<div style="flex: 1 1 0; min-width: 0">
+
 | Ce qui manquerait | Ce que cela sert |
 | --- | --- |
 | une machine joignable | recevoir le conteneur |
 | un mode d'accès et un secret | entrer sur cette machine |
 | une configuration distincte de l'image | la changer sans reconstruire |
+
+</div>
+
+<div style="flex: 1 1 0; min-width: 0">
+
+| Ce qui manquerait | Ce que cela sert |
+| --- | --- |
 | une migration de base | créer le schéma au bon moment |
 | une sonde après démarrage | constater que le service répond |
+
+</div>
+
+</div>
 
 S'y ajoutent le chiffrement des échanges et la journalisation du déploiement.
 
@@ -2228,6 +2527,13 @@ ENTRYPOINT ["sh", "./entrypoint.sh"]
 - Un chemin différent laisserait ses scripts pointer un interpréteur absent.
 - `PYTHONUNBUFFERED=1` évite de perdre les dernières lignes d'un arrêt brutal.
 
+<!--
+Le formateur construit l'image et fait comparer sa taille avec celle du chapitre précédent.
+Il fait suivre le virtualenv d'un étage à l'autre et demande pourquoi le chemin doit rester identique de part et d'autre.
+Question à poser : que se passe-t-il si l'interpréteur du second étage n'est pas celui du premier ?
+Le piège est l'ordre des copies : le code copié avant les dépendances fait réinstaller à chaque correction d'une virgule.
+-->
+
 ---
 
 ## IV. Un utilisateur qui n'est pas root
@@ -2330,6 +2636,13 @@ volumes:
 
 - `${IMAGE_TAG:-1.4.0}` règle la version depuis un `.env`, hors du fichier versionné.
 
+<!--
+Le formateur écrit le fichier et lance la pile, puis fait lire la ligne de version paramétrée.
+Il demande où vit la valeur qui règle cette version, et ce qui la rend invisible dans le diff.
+Question à poser : que se passe-t-il si le fichier d'environnement manque sur une autre machine ?
+Le piège est de versionner ce fichier pour aller plus vite : il publie alors la configuration, et parfois un secret.
+-->
+
 ---
 
 ## XI. Ce que le volume garde
@@ -2390,6 +2703,13 @@ volumes:
 - `start_period` couvre la première exécution, celle qui crée la base.
 - Elle prouve qu'une route de santé répond, pas que `POST /reservations` réserve.
 
+<!--
+Le formateur montre la sonde qui interroge la route de santé et demande ce qu'elle n'appelle jamais : aucune route métier.
+Il fait constater l'absence de client HTTP dans l'image allégée, d'où la forme en python.
+Demander ce qui se passe au tout premier lancement, avant que la base existe, et pourquoi un réglage est prévu pour ce cas.
+Le piège est de prendre un conteneur sain pour un service juste : la question du métier n'est pas posée.
+-->
+
 ---
 
 ## XVI. Ce qui casse entre deux versions
@@ -2445,6 +2765,13 @@ def version_en_base() -> int:
 ```
 <div class="glossaire"><strong>PRAGMA</strong> : instruction SQLite qui règle un comportement du moteur pour la connexion.</div>
 
+<!--
+Le formateur ouvre le fichier de base et lit l'entier inscrit dans son en-tête par l'instruction du moteur.
+Il fait constater que le moteur n'en fait aucun usage de lui-même : la place est libre, déjà prévue et déjà persistée.
+Demander au groupe ce qu'il faudrait écrire pour l'exploiter comme repère de version, et où ce repère se rangerait.
+Le piège est d'ajouter une table de version avant d'avoir regardé ce que le moteur offre déjà.
+-->
+
 ---
 
 ## XX. Appliquer ce qui manque
@@ -2471,6 +2798,13 @@ def migre() -> None:
 - Les deux instructions sont dans la même transaction.
 - Une interruption annule la colonne et le numéro ensemble, et la migration se rejoue.
 <div class="glossaire"><strong>SQLModel</strong> : bibliothèque qui réunit modèle Pydantic et table SQLAlchemy.</div>
+
+<!--
+Le formateur fait jouer la migration sur une base à l'ancien numéro, puis la rejoue : la seconde fois ne fait rien.
+Il fait remarquer que la colonne et le numéro sont dans la même transaction, et demande ce que cela garantit.
+Question à poser : que se passe-t-il si le processus est interrompu entre les deux instructions ?
+Le piège est la ligne où ce nombre entre dans le texte de la requête : une valeur venue de l'extérieur s'y glisserait sans contrôle.
+-->
 
 ---
 
@@ -2508,6 +2842,13 @@ exec uvicorn app.main:app --host 0.0.0.0 --port 8000
 - `set -eu` interrompt au premier échec, au lieu de servir sur une base incomplète.
 - `exec` fait d'`uvicorn` le processus principal, donc celui qui reçoit le signal d'arrêt.
 - Sans `exec`, `docker compose stop` attend dix secondes avant un `SIGKILL`.
+
+<!--
+Le formateur lance le conteneur et fait lire l'ordre des trois gestes : sauvegarde, migration, serveur.
+Il s'arrête sur l'arrêt au premier échec et demande ce qui se passerait sans lui sur une migration ratée.
+Question à poser : quel processus reçoit le signal d'arrêt, et qu'est-ce que le exec change à cette réponse ?
+Le piège est l'arrêt qui attend dix secondes avant de tuer : sans exec, le shell reste en tête et le service ne reçoit rien.
+-->
 
 ---
 
@@ -2548,6 +2889,13 @@ docker compose up -d --wait --wait-timeout 60
 - La cinquième ne sert qu'après une migration, et perd les écritures de l'intervalle.
 - `down` suffit pendant un incident ; `down -v` **détruit le volume, donc la base**.
 - Chacune produit une information dont la suivante a besoin.
+
+<!--
+Le formateur déroule la procédure devant le groupe, dans l'ordre, et fait noter ce que chaque commande prouve.
+Il fait constater qu'aucune ne dit où l'on revient sans avoir nommé la version courante auparavant.
+Demander ce que la restauration coûte si la migration a déjà tourné, et ce que cela implique pour les données écrites entre-temps.
+Le piège est la commande qui détruit le volume : elle supprime la base, et ce n'est pas un retour arrière.
+-->
 
 ---
 
@@ -2708,6 +3056,22 @@ async def journaliser(request: Request, call_next) -> Response:
     """Ecrit une ligne d'acces par requete, avec sa duree."""
     debut = time.perf_counter()
     reponse = await call_next(request)
+```
+
+- La durée s'arrête quand la réponse est prête, **pas quand le client l'a reçue**.
+
+<!--
+Le formateur tape la fonction jusqu'au retour de l'appel, puis s'arrête : rien n'est encore écrit, et c'est volontaire.
+Il fait nommer les deux points de mesure, puis demande ce qui se passerait si l'un des deux était déplacé après l'écriture.
+Demander au groupe ce que contiendra le dictionnaire de champs, et lesquels serviraient à répondre à une question posée des mois plus tard.
+Le piège est de lire ce chiffre comme la vitesse de l'application : il mesure le service, vu depuis le milieu de la chaîne, pas le parcours de l'usager.
+-->
+
+---
+
+## La ligne d'accès, et ses quatre champs
+
+```python
     champs = {
         "methode": request.method,
         "route": request.url.path,
@@ -2718,7 +3082,12 @@ async def journaliser(request: Request, call_next) -> Response:
     return reponse
 ```
 
-- La durée s'arrête quand la réponse est prête, **pas quand le client l'a reçue**.
+<!--
+La suite de la même fonction : le dictionnaire, l'écriture, le retour, que le formateur colle sous le bloc précédent dans le même fichier.
+Il fait nommer les quatre champs et demande lequel manque pour relier cette ligne à celles d'une même requête.
+Faire remarquer que le dictionnaire passé en complément range chaque valeur dans un champ, au lieu de la noyer dans le message.
+Le piège est d'y mettre le chemin complet de l'adresse : il multiplie les valeurs distinctes et se paie à la mesure, plus tard.
+-->
 
 ---
 
@@ -2735,6 +3104,13 @@ app.add_middleware(BaseHTTPMiddleware, dispatch=journaliser)
 
 - Sans cette ligne, la fonction existe et ne s'exécute jamais : aucune requête.
 - Le lien se fait dans `main.py` : le middleware n'a pas à connaître l'application.
+
+<!--
+Le formateur définit la fonction, lance l'application et fait constater qu'aucune ligne n'apparaît : la fonction existe et n'est jamais appelée.
+Il ajoute alors la ligne d'enregistrement et rejoue la requête devant le groupe.
+Demander où cette ligne doit vivre, et pourquoi elle n'appartient pas au module du middleware lui-même.
+Le piège est de chercher la panne dans le journal : sans enregistrement, rien n'est écrit du tout, et le silence se lit comme une absence de trafic.
+-->
 
 ---
 
@@ -2775,13 +3151,27 @@ class FormateurJSON(logging.Formatter):
             "logger": record.name,
             "message": record.getMessage(),
         }
+```
+
+- La forme change ici ; le code métier, lui, ne connaît que ses champs.
+
+<!--
+Le formateur définit la liste des champs puis la classe, et demande au groupe à quel endroit du projet chacun de ces deux blocs vit.
+Il demande où se décide le format final, et fait nommer la ligne qui le produit.
+Question à poser : que se passe-t-il si un champ de la liste est absent de l'enregistrement ?
+Le piège est d'écrire la forme au moment de l'appel, ce qui la disperse dans tout le code et la rend impossible à changer d'un seul endroit.
+-->
+
+---
+
+## Les champs recopiés, puis la ligne rendue
+
+```python
         for champ in CHAMPS:
             if (valeur := getattr(record, champ, None)) is not None:
                 entree[champ] = valeur
         return json.dumps(entree, ensure_ascii=False)
 ```
-
-- La forme change ici ; le code métier, lui, ne connaît que ses champs.
 
 ---
 
@@ -2805,6 +3195,13 @@ class FormateurJSON(logging.Formatter):
 - `ensure_ascii=False` garde les accents lisibles au lieu de les échapper.
 - Un seul tenant : 263 caractères mesurés, un quart de kilo-octet par requête.
 - Un refus y ajoute `code` : quelle règle a refusé, en un mot.
+
+<!--
+Le formateur fait lire une ligne réelle et demande combien de questions elle répond : la route, le statut, la durée, l'identifiant.
+Il attire l'attention sur la taille d'un seul tenant, puis laisse le groupe calculer ce que cela donne sur un mois à deux cents requêtes par minute.
+Demander ce qu'ajouterait un refus dans la même ligne, et quel champ le distingue d'une erreur.
+Le piège est le corps de la requête : il n'est pas là, et il ne doit jamais y être.
+-->
 
 ---
 
@@ -2862,6 +3259,13 @@ def identifiant_de(request: Request) -> str:
 
 - Un identifiant fourni est une donnée d'entrée comme une autre.
 
+<!--
+Le formateur pose l'en-tête à la main dans un client et montre l'identifiant repris tel quel dans les lignes suivantes.
+Il fait envoyer une valeur trop longue ou porteuse de caractères interdits, et fait constater que le repli génère un identifiant neuf.
+Demander pourquoi une valeur fournie par l'appelant mérite le même contrôle que le corps de la requête.
+Le piège est de la reprendre sans contrôle : elle finit écrite dans chaque ligne du journal, et parfois dans un fichier de traces.
+-->
+
 ---
 
 ## XXII. Faire circuler sans changer les signatures
@@ -2892,6 +3296,13 @@ class InjecteIdentifiant(logging.Filter):
 - Le filtre s'attache une fois au gestionnaire, pas à chaque appel.
 - Sans le `reset` du `finally`, une tâche de fond hérite de l'identifiant.
 - L'identifiant repart dans un en-tête `X-Request-ID` que l'utilisateur peut citer.
+
+<!--
+Le formateur montre la variable de contexte et le filtre, puis demande pourquoi le filtre s'attache une seule fois et non à chaque appel.
+Il fait suivre la valeur jusqu'à l'en-tête rendu à l'utilisateur, qui peut alors la citer au support.
+Question à poser : que se passe-t-il si la remise à zéro du bloc de nettoyage manque ?
+Le piège est la tâche de fond, qui hérite alors de l'identifiant d'une requête déjà terminée.
+-->
 
 ---
 
@@ -2944,6 +3355,13 @@ def anonymise_ip(ip: str | None) -> str:
 
 - `82.64.12.37` devient `82.64.12.0` ; `192.168.1.42` devient `192.168.1.0`.
 - Une adresse absente rend `inconnu`, une forme inattendue est rendue telle quelle.
+
+<!--
+Le formateur fait tourner la fonction sur trois entrées : une adresse IPv4, une IPv6 et une valeur absente.
+Il fait passer une valeur qui n'est ni l'une ni l'autre des deux formes traitées, et demande si le résultat obtenu est un choix ou un oubli.
+Demander au groupe ce que la fonction garantit, puis ce qu'elle ne garantit pas au sens juridique.
+Le piège est de présenter ce masquage comme une anonymisation : la partie conservée suffit souvent à désigner une machine, et le texte le dit.
+-->
 
 ---
 
@@ -3046,6 +3464,20 @@ class EtatSante(SQLModel):
     statut: str
     base: str | None = None
 
+```
+
+<!--
+Le formateur tape le début du fichier de santé et s'arrête après le modèle, en demandant ce que ce modèle sert à couvrir.
+Il fait remarquer qu'un seul contrat portera les deux issues, celle qui va bien et celle qui se dégrade.
+Demander au groupe ce que la route de vivacité touche, et ce qu'elle ne touche volontairement pas.
+Le piège est d'interroger la base ici : on ferait tuer le service pour une panne qui ne le concerne pas.
+-->
+
+---
+
+## La route de vivacité, ligne par ligne
+
+```python
 @router.get("/health/live", response_model=EtatSante)
 def vivant() -> EtatSante:
     """Le processus répond. Aucune dépendance n'est interrogée ici."""
@@ -3070,6 +3502,13 @@ def pret(session: SessionDep, reponse: Response) -> EtatSante:
 
 - `reponse: Response` ne change que le code : `EtatSante` reste le contrat des deux issues.
 - `SELECT 1` sur une connexion déjà prête : la plus petite vérification possible.
+
+<!--
+Le formateur arrête la base, appelle la route et montre le 503 rendu avec un corps conforme au contrat.
+Il fait remarquer que la réponse ne sert qu'à changer le code, jamais la forme, ce qui laisse un seul contrat à lire.
+Demander ce que le répartiteur de charge fait d'un 503, puis ce qu'il ferait d'un 500.
+Le piège est de laisser l'exception remonter : la sonde rendrait alors un code qu'aucun de ses lecteurs n'attend.
+-->
 
 ---
 
@@ -3113,17 +3552,39 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 - Le contrôle tourne dans le conteneur : `127.0.0.1`, le port interne, jamais l'hôte.
 - Le code de sortie fait le verdict : 0 pour un conteneur sain, 1 malade, 2 réservé.
 
+<!--
+Le formateur construit l'image puis interroge l'inspection du conteneur pour lire l'état de santé et son historique.
+Il fait arrêter le processus pour montrer le verdict passer au rouge et le compteur d'échecs remonter.
+Demander au groupe combien de temps le verdict met à changer, et ce que cela implique pour une alerte posée dessus.
+Le piège est de viser la machine hôte depuis le conteneur : l'intérieur ne la voit pas, et la sonde échouerait pour une adresse.
+-->
+
 ---
 
 ## XIV. Cinq options, un verdict
+
+<div style="display: flex; gap: 1.5em; align-items: flex-start">
+
+<div style="flex: 1 1 0; min-width: 0">
 
 | Option | Valeur par défaut | Ce qu'elle règle |
 | --- | --- | --- |
 | `--interval` | 30s | temps entre deux contrôles |
 | `--timeout` | 30s | durée au-delà de laquelle un contrôle compte comme échec |
 | `--start-period` | 0s | fenêtre de démarrage dont les échecs ne comptent pas |
+
+</div>
+
+<div style="flex: 1 1 0; min-width: 0">
+
+| Option | Valeur par défaut | Ce qu'elle règle |
+| --- | --- | --- |
 | `--start-interval` | 5s | cadence des contrôles pendant cette fenêtre |
 | `--retries` | 3 | nombre d'échecs consécutifs avant de conclure |
+
+</div>
+
+</div>
 
 ---
 
@@ -3144,14 +3605,29 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ## XVII. Le compose reprend les mêmes réglages
 
+<div style="display: flex; gap: 1.5em; align-items: flex-start">
+
+<div style="flex: 1 1 0; min-width: 0">
+
 | `Dockerfile` | `compose.yaml` |
 | --- | --- |
 | `--interval` | `interval` |
 | `--timeout` | `timeout` |
 | `--start-period` | `start_period` |
+
+</div>
+
+<div style="flex: 1 1 0; min-width: 0">
+
+| `Dockerfile` | `compose.yaml` |
+| --- | --- |
 | `--start-interval` | `start_interval` |
 | `--retries` | `retries` |
 | `HEALTHCHECK NONE` | `disable: true` |
+
+</div>
+
+</div>
 
 La déclaration du compose remplace celle de l'image.
 
@@ -3257,13 +3733,28 @@ Les trois se lisent ensemble : **un débit stable peut recouvrir 30 % d'erreurs*
 
 ## III. Les refus métier ne sont pas des erreurs
 
+<div style="display: flex; gap: 1.5em; align-items: flex-start">
+
+<div style="flex: 1 1 0; min-width: 0">
+
 | Réponse du service | Code | Est-ce une panne |
 | --- | --- | --- |
 | une salle déjà connue | 409 | non |
 | une salle déjà prise | 409 | non |
 | un effectif au-dessus de la capacité | 409 | non |
+
+</div>
+
+<div style="flex: 1 1 0; min-width: 0">
+
+| Réponse du service | Code | Est-ce une panne |
+| --- | --- | --- |
 | une annulation hors délai | 409 | non |
 | une exception non rattrapée | 5xx | oui |
+
+</div>
+
+</div>
 
 Le taux d'erreur compte ce que le service n'a pas su produire.
 
@@ -3450,6 +3941,13 @@ http_request_duration_seconds_count{route="/reservations/{id}"} 1868
 
 Trois séries pour une même mesure : les comptes par borne, la somme, le nombre.
 
+<!--
+Le formateur fait lire le corps et demande combien de séries portent la même mesure.
+Il fait constater que les seuils sont nommés par leur borne, et que le dernier vaut l'infini, donc le compte total.
+Demander au groupe comment lire une durée au 95e centile à partir de ces seaux, et pourquoi c'est une estimation.
+Le piège est de lire chaque seuil comme une tranche : ils se contiennent les uns les autres, et la distribution obtenue serait fausse tout en restant crédible.
+-->
+
 ---
 
 ## XXI. Les seaux sont cumulatifs
@@ -3548,6 +4046,13 @@ def incrementer(nom: str, etiquettes: dict[str, str]) -> None:
 
 - Sans le verrou, deux requêtes simultanées perdent une incrémentation, sans erreur.
 
+<!--
+Le formateur écrit le compteur sans bibliothèque et demande ce qui manque pour que deux requêtes simultanées ne perdent pas d'incrémentation.
+Il fait constater que la clé trie les étiquettes, sans quoi deux ordres d'appel feraient deux séries distinctes pour la même mesure.
+Question à poser : que devient ce dictionnaire au redémarrage du processus, et est-ce grave ici ?
+Le piège est le verrou oublié : il ne provoque aucune erreur, il fausse les comptes en silence.
+-->
+
 ---
 
 ## XXX. Rendre, à la suite du compteur
@@ -3564,6 +4069,13 @@ def rendre() -> str:
 ```
 
 - Le format est du texte : deux fonctions suffisent, aucune bibliothèque cliente.
+
+<!--
+Le formateur ajoute la fonction de rendu et fait relire les lignes produites à voix haute, une par une.
+Il fait remarquer l'ordre trié, qui rend la sortie stable et comparable d'une collecte à l'autre.
+Demander ce qu'ajouterait un en-tête de type, et pourquoi la collecte s'en sert avant de lire le corps.
+Le piège est le format : une virgule de trop ou une accolade mal fermée fait rejeter le corps, souvent sans message utile.
+-->
 
 ---
 
@@ -3588,6 +4100,13 @@ def metriques() -> Response:
 - Elle décrit les routes, les volumes et le taux d'erreur de l'API.
 - Exposée sur l'internet, elle rend public ce que personne n'a besoin de savoir.
 
+<!--
+Le formateur ouvre la route dans un navigateur et montre le corps texte servi tel quel.
+Il fait remarquer l'option qui retire la route de la documentation, et demande ce que cela évite.
+Question à poser : que voit un inconnu qui atteint cette adresse depuis l'extérieur ?
+Le piège est de la laisser ouverte : ce qu'elle publie suffit à cartographier le service, et sert autant l'exploitant que l'attaquant.
+-->
+
 ---
 
 ## XXXII. Une étiquette ne décore pas, elle multiplie
@@ -3610,14 +4129,29 @@ def metriques() -> Response:
 
 ## XXXIV. Ce qu'une étiquette a le droit de porter
 
+<div style="display: flex; gap: 1.5em; align-items: flex-start">
+
+<div style="flex: 1 1 0; min-width: 0">
+
 | Étiquette | Cardinalité | Verdict |
 | --- | --- | --- |
 | `route` en gabarit | six valeurs | admise |
 | `methode` | trois valeurs | admise |
 | `statut` | une dizaine de codes | admise |
+
+</div>
+
+<div style="flex: 1 1 0; min-width: 0">
+
+| Étiquette | Cardinalité | Verdict |
+| --- | --- | --- |
 | chemin brut | une valeur par ressource | interdite |
 | identifiant de réservation | une valeur par objet | interdite |
 | adresse client ou courriel | illimitée, et personnelle | interdite |
+
+</div>
+
+</div>
 
 Le gabarit se construit à la déclaration de la route.
 
@@ -3680,6 +4214,13 @@ async def mesurer_requete(request: Request, call_next):
     return reponse
 ```
 
+<!--
+Le formateur branche le middleware et relance la collecte pour faire apparaître les séries.
+Il fait suivre la ligne qui lit la route reconnue, et demande la différence avec le chemin réellement appelé.
+Demander ce qui arrive sur une réponse 404, où aucune route n'a été reconnue.
+Le piège est d'utiliser l'adresse brute : le nombre de séries cesse alors d'avoir une borne, et la plateforme tombe pour cette raison.
+-->
+
 ---
 
 ## XXXIX. Le gabarit vient de la route reconnue
@@ -3710,6 +4251,13 @@ receivers:
 - `repeat_interval: 4h` relance tant que la condition tient.
 - Sans relance, une alerte ignorée le premier jour le reste le troisième.
 
+<!--
+Le formateur fait lire le fichier, puis demande où l'alerte est effectivement envoyée : la réponse est dans le destinataire, pas dans la règle.
+Il fait remarquer le regroupement et le délai d'attente, qui évitent un message par alerte.
+Question à poser : que se passe-t-il sans intervalle de répétition, sur une condition qui dure trois jours ?
+Le piège est une règle parfaite sans destinataire : elle s'évalue, reste en attente, et personne n'apprend rien.
+-->
+
 ---
 
 ## XLI. La règle, écrite pour être lue
@@ -3732,6 +4280,13 @@ groups:
           premiere_verification: "verrous sur le fichier SQLite"
           procedure: "https://exemple.invalid/runbook/reservations-lentes"
 ```
+
+<!--
+Le formateur lit l'expression du symptôme jusqu'au seuil et fait nommer ce qu'elle mesure : une durée vue par l'usager, pas l'état d'une machine.
+Il fait remarquer le délai de confirmation, qui interdit de sonner sur une pointe de trafic.
+Demander au groupe ce qu'un lecteur pressé trouve dans les annotations, et ce qu'il ferait sans elles.
+Le piège est d'y écrire une consigne vague : sans première vérification ni procédure, l'alerte ne fait que réveiller quelqu'un.
+-->
 
 ---
 
@@ -3839,6 +4394,13 @@ GET    /reservations/{reservation_id}
 DELETE /reservations/{reservation_id}
 ```
 
+<!--
+Le formateur fait recopier les six lignes et demande quelles sont les deux ressources, et combien de routes chacune porte.
+Il fait remarquer l'absence de préfixe et le gabarit entre accolades des deux routes de lecture.
+Demander au groupe où se trouve la création d'une réservation, et pourquoi elle ne dépend pas de la salle dans l'adresse.
+Le piège est de ranger la lecture des réservations d'une salle sous la ressource réservation : l'adresse dit le contraire.
+-->
+
 ---
 
 ## LII. Deux tables, deux jeux de contraintes
@@ -3861,13 +4423,28 @@ DELETE /reservations/{reservation_id}
 
 ## LIV. La chaîne de contrôle, et ce que chaque barrière laisse passer
 
+<div style="display: flex; gap: 1.5em; align-items: flex-start">
+
+<div style="flex: 1 1 0; min-width: 0">
+
 | Barrière | Ce qu'elle arrête | Ce qu'elle laisse passer |
 | --- | --- | --- |
 | crochet de commit | un type faux, un import mal rangé | ce qu'un collègue pousse sans l'installer |
 | pipeline d'intégration | les mêmes défauts, sur tout le dépôt | ce que la suite ne teste pas |
 | registre d'images | une livraison qu'on ne saurait retrouver | la justesse de ce que l'image fait |
+
+</div>
+
+<div style="flex: 1 1 0; min-width: 0">
+
+| Barrière | Ce qu'elle arrête | Ce qu'elle laisse passer |
+| --- | --- | --- |
 | sonde | un processus mort, une base illisible | le métier : une réservation aboutit |
 | journal | l'incident qu'on ne saurait raconter | ce qui n'a pas été écrit |
+
+</div>
+
+</div>
 
 ---
 
